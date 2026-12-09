@@ -1,0 +1,10 @@
+contract,exchange,size,settlement,currency,role
+WTI Light Sweet Crude,NYMEX (CME Group),1 000 barils,Livraison physique à Cushing (Oklahoma),USD,Référence des bruts américains
+Brent Crude,ICE Futures Europe,1 000 barils,"Règlement en cash contre l'indice ICE Brent, EFP possible",USD,"Référence mondiale (Europe, Afrique, une grande partie de l'Asie)"
+Brent Last Day Financial (BZ),NYMEX (CME Group),1 000 barils,Règlement en cash,USD,Version NYMEX du Brent ; c'est elle que Yahoo Finance fournit
+Murban Crude,ICE Futures Abu Dhabi,1 000 barils,Livraison physique FOB Fujairah,USD,Prix du brut d'Abou Dhabi
+Oman Crude,GME (ex-Dubai Mercantile Exchange),1 000 barils,Livraison physique,USD,Référence des bruts du Golfe vendus vers l'Asie
+Medium Sour Crude (SC),INE Shanghai,1 000 barils,Livraison physique en entrepôts sous douane,CNY,Référence chinoise
+RBOB Gasoline,NYMEX (CME Group),42 000 gallons,Livraison physique à New York Harbor,USD,Essence américaine
+NY Harbor ULSD,NYMEX (CME Group),42 000 gallons,Livraison physique à New York Harbor,USD,Diesel américain
+Low Sulphur Gasoil,ICE Futures Europe,100 tonnes,Livraison physique (zone ARA),USD,Diesel européen

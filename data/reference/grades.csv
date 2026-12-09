@@ -1,0 +1,10 @@
+id,name,origin,api,sulfur_pct,price_reference,family
+brent,Brent Blend,Mer du Nord,38,0.4,Brent daté (Platts),léger peu soufré
+wti,WTI,"États-Unis, Cushing",40,0.3,Future NYMEX WTI,léger peu soufré
+wti_midland,WTI Midland,"États-Unis, Permian",42,0.2,Dans le panier du Brent daté depuis 2023,léger peu soufré
+murban,Murban,Émirats arabes unis,40,0.8,Future ICE Murban,léger peu soufré
+arab_light,Arab Light,Arabie saoudite,33,2.0,Prix officiel Aramco (OSP),moyen soufré
+dubai,Dubai,Dubaï,31,2.0,Évaluation Platts Dubai,moyen soufré
+oman,Oman,Oman,33,1.2,Future GME Oman,moyen soufré
+urals,Urals,Russie,31,1.5,Différentiel contre Brent daté,moyen soufré
+wcs,Western Canadian Select,Canada,21,3.5,Différentiel contre WTI,lourd soufré
