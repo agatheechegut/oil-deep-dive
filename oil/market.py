@@ -28,7 +28,7 @@ FUELS = {"gazole": "Gazole", "e10": "SP95-E10", "sp95": "SP95", "sp98": "SP98"}
 def fr(v: float | None, d: int = 2) -> str:
     if v is None:
         return "—"
-    s = f"{abs(v):,.{d}f}".replace(",", " ").replace(".", ",")
+    s = f"{abs(v):,.{d}f}".replace(",", " ").replace(".", ",")
     return ("−" if v < 0 else "") + s
 
 
