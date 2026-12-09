@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+smoke-report.txt
+.env
+tests/fixtures/market/
+tests/fixtures/news/
