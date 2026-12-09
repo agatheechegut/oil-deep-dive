@@ -1,0 +1,123 @@
+# Configuration d'Oil Deep Dive : tout ce qui est propre au pétrole est ici, pas dans le code.
+# Chaque source garde son URL : elle est affichée sur le site à côté du chiffre.
+
+name_fr: Pétrole
+
+# --- EIA, API v2 (gratuit, clé EIA_API_KEY : https://www.eia.gov/opendata/) -----------------
+# Les identifiants de séries se vérifient avec : python -m oil.smoke --eia-facets <route>
+eia:
+  base_url: https://api.eia.gov/v2
+  page_url: https://www.eia.gov/opendata/
+  datasets:
+    spot:
+      route: petroleum/pri/spt
+      frequency: daily
+      years: 3
+      series:
+        RBRTE: Brent spot (Europe, FOB)
+        RWTC: WTI spot (Cushing)
+    futures:
+      route: petroleum/pri/fut
+      frequency: daily
+      years: 3
+      series:
+        RCLC1: WTI, contrat 1 (NYMEX)
+        RCLC2: WTI, contrat 2 (NYMEX)
+        RCLC3: WTI, contrat 3 (NYMEX)
+        RCLC4: WTI, contrat 4 (NYMEX)
+    stocks:
+      route: petroleum/stoc/wstk
+      frequency: weekly
+      years: 7
+      series:
+        WCESTUS1: Stocks commerciaux de brut, États-Unis (hors SPR)
+        W_EPC0_SAX_YCUOK_MBBL: Stocks de brut à Cushing
+        WCSSTUS1: Réserve stratégique (SPR)
+        WGTSTUS1: Stocks d'essence, États-Unis
+        WDISTUS1: Stocks de distillats, États-Unis
+    utilisation:
+      route: petroleum/pnp/wiup
+      frequency: weekly
+      years: 7
+      series:
+        WPULEUS3: Taux d'utilisation des raffineries américaines
+    production:
+      route: petroleum/sum/sndw
+      frequency: weekly
+      years: 7
+      series:
+        WCRFPUS2: Production de brut, États-Unis
+
+# --- Yahoo Finance via yfinance (gratuit, non officiel, usage personnel) ----------------------
+yahoo:
+  page_url: https://finance.yahoo.com/
+  history_years: 3
+  front:
+    "CL=F": WTI, premier mois (NYMEX)
+    "BZ=F": Brent, premier mois (NYMEX, financier)
+    "RB=F": Essence RBOB, premier mois ($/gallon)
+    "HO=F": Diesel ULSD, premier mois ($/gallon)
+    "NG=F": Gaz Henry Hub, premier mois ($/MMBtu)
+    "EURUSD=X": Euro-dollar
+  curves:
+    wti: {root: CL, suffix: NYM, label: "WTI (NYMEX)"}
+    brent: {root: BZ, suffix: NYM, label: "Brent (NYMEX, financier)"}
+  curve_months: 24
+
+# --- Prix à la pompe en France (Licence ouverte 2.0) ------------------------------------------
+carburants:
+  api_url: https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records
+  page_url: https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations
+  fields: {gazole: gazole_prix, e10: e10_prix, sp95: sp95_prix, sp98: sp98_prix}
+
+# Accise sur les produits énergétiques (ex-TICPE), France métropolitaine hors Corse,
+# tarif normal en vigueur depuis le 1er mars 2026, en euros par litre.
+fiscalite:
+  tva: 0.20
+  since: "2026-03-01"
+  accise_eur_l: {gazole: 0.6075, sp95: 0.6902, sp98: 0.6902, e10: 0.6702}
+  sources:
+    - {label: "TotalEnergies, fixation des prix du carburant", url: "https://services.totalenergies.fr/fr/particuliers/conseils/energies-vehicules/carburants-thermiques/fixation-des-prix-du-carburant"}
+    - {label: "Service-public.fr, montants de l'accise par région", url: "https://entreprendre.service-public.gouv.fr/vosdroits/F31222"}
+
+# --- Note hebdomadaire de la DGEC (PDF, optionnelle) ------------------------------------------
+# Publiée le vendredi ; le connecteur essaie les vendredis récents.
+dgec:
+  url_pattern: https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-{date}.pdf
+  date_format: "%Y.%m.%d"
+
+# --- News ------------------------------------------------------------------------------------
+news:
+  keywords: [crude, brent, wti, opec, "oil price", "oil prices", refinery, refining, tanker, "oil output",
+             "oil exports", "oil production", hormuz, "oil supply", "oil demand", pétrole, brut, raffinerie]
+  exclude_keywords: ["olive oil", "palm oil", "essential oil", "cooking oil", "oil painting"]
+  gdelt:
+    url: https://api.gdeltproject.org/api/v2/doc/doc
+    query: '("crude oil" OR "oil prices" OR brent OR opec OR refinery OR "oil tanker") sourcelang:english'
+    max_records: 40
+  # Flux publics : le journal du collecteur indique à chaque run ceux qui répondent.
+  feeds:
+    - {name: EIA Today in Energy, url: "https://www.eia.gov/rss/todayinenergy.xml"}
+    - {name: OilPrice.com, url: "https://oilprice.com/rss/main"}
+    - {name: Rigzone, url: "https://www.rigzone.com/news/rss/rigzone_latest.aspx"}
+    - {name: gCaptain, url: "https://gcaptain.com/feed/"}
+    - {name: Offshore Technology, url: "https://www.offshore-technology.com/feed/"}
+  # Reprises d'une même dépêche : une seule origine.
+  syndication_groups:
+    reuters: [reuters.com, ctvnews.ca, devdiscourse.com, brecorder.com, marketscreener.com, zawya.com, theprint.in]
+    bloomberg: [bloomberg.com, bnnbloomberg.ca, financialpost.com]
+    afp: [france24.com, barrons.com/news, ahram.org.eg, gulfnews.com/business]
+    ap: [apnews.com, abcnews.go.com, abc7.com, abc7news.com]
+    oilprice: [oilprice.com, finance.yahoo.com/news]
+
+# Modules auxquels un fait peut être rattaché (onglets du site).
+modules:
+  prix: Prix et courbe
+  spreads: Spreads et marges de raffinage
+  offre: Offre et production (OPEP+, schiste, pannes)
+  demande: Demande
+  stocks: Stocks
+  flux: Flux, transport et détroits
+  raffinage: Raffinage
+  geopolitique: Géopolitique et sanctions
+  politique: Politique énergétique et fiscalité
