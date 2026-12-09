@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oil Deep Dive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand"><i aria-hidden="true"></i>Oil Deep Dive</div>
+    <nav class="tabs" role="tablist" aria-label="Modules">
+      <button class="tab" role="tab" data-view="apercu">Aperçu</button>
+      <button class="tab" role="tab" data-view="prix">Prix et courbe</button>
+      <button class="tab" role="tab" data-view="spreads">Spreads</button>
+      <button class="tab" role="tab" data-view="qualites">Qualités et marchés</button>
+      <button class="tab" role="tab" data-view="stocks">Stocks</button>
+      <button class="tab" role="tab" data-view="pompe">Prix à la pompe</button>
+      <button class="tab" role="tab" data-view="calendrier">Calendrier</button>
+      <button class="tab" role="tab" data-view="news">News</button>
+      <button class="tab" role="tab" data-view="methode">Méthode et sources</button>
+    </nav>
+    <div class="spacer"></div>
+    <button class="theme" id="theme" aria-label="Changer de thème">Thème</button>
+  </div>
+</header>
+<div class="banner" id="banner" hidden><div></div></div>
+<main id="main">
+  <section id="v-apercu" class="view"></section>
+  <section id="v-prix" class="view" hidden></section>
+  <section id="v-spreads" class="view" hidden></section>
+  <section id="v-qualites" class="view" hidden></section>
+  <section id="v-stocks" class="view" hidden></section>
+  <section id="v-pompe" class="view" hidden></section>
+  <section id="v-calendrier" class="view" hidden></section>
+  <section id="v-news" class="view" hidden></section>
+  <section id="v-methode" class="view" hidden></section>
+</main>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
