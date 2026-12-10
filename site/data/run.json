@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-10T16:20:03+00:00",
+ "updated": "2026-12-10T16:20:59+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
-  "updated": "2026-12-10T15:35:32+00:00",
+  "updated": "2026-12-10T16:20:59+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,89 +12,62 @@
    },
    {
     "agent": "extracteur",
-    "out": 31
+    "out": 29
    },
    {
     "agent": "verificateur",
-    "confirmes": 4,
-    "source_unique": 23,
-    "rejetes": 4,
+    "confirmes": 5,
+    "source_unique": 24,
+    "rejetes": 0,
     "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 7,
+    "evenements": 8,
     "analyses": 3,
-    "breves": 4
+    "breves": 5
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Pétroliers arrêtés hors détroit d'Hormuz",
+      "evenement": "Impact de la guerre en Iran sur le prix du carburant",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « atteignant presque les niveaux pré-guerre » n'est soutenue par aucun fait ni donnée cité, le fait [F27] mentionnant uniquement une augmentation des exportations depuis août sans référence à un niveau pré-guerre.",
-       "corrigé : La phrase « Les rapports indiquent que les tankers sont actuellement en attente ; aucune date de reprise n’est précisée, ce qui laisse supposer une interruption de courte durée tant que les menaces persistent » présente une prévision (« interruption de courte durée ») comme une certitude déduite, alors que les faits ne fournissent aucune information sur la durée de l'arrêt, rendant cette conclusion trompeuse.",
-       "Le passage « Les rapports indiquent que les tankers sont actuellement en attente » utilise le terme « rapports » qui n'apparaît dans aucune source fournie, ce qui pourrait induire en erreur sur la provenance de l'information si les faits [F25] et [F26] sont les seules sources disponibles."
+       "corrigé : L'affirmation « la baisse de prix observée en novembre est ponctuelle et devrait se maintenir pendant quelques semaines » présente une prévision comme certaine (sans conditionnel ni hypothèse explicite sur la probabilité) alors que les faits ne soutiennent qu'une observation passée et que la mention d'hypothèse est insuffisante pour couvrir l'assertion de maintien dans le temps.",
+       "Le texte répète intégralement les trois premiers paragraphes (faits [F6], [F5], [F7]) avant de les reformuler, ce qui constitue une redondance inutile.",
+       "La phrase « la baisse la plus importante du mois » est ambiguë : elle pourrait signifier la plus forte baisse enregistrée durant le mois de novembre ou la plus forte baisse mensuelle de l'année, alors que le fait [F5] indique simplement qu'il s'agit de la baisse la plus importante du mois (de novembre)."
       ]
      },
      {
-      "evenement": "Incidents et retards dans le détroit d’Hormuz",
+      "evenement": "Pétroliers évitent Hormuz, retards à Fujairah",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « signalant une tension sur l'offre hors États-Unis » est trompeuse car l'écart Brent-WTI de 17,15 $/b [D3] est historiquement élevé et s'explique principalement par la surproduction américaine et les coûts de transport, non par une tension spécifique de l'offre mondiale hors US, ce que les faits [Fx] ne soutiennent pas.",
-       "corrigé : C1 rejeté : opérande non sourcé : 23.5",
-       "La phrase « offrant une capacité de tampon » est une interprétation analytique qui ne figure pas dans les faits [Fx] ni dans les données [Dx], bien que cohérente avec les chiffres."
+       "Le passage « L'écart Brent − WTI spot est de 17,15 $/b [D3], reflétant une tension sur l'offre hors États-Unis » interprète la donnée [D3] comme une preuve directe de la tension sur l'offre, alors que l'écart Brent-WTI est structurellement influencé par la géographie des marchés (WTI centré sur les États-Unis, Brent sur l'Europe/Moyen-Orient) et ne constitue pas à lui seul une confirmation causale de la perturbation décrite dans les faits [F26-F29]."
       ]
      },
      {
-      "evenement": "Exportations de pétrole à Novorossiysk en novembre",
+      "evenement": "Changements de prix et inflation aux États-Unis en novembre",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « L'écart Brent-WTI spot est de 17,15 $/b [D3], signalant une tension sur l'offre hors États-Unis » est trompeuse car un écart Brent-WTI positif ne signale pas mécaniquement une tension sur l'offre hors États-Unis, mais reflète généralement la structure de marché et la demande relative, sans lien direct démontré avec les faits cités sur les raffineries russes.",
-       "corrigé : L'affirmation « Le Brent spot est en backwardation de 10,61 $/b [D5], indiquant une demande immédiate forte » est incorrecte car une prime du spot sur le premier mois à terme (backwardation) indique typiquement une tension sur l'offre à court terme ou une demande immédiate, mais le texte présente cela comme une conclusion certaine alors que les faits ne fournissent aucune donnée sur la demande immédiate, seulement sur les exportations et les raffineries.",
-       "corrigé : C1 rejeté : opérande non sourcé : 30",
-       "Le passage « Les exportations combinées d'Urals, Siberian Light et KEBCO depuis Novorossiysk ont progressé de 17 % en novembre pour atteindre 666 000 bpd, selon oilprice.com [F6]. Parallèlement, les exportations d'ESPO depuis Kozmino ont reculé de 4 % à environ 952 000 bpd, selon oilprice.com [F7]. Des attaques de drones ukrainiens ont endommagé plusieurs raffineries russes, limitant les taux de raffinage domestiques, selon oilprice.com [F8]. » répète exactement les mêmes informations que les trois premiers paragraphes, ce qui est redondant mais pas une erreur factuelle."
+       "Le passage « Les prix du pétrole ont enregistré leur première baisse mensuelle depuis juin » [F2] est légèrement imprécis par rapport au fait source qui indique « pour la première fois en un mois depuis juin », ce qui suggère une baisse sur une période glissante d'un mois plutôt qu'une baisse strictement mensuelle."
       ]
      }
     ]
+   },
+   {
+    "agent": "publication",
+    "analyses_conservees": 1
    }
   ],
   "llm_calls": {
-   "groq": 24
+   "groq": 29
   },
   "llm_incidents": [],
-  "rejected": [
-   {
-    "id": "F5",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Baltic-Crude-Oil-Exports-Rise-73-as-Refining-Slumps.html",
-    "claim": "Les exportations de la qualité Urals depuis les ports baltes russes ont augmenté de 7,3 % en novembre, atteignant environ 1,8 million de barils par jour.",
-    "reason": "chiffres absents de la citation : [1.8]"
-   },
-   {
-    "id": "F14",
-    "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-    "claim": "Au moins six navires se sont arrêtés dans le Golfe d’Oman et la mer d’Arabie, retardant leur arrivée prévue entre le 5 et le 15 décembre.",
-    "reason": "chiffres absents de la citation : [5.0, 15.0]"
-   },
-   {
-    "id": "F18",
-    "url": "https://www.offshore-technology.com/news/dht-acquires-contracts-ten-new-vlccs-qct/",
-    "claim": "Les nouveaux VLCCs seront livrés entre le quatrième trimestre 2027 et le quatrième trimestre 2028, avec une livraison moyenne prévue en juin 2028.",
-    "reason": "citation introuvable dans la source (score 73)"
-   },
-   {
-    "id": "F19",
-    "url": "https://www.offshore-technology.com/news/dht-acquires-contracts-ten-new-vlccs-qct/",
-    "claim": "DHT a financé l’acquisition par l’émission de 16 925 281 actions, sans prévoir d’émission supplémentaire d’équité.",
-    "reason": "citation introuvable dans la source (score 78)"
-   }
-  ]
- },
- "news_skipped": "passage déclenché par une modification du code"
+  "rejected": []
+ }
 }
