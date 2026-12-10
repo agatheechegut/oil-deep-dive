@@ -10,7 +10,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 |---|---|---|
 | Aperçu | Chiffres du jour, phrases écrites par le code, dernières news | toutes |
 | Prix et courbe | Brent et WTI spot, courbes à terme sur 24 mois, backwardation ou contango | EIA, Yahoo Finance |
-| Spreads | Brent − WTI, cracks 3-2-1, essence et diesel, spreads calendaires et leur historique | EIA, Yahoo Finance |
+| Spreads | Brent − WTI (spot et même échéance à terme), prime du Brent physique sur le Brent à terme, cracks 3-2-1, essence et diesel, spreads calendaires | EIA, Yahoo Finance |
 | Qualités et marchés | API et soufre de neuf bruts, bourses et contrats, méthode du Brent daté | référentiel, S&P Global |
 | Stocks | Stocks américains face à leur bande sur 5 ans, raffineries, production | EIA |
 | Prix à la pompe | Décomposition du litre de gazole et d'essence : brut, aval, accise, TVA | data.gouv.fr, EIA, Yahoo Finance |
@@ -22,7 +22,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 40 tests : calculs, connecteurs, garde-fous des agents
+pytest -q                                # 44 tests : calculs, connecteurs, garde-fous des agents
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
@@ -78,14 +78,15 @@ tests/                   tests ; les données de test fictives sont générées 
 - Les cracks utilisent les premiers mois NYMEX du brut et des produits, dont les échéances ne coïncident pas exactement.
 - La courbe du Brent est celle du contrat financier du NYMEX (BZ) fourni par Yahoo Finance, proche de l'ICE Brent mais pas identique.
 - Dans le prix à la pompe, le bloc « raffinage, logistique, distribution » est calculé par différence avec le Brent du jour.
-- Les dates d'expiration sont calculées à partir des règles des bourses et des jours fériés principaux.
+- Les dates d'expiration sont calculées à partir des règles des bourses et des jours fériés principaux ; elles servent aussi à écarter les contrats expirés des courbes.
+- Les premiers mois du Brent et du WTI ne portent pas sur le même mois de livraison : l'écart Brent − WTI à terme est aussi donné sur une même échéance.
 - Les API et teneurs en soufre des bruts sont indicatives.
 
 ## Sources
 
 | Donnée | Source | Accès |
 |---|---|---|
-| Prix spot, futures WTI, stocks, raffinage, production | [EIA, API v2](https://www.eia.gov/opendata/documentation.php) | gratuit, clé |
+| Prix spot, stocks, raffinage, production | [EIA, API v2](https://www.eia.gov/opendata/documentation.php) | gratuit, clé |
 | Courbes à terme, produits, euro-dollar | Yahoo Finance via yfinance | gratuit, non officiel, usage personnel |
 | Prix à la pompe | [data.gouv.fr, flux instantané](https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations) | Licence ouverte 2.0 |
 | Accise 2026 | [TotalEnergies](https://services.totalenergies.fr/fr/particuliers/conseils/energies-vehicules/carburants-thermiques/fixation-des-prix-du-carburant), [Service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31222) | |
