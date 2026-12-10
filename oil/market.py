@@ -9,12 +9,12 @@ import json
 from datetime import date
 from pathlib import Path
 
-from .compute import calendar, curve, pump, spreads, stocks
+from .compute import balance, calendar, correl, curve, positions, pump, spreads, stocks
 from .compute.series import change_over, last
 from .news.models import DataPoint
 from .paths import CACHE, FIXTURES, HISTORY, SITE_DATA, config, ensure_fixtures
-from .reference import exchanges, grades
-from .sources import carburants, dgec, eia, yahoo
+from .reference import chokepoints, exchanges, grades
+from .sources import carburants, cot, dgec, eia, yahoo
 from .sources.base import now_iso
 
 STOCK_KEYS = {"crude": "WCESTUS1", "cushing": "W_EPC0_SAX_YCUOK_MBBL", "spr": "WCSSTUS1",
@@ -36,11 +36,21 @@ def day_fr(iso: str | None) -> str:
     if not iso:
         return "—"
     d = date.fromisoformat(iso[:10])
-    return f"{d.day} {calendar.MONTHS_FR[d.month - 1]} {d.year}"
+    return f"{'1er' if d.day == 1 else d.day} {calendar.MONTHS_FR[d.month - 1]} {d.year}"
 
 
 def month_fr(ym: str) -> str:
     return f"{calendar.MONTHS_FR[int(ym[5:7]) - 1]} {ym[:4]}"
+
+
+def quarter_fr(q: str) -> str:
+    """« T3 2026 » ou « 3T26 » → « 3e trimestre 2026 »."""
+    q = q.strip()
+    if q.startswith("T"):
+        n, y = q[1], q.split()[-1]
+    else:
+        n, y = q[0], "20" + q[-2:]
+    return f"{'1er' if n == '1' else n + 'e'} trimestre {y}"
 
 
 def signed(v: float | None, d: int = 2) -> str:
@@ -70,11 +80,15 @@ def build(offline: bool = False, today: date | None = None) -> dict:
         statuses.append(got.status)
         eia_data.update(got.data or {})
     front = yahoo.fetch_front(cfg, offline_dir=fx)
+    mkts = yahoo.fetch_markets(cfg, offline_dir=fx)
     curves_f = yahoo.fetch_curves(cfg, today, offline_dir=fx)
     pumps = carburants.fetch(cfg, offline_dir=fx)
     note = dgec.fetch_latest(cfg, today, CACHE / "dgec", offline=offline)
-    statuses += [front.status, curves_f.status, pumps.status, note.status]
+    cot_us = cot.fetch_cftc(cfg, today, offline_dir=fx)
+    cot_ice = cot.fetch_ice(cfg, today, offline_dir=fx)
+    statuses += [front.status, mkts.status, curves_f.status, pumps.status, note.status, cot_us.status, cot_ice.status]
     fd = front.data or {}
+    md = mkts.data or {}
 
     m: dict = {"updated": now_iso(), "mode": "test" if offline else "live", "today": today.isoformat()}
 
@@ -87,6 +101,7 @@ def build(offline: bool = False, today: date | None = None) -> dict:
     }
     eurusd = last(fd.get("EURUSD=X", []))
     m["prices"]["eurusd"] = eurusd
+    m["prices"]["products"] = {"rbob": last(fd.get("RB=F", [])), "ulsd": last(fd.get("HO=F", []))}   # $/gallon
 
     # --- courbes ------------------------------------------------------------------------
     m["curves"] = {}
@@ -132,9 +147,49 @@ def build(offline: bool = False, today: date | None = None) -> dict:
             m["pump"]["fuels"][k] = c
     m["dgec"] = note.data or {}
 
+    # --- offre et demande (STEO), commerce américain, rendements de raffinage ---------------
+    steo_ids = cfg["eia"]["datasets"].get("steo", {}).get("series", {})
+    m["balance"] = balance.build({k: eia_data.get(k, []) for k in steo_ids}, today.isoformat()[:7])
+    m["balance"]["labels"] = steo_ids
+    kbd = lambda s: [(d, round(v / 1000, 3)) for d, v in s]
+    m["trade"] = {"imports": kbd(_trim(eia_data.get("WCRIMUS2", []), 2)),
+                  "exports": kbd(_trim(eia_data.get("WCREXUS2", []), 2)),
+                  "net": kbd(_trim(eia_data.get("WCRNTUS2", []), 2))}
+    ylabels = cfg["eia"]["datasets"].get("yields", {}).get("series", {})
+    ylast = [eia_data[k][-1][0] for k in ylabels if eia_data.get(k)]
+    ym = max(ylast) if ylast else None
+    m["yields"] = {"month": ym, "items": [{"id": k, "label": lab, "pct": dict(eia_data.get(k, [])).get(ym)}
+                                          for k, lab in ylabels.items() if dict(eia_data.get(k, [])).get(ym) is not None]}
+
+    # --- positions des opérateurs (COT) ---------------------------------------------------
+    m["positions"] = {}
+    for src_got, conf, url in ((cot_us, cfg["cot"]["cftc"], cfg["cot"]["cftc"]["page_url"]),
+                               (cot_ice, cfg["cot"]["ice"], cfg["cot"]["ice"]["page_url"])):
+        for key, c in conf["contracts"].items():
+            s = positions.summary((src_got.data or {}).get(key, []), int(cfg["cot"].get("years", 3)))
+            if s:
+                m["positions"][key] = dict(s, label=c["label"], source_url=url)
+
+    # --- corrélations et volatilité ---------------------------------------------------------
+    brent_d = fd.get("BZ=F", [])
+    others = {"wti": ("WTI (CL=F)", fd.get("CL=F", []), "log"),
+              "dollar": ("Indice dollar (DXY)", md.get("DX-Y.NYB", []), "log"),
+              "sp500": ("S&P 500", md.get("^GSPC", []), "log"),
+              "gold": ("Or (GC=F)", md.get("GC=F", []), "log"),
+              "copper": ("Cuivre (HG=F)", md.get("HG=F", []), "log"),
+              "gas": ("Gaz Henry Hub (NG=F)", fd.get("NG=F", []), "log"),
+              "ovx": ("Volatilité implicite OVX (variation)", md.get("^OVX", []), "diff")}
+    others = {k: v for k, v in others.items() if v[1]}
+    m["correlations"] = {"base": "Brent premier mois (BZ=F)", "short": 60, "long": 250,
+                         "table": correl.table(brent_d, others) if brent_d else {},
+                         "vol": {"brent_20": correl.realized_vol(brent_d, 20), "brent_60": correl.realized_vol(brent_d, 60),
+                                 "wti_20": correl.realized_vol(fd.get("CL=F", []), 20),
+                                 "ovx": last(md.get("^OVX", [])), "ovx_series": _trim(md.get("^OVX", []), 2)},
+                         "rate": last(md.get("^IRX", []))}
+
     # --- calendrier et référentiel --------------------------------------------------------
     m["calendar"] = {"upcoming": calendar.upcoming(today), "monthly": calendar.MONTHLY}
-    m["reference"] = {"grades": grades(), "exchanges": exchanges()}
+    m["reference"] = {"grades": grades(), "exchanges": exchanges(), "chokepoints": chokepoints()}
 
     m["sources"] = [s.__dict__ for s in statuses]
     m["datapoints"] = [d.model_dump() for d in datapoints(m, cfg)]
@@ -147,7 +202,7 @@ def datapoints(m: dict, cfg: dict) -> list[DataPoint]:
     eia_url, y_url = cfg["eia"]["page_url"], cfg["yahoo"]["page_url"]
     out: list[DataPoint] = []
 
-    digits = {"$/b": 2, "Mb": 1, "Mb/j": 2, "€/L": 3, "%": 1}
+    digits = {"$/b": 2, "Mb": 1, "Mb/j": 2, "€/L": 3, "%": 1, "contrats": 0}
 
     def add(label, value, unit, url, src, formula=None):
         if value is None:
@@ -202,6 +257,37 @@ def datapoints(m: dict, cfg: dict) -> list[DataPoint]:
             cfg["carburants"]["page_url"], "data.gouv.fr")
         add(f"Part des taxes dans le prix du {f['label']}", f["taxes_pct"], "%", cfg["carburants"]["page_url"],
             "calcul (accise et TVA)")
+    # V1 : bilan mondial, OPEP, positions, flux
+    bl = m.get("balance") or {}
+    steo_url = cfg["eia"]["datasets"].get("steo", {}).get("page_url", eia_url)
+    cur_q = next((q for q in bl.get("quarters", []) if q["forecast"]), None)
+    if cur_q:
+        add(f"Solde mondial production moins consommation, {quarter_fr(cur_q['q'])} (prévision EIA)", cur_q["balance"], "Mb/j",
+            steo_url, "EIA STEO, calcul", "PAPR_WORLD − PATC_WORLD")
+    spare = (bl.get("opec") or {}).get("spare_ref")
+    if spare is not None and bl.get("ref_month"):
+        add(f"Capacité de production disponible de l'OPEP, {month_fr(bl['ref_month'])}", spare, "Mb/j", steo_url,
+            "EIA STEO (COPS_OPEC)")
+    for key in ("wti", "brent"):
+        ps = (m.get("positions") or {}).get(key)
+        if ps:
+            add(f"Position nette des money managers, {ps['label']}, semaine au {day_fr(ps['date'])}", ps["mm_net"],
+                "contrats", ps["source_url"], "Commitments of Traders, calcul", "positions longues − positions courtes")
+            add(f"Rang de cette position nette sur 3 ans ({ps['label']})", ps["percentile"], "%", ps["source_url"],
+                "Commitments of Traders, calcul", "part des semaines où la position nette était inférieure ou égale")
+    if m.get("trade", {}).get("net"):
+        d, v = m["trade"]["net"][-1]
+        add(f"Importations nettes de brut des États-Unis, semaine au {day_fr(d)}", v, "Mb/j", eia_url, "EIA (WCRNTUS2)")
+    ck = (m.get("reference") or {}).get("chokepoints")
+    if ck:
+        h = next((r for r in ck["rows"] if r["id"] == "hormuz"), None)
+        if h:
+            q, v = h["values"][-1]
+            add(f"Pétrole transitant par le détroit d'Ormuz, {quarter_fr(q)}", v, "Mb/j", ck["source"]["url"],
+                "EIA, Global Energy Security")
+    ovx = (m.get("correlations") or {}).get("vol", {}).get("ovx")
+    if ovx:
+        add(f"Volatilité implicite du pétrole (OVX) au {day_fr(ovx[0])}", ovx[1], "%", y_url, "Yahoo Finance (^OVX)")
     return out
 
 
@@ -244,6 +330,17 @@ def highlights(m: dict) -> list[str]:
     g = m["pump"]["fuels"].get("gazole")
     if g:
         out.append(f"Le gazole se vend en moyenne {fr(g['ttc'], 3)} €/L en France, dont {fr(g['taxes_pct'], 1)} % de taxes.")
+    bl = m.get("balance") or {}
+    cur_q = next((q for q in bl.get("quarters", []) if q["forecast"]), None)
+    if cur_q:
+        sens = "un excédent" if cur_q["balance"] > 0 else "un déficit"
+        out.append(f"L'EIA prévoit {sens} de {fr(abs(cur_q['balance']))} Mb/j entre production et consommation mondiales "
+                   f"au {quarter_fr(cur_q['q'])}.")
+    ps = (m.get("positions") or {}).get("wti")
+    if ps and ps.get("percentile") is not None:
+        sens = "acheteurs nets" if ps["mm_net"] > 0 else "vendeurs nets"
+        out.append(f"Les money managers sont {sens} de {fr(abs(ps['mm_net']), 0)} contrats WTI (semaine au {day_fr(ps['date'])}), "
+                   f"une position égale ou supérieure à celle de {fr(ps['percentile'], 0)} % des semaines des trois dernières années.")
     return out
 
 

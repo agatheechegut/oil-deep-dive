@@ -2,6 +2,7 @@
 
     python -m oil.smoke                              # interroge chaque source, écrit smoke-report.txt
     python -m oil.smoke --eia-facets petroleum/pri/fut   # liste les identifiants de séries d'une route EIA
+    python -m oil.smoke --eia-facets steo                # idem pour le Short-Term Energy Outlook (facette seriesId)
 
 Le rapport dit, pour chaque source, si elle répond, sa dernière date et un exemple de valeur.
 Envoie-le si une ligne est en erreur : il suffit pour corriger la configuration.
@@ -13,7 +14,7 @@ import os
 from datetime import date
 
 from .paths import ROOT, config
-from .sources import carburants, dgec, eia, yahoo
+from .sources import carburants, cot, dgec, eia, yahoo
 
 
 def main(argv=None):
@@ -37,6 +38,12 @@ def main(argv=None):
         note(f"EIA {name}", got, sample)
     got = yahoo.fetch_front(cfg)
     note("Yahoo premiers mois", got, "; ".join(f"{k} = {v[-1][1]:g}" for k, v in (got.data or {}).items() if v))
+    got = yahoo.fetch_markets(cfg)
+    note("Yahoo marchés liés", got, "; ".join(f"{k} = {v[-1][1]:g}" for k, v in (got.data or {}).items() if v))
+    for label, fn in (("CFTC COT", cot.fetch_cftc), ("ICE COT", cot.fetch_ice)):
+        got = fn(cfg, date.today())
+        note(label, got, "; ".join(f"{k} : {len(v)} semaines, MM net {v[-1]['mm_long'] - v[-1]['mm_short']:,} au {v[-1]['date']}"
+                                   for k, v in (got.data or {}).items() if v))
     got = yahoo.fetch_curves(cfg, date.today())
     note("Yahoo courbes", got, "; ".join(f"{k} : {len(v)} échéances, M1 {v[0]['symbol']} = {v[0]['price']:g}"
                                           for k, v in (got.data or {}).items() if v))

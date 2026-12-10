@@ -23,7 +23,7 @@ def config() -> dict:
 def ensure_fixtures() -> None:
     """Les données de test fictives sont générées à la demande (elles ne sont pas versionnées)."""
     import runpy
-    for name, marker in (("make_market_fixtures.py", FIXTURES / "market" / "meta.json"),
+    for name, marker in (("make_market_fixtures.py", FIXTURES / "market" / "ice_cot.csv"),
                          ("make_news_fixtures.py", FIXTURES / "news" / "articles.json")):
         if not marker.exists():
             runpy.run_path(str(FIXTURES / name), run_name="__main__")
