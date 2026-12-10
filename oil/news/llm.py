@@ -60,19 +60,29 @@ def ask(llm: LLM, agent: str, system: str, user: str, schema: type[T], retries: 
     return None
 
 
+def _scrub(text: str) -> str:
+    """Retire l'identifiant de compte que certains fournisseurs mettent dans leurs messages d'erreur
+    (le journal du run est public)."""
+    return re.sub(r"organization `[^`]*`", "organization <compte>", text)
+
+
+_TOO_LARGE = re.compile(r"Limit (\d+), Requested (\d+)")
+
+
 def _note(llm, msg: str) -> None:
     """Garde les incidents LLM du run (écrits dans run.json, pour le diagnostic)."""
     log = getattr(llm, "log", None)
     if isinstance(log, list) and len(log) < 40:
-        log.append(msg[:400])
+        log.append(_scrub(msg)[:400])
 
 
 # --- Fournisseurs compatibles OpenAI (GitHub Models, Groq, Gemini) -------------------------
 
 PRESETS = {
-    # Groq, offre gratuite (sans carte). Limites vérifiées le 10 déc. 2026, PAR MODÈLE :
-    # 1 000 requêtes/jour, 8 000 tokens/minute, 200 000 tokens/jour → un modèle par
-    # famille d'agents pour cumuler trois quotas, et des appels espacés.
+    # Groq, offre gratuite (sans carte). Limites PAR MODÈLE (doc du 10 déc. 2026) : 1 000 requêtes/jour,
+    # 8 000 tokens/minute, 200 000 tokens/jour → un modèle par famille d'agents pour cumuler les quotas,
+    # et des appels espacés. Le budget de réponse (max_tokens) compte dans la limite par minute :
+    # une requête trop grosse est réduite automatiquement (voir _call).
     # Le vérificateur et le contrôleur tournent sur une autre famille de modèle (Qwen) que
     # l'extracteur et l'analyste (gpt-oss) : ils ne valident pas les erreurs de leur propre modèle.
     "groq": {
@@ -86,7 +96,7 @@ PRESETS = {
         # (Qwen ne raisonne pas du tout à l'effort « default » sur Groq : on le fixe.)
         "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "medium", "max_tokens": 3500},
                   "openai/gpt-oss-20b": {"reasoning_effort": "low"},
-                  "qwen/qwen3.8-27b": {"reasoning_effort": "low", "max_tokens": 4000}},
+                  "qwen/qwen3.8-27b": {"reasoning_effort": "low", "max_tokens": 3000}},
         # Si Qwen est surchargé ou au quota du jour, sa tâche passe à gpt-oss-120b, puis l'inverse.
         "fallback": {"qwen/qwen3.8-27b": "openai/gpt-oss-120b", "openai/gpt-oss-120b": "qwen/qwen3.8-27b",
                      "openai/gpt-oss-20b": "openai/gpt-oss-120b"},
@@ -137,7 +147,7 @@ class OpenAICompatLLM:
             if not fb or fb in self.dead_models or self.exhausted:
                 raise
             # Modèle indisponible (surcharge, quota du jour) : même fournisseur, autre modèle.
-            print(f"[llm] {agent} : {model} indisponible, essai avec {fb} ({str(e)[:160]})")
+            print(f"[llm] {agent} : {model} indisponible, essai avec {fb} ({_scrub(str(e))[:160]})")
             return self._call(fb, system, user)
 
     def _call(self, model: str, system: str, user: str) -> str:
@@ -165,7 +175,17 @@ class OpenAICompatLLM:
                 time.sleep(5 * (attempt + 1))
                 continue
             self.calls += 1
-            last = f"HTTP {r.status_code} {r.text[:200]}"
+            last = f"HTTP {r.status_code} {_scrub(r.text)[:200]}"
+            if r.status_code in (413, 429) and "too large" in r.text.lower():
+                # La requête seule dépasse la limite par minute du modèle : attendre ne sert à rien.
+                # On réduit le budget de réponse d'autant, sinon on passe au modèle de secours.
+                m = _TOO_LARGE.search(r.text)
+                cut = (int(m.group(2)) - int(m.group(1)) + 300) if m else int(body["max_tokens"] * 0.4)
+                if body["max_tokens"] - cut >= 1000 and attempt < 4:
+                    print(f"[llm] {model} : requête trop grosse, réponse plafonnée à {body['max_tokens'] - cut} tokens")
+                    body["max_tokens"] -= cut
+                    continue
+                raise LLMUnavailable(f"{self.name} ({model}) : requête trop grosse pour la limite par minute")
             if r.status_code == 429:
                 retry = float(r.headers.get("retry-after", "0") or 0)
                 daily = retry > 300 or any(k in r.text.lower() for k in ("per day", "tpd", "rpd"))
@@ -175,9 +195,9 @@ class OpenAICompatLLM:
                         if all(m in self.dead_models for m in set(self.models.values())):
                             self.exhausted = True
                     raise LLMUnavailable(f"{self.name} ({model}) : quota atteint (429, "
-                                         f"retry-after {retry:g} s) {r.text[:160]}")
+                                         f"retry-after {retry:g} s) {_scrub(r.text)[:160]}")
                 pause = max(retry, 15 * (attempt + 1))
-                print(f"[llm] {model} : limite par minute, pause de {pause:g} s ({r.text[:120]})")
+                print(f"[llm] {model} : limite par minute, pause de {pause:g} s ({_scrub(r.text)[:200]})")
                 time.sleep(pause)                            # quota par minute : on attend
                 continue
             if (r.status_code == 400 and "response_format" in body
@@ -194,7 +214,7 @@ class OpenAICompatLLM:
                 time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code >= 400:
-                raise LLMUnavailable(f"{self.name} ({model}) : erreur {r.status_code} {r.text[:200]}")
+                raise LLMUnavailable(f"{self.name} ({model}) : erreur {r.status_code} {_scrub(r.text)[:200]}")
             try:
                 content = r.json()["choices"][0]["message"]["content"] or ""
             except (ValueError, KeyError, IndexError, TypeError):
@@ -203,7 +223,7 @@ class OpenAICompatLLM:
                     self.exhausted = True
                 raise LLMUnavailable(
                     f"{self.name} : réponse inexploitable (HTTP {r.status_code}, "
-                    f"type {r.headers.get('content-type', '?')}, modèle {model}) : {r.text[:300]!r}")
+                    f"type {r.headers.get('content-type', '?')}, modèle {model}) : {_scrub(r.text)[:300]!r}")
             self.bad_streak = 0
             if not content.strip():    # tout le budget parti en raisonnement : réponse vide
                 raise LLMUnavailable(f"{self.name} ({model}) : réponse vide")
