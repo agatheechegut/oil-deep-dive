@@ -1,48 +1,283 @@
 {
- "updated": "2026-12-10T14:05:06+00:00",
+ "updated": "2026-12-10T14:34:36+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-356-strait-of-hormuz",
+    "id": "E-356-india",
     "commodity": "oil",
-    "title": "Attaques pétroliers et retards au détroit du Hormuz",
+    "title": "Impact du prix du pétrole sur l'Inde",
     "date": "2026-12-10",
     "site_id": null,
     "country_iso": "356",
     "lat": null,
     "lon": null,
     "fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
      "F5",
      "F6",
-     "F11",
-     "F12",
-     "F13",
-     "F14"
+     "F14",
+     "F15",
+     "F16",
+     "F17",
+     "F22",
+     "F23",
+     "F24",
+     "F25"
     ],
     "modules": [
+     "demande",
      "flux",
      "geopolitique",
-     "offre"
+     "politique",
+     "prix"
     ],
     "status": "confirme"
    },
    "facts": [
     {
-     "id": "F5",
-     "claim": "India a réduit de 80 % les frais de transbordement STS à Kochi pour attirer le trafic de pétrole brut, de GNL et de LPG.",
-     "quote": "Port Authority of Kochi in southwestern India slashed key port charges for ship-to-ship (STS) transshipment operations at its outer anchorage by 80%",
-     "article_id": "A723d7e31b3",
+     "id": "F1",
+     "claim": "India, le troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut, ce qui augmente les pressions fiscales, l’inflation et pèse sur le roupie.",
+     "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
+     "article_id": "A3a20143dd9",
      "entities": [
-      "India",
-      "Kochi",
-      "Strait of Hormuz"
+      "India"
      ],
      "site_id": null,
      "country_iso": "356",
      "modules": [
-      "flux",
-      "offre"
+      "geopolitique",
+      "demande"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F2",
+     "claim": "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique.",
+     "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
+     "article_id": "A3a20143dd9",
+     "entities": [
+      "Brent"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "90"
+     ],
+     "evidence": [
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
+       "match_score": 98.66666666666667
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F3",
+     "claim": "La guerre entre les États-Unis et l’Iran, débutée en février, a contribué à faire grimper les prix du pétrole.",
+     "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
+     "article_id": "A3a20143dd9",
+     "entities": [
+      "US",
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "geopolitique",
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "the US-Iran war, which began in February, lifted oil prices",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F4",
+     "claim": "India est très vulnérable aux hausses de prix du brut, ce qui exerce une pression fiscale, stimule l’inflation et pèse sur le roupie.",
+     "quote": "India, the world’s third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
+     "article_id": "Ac6beee79ee",
+     "entities": [
+      "India"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "geopolitique",
+      "demande"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "India, the world’s third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F5",
+     "claim": "Le Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique.",
+     "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
+     "article_id": "Ac6beee79ee",
+     "entities": [
+      "Brent"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 1,
+     "numbers": [
+      "90"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
+       "match_score": 98.66666666666667
+      },
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F6",
+     "claim": "La guerre entre les États-Unis et l’Iran, débutée en février, a fait monter les prix du pétrole.",
+     "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
+     "article_id": "Ac6beee79ee",
+     "entities": [
+      "US",
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "geopolitique",
+      "prix"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
+       "match_score": 99.33333333333333
+      },
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "the US-Iran war, which began in February, lifted oil prices",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F14",
+     "claim": "India a réduit de 80 % les frais de transbordement STS au port de Kochi pour attirer les opérations de transshipment de pétrole brut, de GNL et de LPG.",
+     "quote": "Port Authority of Kochi in southwestern India slashed key port charges for ship-to-ship (STS) transshipment operations at its outer anchorage by 80%",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "India",
+      "Kochi"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "politique",
+      "flux"
      ],
      "impact": 2,
      "numbers": [
@@ -62,20 +297,79 @@
      "reject_reason": null
     },
     {
-     "id": "F6",
-     "claim": "Les attaques contre des pétroliers près du détroit du Hormuz se sont étendues aux zones hors du goulet, notamment à Fujairah, augmentant les risques pour les exportations gazières du Golfe.",
-     "quote": "The tanker attacks near the Strait of Hormuz have expanded to areas outside the chokepoint and offshore Fujairah in the United Arab Emirates",
+     "id": "F15",
+     "claim": "Les opérations STS se déplacent vers l’Inde en raison de menaces croissantes à la navigation dans les zones STS du Golfe d’Oman.",
+     "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
      "article_id": "A723d7e31b3",
      "entities": [
-      "Strait of Hormuz",
-      "UAE",
+      "India",
+      "Gulf of Oman",
+      "Strait of Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "geopolitique",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A723d7e31b3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F16",
+     "claim": "Au moins cinq pétroliers ont été attaqués dans les eaux du Golfe d’Oman la semaine dernière, dont trois à proximité de Fujairah.",
+     "quote": "At least five tankers at anchorages in the Gulf of Oman have been attacked over the past week, including at least three vessels off Fujairah",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "Gulf of Oman",
       "Fujairah"
      ],
      "site_id": null,
      "country_iso": "784",
      "modules": [
-      "geopolitique",
-      "flux"
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A723d7e31b3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "At least five tankers at anchorages in the Gulf of Oman have been attacked over the past week, including at least three vessels off Fujairah",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F17",
+     "claim": "Les attaques sur les pétroliers se sont étendues aux zones hors du détroit et à Fujairah, représentant une nouvelle menace pour les exportations pétrolières du Golfe.",
+     "quote": "The tanker attacks near the Strait of Hormuz have expanded to areas outside the chokepoint and offshore Fujairah in the United Arab Emirates",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "Strait of Hormuz",
+      "Fujairah",
+      "United Arab Emirates"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "geopolitique"
      ],
      "impact": 3,
      "numbers": [],
@@ -93,7 +387,7 @@
        "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
        "domain": "gcaptain.com",
        "origin": "gcaptain.com",
-       "quote": "Iran struck several vessels around Fujairah over the past week",
+       "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
        "match_score": 100.0
       }
      ],
@@ -101,19 +395,18 @@
      "reject_reason": null
     },
     {
-     "id": "F11",
-     "claim": "Des pétroliers évitent la zone proche du détroit d'Hormuz en raison d'attaques récentes.",
+     "id": "F22",
+     "claim": "Des pétroliers évitent la zone proche de l’estuaire d’Hormuz en raison d’attaques récentes.",
      "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
      "article_id": "A446c771a77",
      "entities": [
-      "Strait of Hormuz",
-      "attacks"
+      "Hormuz"
      ],
      "site_id": null,
      "country_iso": "364",
      "modules": [
-      "geopolitique",
-      "flux"
+      "flux",
+      "geopolitique"
      ],
      "impact": 3,
      "numbers": [],
@@ -131,7 +424,7 @@
        "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded",
+       "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
        "match_score": 100.0
       }
      ],
@@ -139,22 +432,22 @@
      "reject_reason": null
     },
     {
-     "id": "F12",
-     "claim": "Au moins six navires se trouvent en attente dans le Golfe d'Oman et la mer d'Arabie.",
+     "id": "F23",
+     "claim": "Au moins six navires se trouvent en attente dans le Golfe d’Oman et la mer d’Arabie.",
      "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
      "article_id": "A446c771a77",
      "entities": [
       "Fujairah",
       "Sohar",
-      "Gulf of Oman",
+      "Oman",
       "Arabian Sea"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "512",
      "modules": [
       "flux"
      ],
-     "impact": 2,
+     "impact": 3,
      "numbers": [],
      "evidence": [
       {
@@ -170,7 +463,7 @@
      "reject_reason": null
     },
     {
-     "id": "F13",
+     "id": "F24",
      "claim": "Le nombre de navires ancrés à Fujairah a chuté de plus de 40 entre le 3 et le 6 décembre.",
      "quote": "The number of vessels in the Fujairah anchorage fell by more than 40 from Dec. 3 to Dec. 6",
      "article_id": "A446c771a77",
@@ -182,7 +475,7 @@
      "modules": [
       "flux"
      ],
-     "impact": 2,
+     "impact": 3,
      "numbers": [
       "40",
       "3",
@@ -202,8 +495,8 @@
      "reject_reason": null
     },
     {
-     "id": "F14",
-     "claim": "Les retards entraînent des temps d'attente plus longs pour les pétroliers de transbordement, retardant les livraisons.",
+     "id": "F25",
+     "claim": "Les retards entraînent des temps d’attente plus longs pour les pétroliers de transbordement, retardant leurs livraisons.",
      "quote": "The delays will not only lead to late deliveries, but also result in longer waiting times for shuttle tankers",
      "article_id": "A446c771a77",
      "entities": [
@@ -232,94 +525,351 @@
    ],
    "brief": false,
    "summary": {
-    "event_id": "E-356-strait-of-hormuz",
-    "title": "Attaques pétroliers et retards au détroit du Hormuz",
+    "event_id": "E-356-india",
+    "title": "Impact du prix du pétrole sur l'Inde",
     "bullets": [
-     "Les attaques contre des pétroliers près du détroit du Hormuz se sont étendues aux zones hors du goulet, notamment à Fujairah, augmentant les risques pour les exportations gazières du Golfe. [F6]",
-     "Des pétroliers évitent la zone proche du détroit d'Hormuz en raison d'attaques récentes. [F11]",
-     "Au moins six navires se trouvent en attente dans le Golfe d'Oman et la mer d'Arabie, et le nombre de navires ancrés à Fujairah a chuté de plus de 40 entre le 3 et le 6 décembre. [F12] [F13]",
-     "Les retards entraînent des temps d'attente plus longs pour les pétroliers de transbordement, retardant les livraisons. [F14]",
-     "India a réduit de 80 % les frais de transbordement STS à Kochi pour attirer le trafic de pétrole brut, de GNL et de LPG. [F5]"
+     "L'Inde, troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut, ce qui augmente les pressions fiscales, l’inflation et pèse sur le roupie. [F1] [F4]",
+     "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique. [F2] [F5]",
+     "La guerre entre les États-Unis et l’Iran, débutée en février, a contribué à faire grimper les prix du pétrole. [F3] [F6]"
     ]
    },
-   "analysis": {
-    "event_id": "E-356-strait-of-hormuz",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Les attaques contre des pétroliers près du détroit du Hormuz se sont étendues aux zones hors du goulet, notamment à Fujairah, augmentant les risques pour les exportations gazières du Golfe [F6]. Des pétroliers évitent la zone proche du détroit d'Hormuz en raison d'attaques récentes [F11]. Au moins six navires attendent dans le Golfe d'Oman et la mer d'Arabie [F12]. Le nombre de navires ancrés à Fujairah a chuté de plus de 40 entre le 3 et le 6 décembre [F13]. Les retards entraînent des temps d'attente plus longs pour les pétroliers de transbordement, retardant les livraisons [F14]. L'Inde a réduit de 80 % les frais de transbordement STS à Kochi pour attirer le trafic de pétrole brut, de GNL et de LPG [F5]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "La chute de plus de 40 navires ancrés à Fujairah représente une réduction immédiate de la capacité de transbordement locale, tandis que six navires en attente indiquent un goulot d'étranglement supplémentaire. La réduction de 80 % des frais de transbordement à Kochi constitue un incitatif économique majeur pour détourner le trafic de la région du Golfe."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Les faits rapportés couvrent la période du 3 au 8 décembre 2026, suggérant que les perturbations sont en cours et susceptibles de durer plusieurs jours à quelques semaines selon l'évolution des attaques."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Le trafic peut être compensé par le port de Kochi, qui propose des frais STS réduits de 80 % pour attirer les cargaisons, ainsi que par l'utilisation de routes alternatives hors du détroit, bien que ces options ne soient pas détaillées dans les faits."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le canal de transmission vers les prix concerne l'écart Brent‑WTI, qui était de 17.15 $/b le 8 décembre 2026 [D3]; une tension supplémentaire sur l'offre hors États‑Unis pourrait élargir cet écart. Le crack 3‑2‑1 à 34.37 $/b (NYMEX, premiers mois) indique déjà une pression sur les produits raffinés [D10]. Les indicateurs à surveiller sont donc D3 (écart Brent‑WTI) et D10 (crack)."
-     }
-    ],
-    "impact_direction": "neutre",
-    "horizon": "court",
-    "confidence": 0.78
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
+   "analysis": null,
+   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - Chiffres sans source : 12.6, 100\n- Le passage « Le Brent spot s'établit à 101.36 $/b, soit 0,13 ≈ 12.6 % au-dessus du seuil de 90 $/b » introduit un prix précis non soutenu par aucun fait ni donnée fourni, et contredit la caractérisation des faits [F2]/[F5] qui décrivent un Brent ayant « eu du mal à rester en dessous de 90 dollars » et ayant « légèrement augmenté », ce qui suggère un prix proche de 90 et non 101.36 (soit +12.6 %).\n- Le passage « Le canal de transmission vers les prix est le Brent spot (D1) et l'écart Brent‑WTI (D3) » cite des données Dx qui n'existent pas dans les matériaux fournis (la section données et calculs est vide).",
+   "computed": [
+    {
+     "id": "C1",
+     "label": "Écart du Brent par rapport à 90 $/b",
+     "value": 0.13,
+     "unit": "fraction",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "(101.36-90)/90"
+    }
+   ],
    "control": {
-    "event_id": "E-356-strait-of-hormuz",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "« Les faits rapportés couvrent la période du 3 au 8 décembre 2026 » : la donnée [D10] est datée du 10 décembre, donc la période couverte s'étend en réalité au 10 décembre.",
-     "« un incitatif économique majeur pour détourner le trafic de la région du Golfe » : le fait [F5] indique simplement que l'Inde veut « attirer le trafic de pétrole brut, de GNL et de LPG » ; la spécificité « de la région du Golfe » est une inférence contextuelle raisonnable mais non explicite dans le fait.",
-     "« l'utilisation de routes alternatives hors du détroit » n'apparaît dans aucun fait ni donnée ; le texte le signale (« bien que ces options ne soient pas détaillées dans les faits »), ce qui est correct, mais la mention reste une hypothèse non sourcée."
+    "event_id": "E-356-india",
+    "passed": false,
+    "issues": [
+     "Le passage « Le Brent spot s'établit à 101.36 $/b, soit 0,13 ≈ 12.6 % au-dessus du seuil de 90 $/b » introduit un prix précis non soutenu par aucun fait ni donnée fourni, et contredit la caractérisation des faits [F2]/[F5] qui décrivent un Brent ayant « eu du mal à rester en dessous de 90 dollars » et ayant « légèrement augmenté », ce qui suggère un prix proche de 90 et non 101.36 (soit +12.6 %).",
+     "Le passage « Le canal de transmission vers les prix est le Brent spot (D1) et l'écart Brent‑WTI (D3) » cite des données Dx qui n'existent pas dans les matériaux fournis (la section données et calculs est vide)."
     ],
-    "ungrounded_numbers": [],
+    "notes": [
+     "Le passage « Le marché mondial du Brent tourne autour de 100 Mb/j » est une donnée de contexte général non soutenue par aucun fait ni donnée fourni."
+    ],
+    "ungrounded_numbers": [
+     "12.6",
+     "100"
+    ],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-10T14:12:28.065209Z"
+    "checked_at": "2026-12-10T14:42:50.003105Z"
    }
   },
   {
    "event": {
-    "id": "E-156-divers",
+    "id": "E-xx-rupee",
     "commodity": "oil",
-    "title": "Changements de consommation et de raffinage en Chine",
-    "date": "2026-12-10",
+    "title": "Rupee se renforce face au dollar",
+    "date": "2026-12-09",
     "site_id": null,
-    "country_iso": "156",
+    "country_iso": null,
     "lat": null,
     "lon": null,
     "fact_ids": [
      "F7",
-     "F8",
-     "F9",
-     "F10"
+     "F8"
     ],
     "modules": [
-     "demande",
-     "offre",
-     "prix",
-     "raffinage"
+     "prix"
     ],
     "status": "source_unique"
    },
    "facts": [
     {
      "id": "F7",
-     "claim": "La demande mondiale de pétrole a chuté d'environ 8 % en Chine cette année, atteignant 716 milliards de tonnes, un record historique.",
+     "claim": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
+     "quote": "softening of crude oil prices amid rising global supplies is supporting the rupee",
+     "article_id": "A2f11ca7da4",
+     "entities": [
+      "crude oil"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A2f11ca7da4",
+       "url": "https://www.thehindubusinessline.com/markets/forex/rupee-rises-3-paise-to-9261-against-us-dollar-in-early-trade/article71794142.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "softening of crude oil prices amid rising global supplies is supporting the rupee",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Le rupee a gagné 3 paise contre le dollar américain.",
+     "quote": "The rupee appreciated 3 paise to 92.61 against the US dollar",
+     "article_id": "A2f11ca7da4",
+     "entities": [
+      "rupee",
+      "US dollar"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "3",
+      "92.61"
+     ],
+     "evidence": [
+      {
+       "article_id": "A2f11ca7da4",
+       "url": "https://www.thehindubusinessline.com/markets/forex/rupee-rises-3-paise-to-9261-against-us-dollar-in-early-trade/article71794142.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "The rupee appreciated 3 paise to 92.61 against the US dollar",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-xx-rupee",
+    "title": "Rupee se renforce face au dollar",
+    "bullets": [
+     "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee. [F7]",
+     "Le rupee a gagné 3 paise contre le dollar américain. [F8]"
+    ]
+   },
+   "analysis": null,
+   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - « L'appréciation du rupee a été constatée immédiatement lors de la publication des données de prix du brut » : aucun fait ni donnée cité ne soutient cette affirmation temporelle ; [F7] et [F8] ne précisent ni le moment de la constatation ni sa simultanéité avec une publication de données.",
+   "computed": [],
+   "control": {
+    "event_id": "E-xx-rupee",
+    "passed": false,
+    "issues": [
+     "« L'appréciation du rupee a été constatée immédiatement lors de la publication des données de prix du brut » : aucun fait ni donnée cité ne soutient cette affirmation temporelle ; [F7] et [F8] ne précisent ni le moment de la constatation ni sa simultanéité avec une publication de données."
+    ],
+    "notes": [
+     "« observable via le Brent spot à 101,36 $/b [D1] » : un niveau ponctuel ne démontre pas à lui seul une baisse ; la formulation pourrait laisser entendre que le prix de 101,36 $/b constitue la preuve du mouvement, alors qu'il s'agit simplement du niveau courant de l'indicateur à surveiller."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T14:45:37.578691Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-alaska",
+    "commodity": "oil",
+    "title": "Alaska: Production et demande de carburants",
+    "date": "2026-12-09",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F10",
+     "F11",
+     "F12",
+     "F13"
+    ],
+    "modules": [
+     "demande",
+     "flux",
+     "raffinage"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F10",
+     "claim": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État.",
+     "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
+     "article_id": "A9e5086861d",
+     "entities": [
+      "Alaska"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage",
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A9e5086861d",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "La demande de carburant jet est particulièrement forte en Alaska en raison de la nécessité des voyages aériens pour relier les communautés éloignées.",
+     "quote": "Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities.",
+     "article_id": "A9e5086861d",
+     "entities": [
+      "Alaska"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "demande"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A9e5086861d",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F12",
+     "claim": "La demande de carburant distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime.",
+     "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both people and goods throughout the state.",
+     "article_id": "A9e5086861d",
+     "entities": [
+      "Alaska"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "demande",
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A9e5086861d",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both peopl",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F13",
+     "claim": "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage sur le North Slope.",
+     "quote": "The North Slope contains some of the largest conventional oil fields in North America. Production from the North Slope gathers into Prudhoe Bay on the northern coast of Alaska where two refineries manufacture diesel fuel used directly in field operations.",
+     "article_id": "A9e5086861d",
+     "entities": [
+      "Prudhoe Bay",
+      "Fairbanks",
+      "North Slope"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage",
+      "demande"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A9e5086861d",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "The North Slope contains some of the largest conventional oil fields in North America. Production from the North Slope gathers into Prudhoe Bay on the northern coast of Alaska where two refineries man",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-alaska",
+    "title": "Alaska: Production et demande de carburants",
+    "bullets": [
+     "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État. [F10]",
+     "La demande de carburant jet est particulièrement forte en Alaska en raison de la nécessité des voyages aériens pour relier les communautés éloignées. [F11]",
+     "La demande de carburant distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime. [F12]",
+     "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage sur le North Slope. [F13]"
+    ]
+   },
+   "analysis": null,
+   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - « Les produits raffinés d'Alaska sont distribués par pipeline, rail, camion et navire, ce qui permet d'importer des produits depuis d'autres raffineries américaines en cas de besoin [F10] » : aucun fait cité ne mentionne les modes de distribution ni la capacité d'importation depuis d'autres raffineries américaines ; F10 se limite à indiquer que les raffineries d'Alaska fournissent la majorité des carburants de transport consommés dans l'État.",
+   "computed": [],
+   "control": {
+    "event_id": "E-840-alaska",
+    "passed": false,
+    "issues": [
+     "« Les produits raffinés d'Alaska sont distribués par pipeline, rail, camion et navire, ce qui permet d'importer des produits depuis d'autres raffineries américaines en cas de besoin [F10] » : aucun fait cité ne mentionne les modes de distribution ni la capacité d'importation depuis d'autres raffineries américaines ; F10 se limite à indiquer que les raffineries d'Alaska fournissent la majorité des carburants de transport consommés dans l'État."
+    ],
+    "notes": [
+     "La comparaison « modestes comparés aux 14,21 Mb/j de production de brut des États-Unis [D18] » oppose des volumes de produits raffinés (non chiffrés) à la production de brut nationale ; une référence à la production de produits raffinés américains serait plus homogène."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T14:50:14.784394Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-156-divers",
+    "commodity": "oil",
+    "title": "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année,…",
+    "date": "2026-12-10",
+    "site_id": null,
+    "country_iso": "156",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F18",
+     "F19",
+     "F20",
+     "F21"
+    ],
+    "modules": [
+     "demande",
+     "raffinage"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F18",
+     "claim": "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année, atteignant 716 millions de tonnes, un record de baisse.",
      "quote": "Oil consumption in the world's top crude buyer is forecast to fall about 8 percent this year to 716 million tons",
      "article_id": "Abc3083c9f6",
      "entities": [
@@ -330,7 +880,7 @@
      "modules": [
       "demande"
      ],
-     "impact": 2,
+     "impact": 1,
      "numbers": [
       "8",
       "716",
@@ -350,8 +900,8 @@
      "reject_reason": null
     },
     {
-     "id": "F8",
-     "claim": "La consommation de carburant routier en Chine devrait diminuer de 9,5 % cette année, tandis que la consommation de diesel devrait chuter de 12 %.",
+     "id": "F19",
+     "claim": "La consommation de carburant routier en Chine devrait chuter de 9,5 % cette année, tandis que la consommation de diesel devrait diminuer de 12 %.",
      "quote": "consumption of gasoline is expected to slump 9.5 percent this year and diesel by 12 percent",
      "article_id": "Abc3083c9f6",
      "entities": [
@@ -362,7 +912,7 @@
      "modules": [
       "demande"
      ],
-     "impact": 2,
+     "impact": 1,
      "numbers": [
       "9.5",
       "12"
@@ -381,8 +931,8 @@
      "reject_reason": null
     },
     {
-     "id": "F9",
-     "claim": "La capacité de raffinage en Chine devrait diminuer à 920 milliards de tonnes par an en 2027, contre 937 milliards de tonnes en 2026.",
+     "id": "F20",
+     "claim": "La capacité de raffinage en Chine devrait diminuer à 920 millions de tonnes par an en 2027, contre 937 millions de tonnes en 2026.",
      "quote": "Refining capacity is also expected to fall to 920 million tons a year, from 937 million tons in 2026",
      "article_id": "Abc3083c9f6",
      "entities": [
@@ -415,9 +965,9 @@
      "reject_reason": null
     },
     {
-     "id": "F10",
-     "claim": "La Chine a réduit ses importations de pétrole en réponse à la guerre en Iran, ce qui a contribué à maintenir les prix du pétrole à un niveau inférieur à 90 USD le baril.",
-     "quote": "If our demand hit the global market all at once, oil might not be at the $90 we're seeing today",
+     "id": "F21",
+     "claim": "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente enregistrée depuis la pandémie.",
+     "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent",
      "article_id": "Abc3083c9f6",
      "entities": [
       "China"
@@ -425,12 +975,11 @@
      "site_id": null,
      "country_iso": "156",
      "modules": [
-      "offre",
-      "prix"
+      "demande"
      ],
-     "impact": 3,
+     "impact": 1,
      "numbers": [
-      "90"
+      "1.4"
      ],
      "evidence": [
       {
@@ -438,7 +987,7 @@
        "url": "https://www.rigzone.com/news/wire/china_oil_demand_at_record_low_following_iran_war_sinopec_says-10-dec-2026-185278-article/?rss=true",
        "domain": "rigzone.com",
        "origin": "rigzone.com",
-       "quote": "If our demand hit the global market all at once, oil might not be at the $90 we're seeing today",
+       "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent",
        "match_score": 100.0
       }
      ],
@@ -446,247 +995,26 @@
      "reject_reason": null
     }
    ],
-   "brief": false,
+   "brief": true,
    "summary": {
     "event_id": "E-156-divers",
-    "title": "Changements de consommation et de raffinage en Chine",
+    "title": "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année,…",
     "bullets": [
-     "La demande mondiale de pétrole a chuté d'environ 8 % en Chine cette année, atteignant 716 milliards de tonnes, un record historique. [F7]",
-     "La consommation de carburant routier en Chine devrait diminuer de 9,5 % cette année, tandis que la consommation de diesel devrait chuter de 12 %. [F8]",
-     "La capacité de raffinage en Chine devrait diminuer à 920 milliards de tonnes par an en 2027, contre 937 milliards de tonnes en 2026. [F9]",
-     "La Chine a réduit ses importations de pétrole en réponse à la guerre en Iran, ce qui a contribué à maintenir les prix du pétrole à un niveau inférieur à 90 USD le baril. [F10]"
+     "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année, atteignant 716 millions de tonnes, un record de baisse. [F18]",
+     "La consommation de carburant routier en Chine devrait chuter de 9,5 % cette année, tandis que la consommation de diesel devrait diminuer de 12 %. [F19]",
+     "La capacité de raffinage en Chine devrait diminuer à 920 millions de tonnes par an en 2027, contre 937 millions de tonnes en 2026. [F20]",
+     "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente enregistrée depuis la pandémie. [F21]"
     ]
    },
    "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - Chiffres sans source : 57, 1.8, 3.6, 160.4\n- contrôle critique indisponible",
    "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
    "control": {
-    "event_id": "E-156-divers",
-    "passed": false,
-    "issues": [
-     "contrôle critique indisponible"
-    ],
-    "notes": [],
-    "ungrounded_numbers": [
-     "57",
-     "1.8",
-     "3.6",
-     "160.4"
-    ],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T14:18:10.071547Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-840-alaska",
-    "commodity": "oil",
-    "title": "Production et transport du pétrole en Alaska",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1",
-     "F2",
-     "F3",
-     "F4"
-    ],
-    "modules": [
-     "demande",
-     "flux",
-     "offre",
-     "raffinage"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "La production de pétrole brut sur le North Slope alaskaïen alimente les raffineries locales.",
-     "quote": "Alaska produces a large amount of crude oil compared with other PADD 5 states.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska",
-      "North Slope",
-      "crude oil"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "5"
-     ],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Alaska produces a large amount of crude oil compared with other PADD 5 states.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F2",
-     "claim": "Les raffineries d’Alaska produisent du diesel utilisé directement dans les opérations de forage.",
-     "quote": "two refineries manufacture diesel fuel used directly in field operations.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska",
-      "refineries",
-      "diesel"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "raffinage",
-      "demande"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "two refineries manufacture diesel fuel used directly in field operations.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F3",
-     "claim": "Le Trans‑Alaska Pipeline System transporte le pétrole brut vers les raffineries de Fairbanks et Valdez.",
-     "quote": "shipped on the Trans‑Alaska Pipeline System (TAPS) south to the Fairbanks refinery",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Trans‑Alaska Pipeline System",
-      "Fairbanks",
-      "Valdez"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "flux",
-      "raffinage"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "shipped on the Trans‑Alaska Pipeline System (TAPS) south to the Fairbanks refinery",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F4",
-     "claim": "Les carburants de transport sont distribués par pipeline, rail, camion et marine dans l’État.",
-     "quote": "distribute refined products via pipeline, rail, truck, and marine vessel",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska",
-      "pipeline",
-      "rail",
-      "truck",
-      "marine vessel"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "distribute refined products via pipeline, rail, truck, and marine vessel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-840-alaska",
-    "title": "Production et transport du pétrole en Alaska",
-    "bullets": [
-     "La production de pétrole brut sur le North Slope alaskaïen alimente les raffineries locales. [F1]",
-     "Les raffineries d’Alaska produisent du diesel utilisé directement dans les opérations de forage. [F2]",
-     "Le Trans‑Alaska Pipeline System transporte le pétrole brut vers les raffineries de Fairbanks et Valdez. [F3]",
-     "Les carburants de transport sont distribués par pipeline, rail, camion et marine dans l’État. [F4]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-840-alaska",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "La production de pétrole brut sur le North Slope alimente les raffineries locales [F1]. Les deux raffineries d’Alaska produisent du diesel utilisé directement dans les opérations de forage [F2]. Le Trans‑Alaska Pipeline System transporte le pétrole brut vers les raffineries de Fairbanks et Valdez [F3]. Les carburants raffinés sont distribués par pipeline, rail, camion et voie maritime dans l’État [F4]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Les faits fournis ne précisent pas le volume quotidien de production alaskienne, ainsi aucune comparaison quantitative avec la production totale américaine (14.21 Mb/j selon [D18]) n’est possible."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Les activités décrites sont en cours et n’ont pas de date de fin annoncée, indiquant une situation continue."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Aucune interruption n’étant signalée, aucune capacité de substitution (autres routes ou stocks) n’est requise."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "L’écart Brent − WTI spot est de 17.15 $/b [D3]; le Brent spot s’établit à 101.36 $/b [D1]. Ces indicateurs restent à surveiller pour détecter toute évolution du différentiel de prix entre le brut mondial et le brut américain."
-     }
-    ],
-    "impact_direction": "neutre",
-    "horizon": "court",
-    "confidence": 0.92
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "control": {
-    "event_id": "E-840-alaska",
     "passed": true,
     "issues": [],
-    "notes": [
-     "Le second paragraphe reformule [F4] en « Les carburants raffinés sont distribués… » alors que le fait original parle de « carburants de transport » ; la nuance entre carburants destinés au transport et carburants raffinés au sens large (peut inclure lubrifiants, bitume) est perdue."
-    ],
     "ungrounded_numbers": [],
     "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T14:23:53.507594Z"
+    "needs_human_review": true
    }
   }
  ],
@@ -721,7 +1049,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 8.56,
+   "value": 8.54,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -739,7 +1067,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 82.63,
+   "value": 82.84,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -748,7 +1076,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 4.59,
+   "value": 4.6,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -757,7 +1085,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 90.32,
+   "value": 90.51,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -766,7 +1094,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 7.95,
+   "value": 8.14,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -775,7 +1103,7 @@
   {
    "id": "D10",
    "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
-   "value": 34.37,
+   "value": 34.68,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",

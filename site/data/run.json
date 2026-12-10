@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-10T14:33:30+00:00",
+ "updated": "2026-12-10T14:34:36+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
-  "updated": "2026-12-10T14:05:06+00:00",
+  "updated": "2026-12-10T14:34:36+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,65 +12,71 @@
    },
    {
     "agent": "extracteur",
-    "out": 14
+    "out": 25
    },
    {
     "agent": "verificateur",
-    "confirmes": 2,
-    "source_unique": 12,
-    "rejetes": 0
+    "confirmes": 8,
+    "source_unique": 16,
+    "rejetes": 1
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 3,
+    "evenements": 4,
     "analyses": 3,
-    "breves": 0
+    "breves": 1
    },
    {
     "agent": "controleur",
-    "analyses_validees": 2,
+    "analyses_validees": 0,
     "detail": [
      {
-      "evenement": "Attaques pétroliers et retards au détroit du Hormuz",
-      "valide": true,
-      "erreurs": [],
+      "evenement": "Impact du prix du pétrole sur l'Inde",
+      "valide": false,
+      "erreurs": [
+       "Le passage « Le Brent spot s'établit à 101.36 $/b, soit 0,13 ≈ 12.6 % au-dessus du seuil de 90 $/b » introduit un prix précis non soutenu par aucun fait ni donnée fourni, et contredit la caractérisation des faits [F2]/[F5] qui décrivent un Brent ayant « eu du mal à rester en dessous de 90 dollars » et ayant « légèrement augmenté », ce qui suggère un prix proche de 90 et non 101.36 (soit +12.6 %).",
+       "Le passage « Le canal de transmission vers les prix est le Brent spot (D1) et l'écart Brent‑WTI (D3) » cite des données Dx qui n'existent pas dans les matériaux fournis (la section données et calculs est vide).",
+       "chiffre sans source 12.6",
+       "chiffre sans source 100"
+      ],
       "remarques": [
-       "« Les faits rapportés couvrent la période du 3 au 8 décembre 2026 » : la donnée [D10] est datée du 10 décembre, donc la période couverte s'étend en réalité au 10 décembre.",
-       "« un incitatif économique majeur pour détourner le trafic de la région du Golfe » : le fait [F5] indique simplement que l'Inde veut « attirer le trafic de pétrole brut, de GNL et de LPG » ; la spécificité « de la région du Golfe » est une inférence contextuelle raisonnable mais non explicite dans le fait.",
-       "« l'utilisation de routes alternatives hors du détroit » n'apparaît dans aucun fait ni donnée ; le texte le signale (« bien que ces options ne soient pas détaillées dans les faits »), ce qui est correct, mais la mention reste une hypothèse non sourcée."
+       "Le passage « Le marché mondial du Brent tourne autour de 100 Mb/j » est une donnée de contexte général non soutenue par aucun fait ni donnée fourni."
       ]
      },
      {
-      "evenement": "Changements de consommation et de raffinage en Chine",
+      "evenement": "Rupee se renforce face au dollar",
       "valide": false,
       "erreurs": [
-       "contrôle critique indisponible",
-       "chiffre sans source 57",
-       "chiffre sans source 1.8",
-       "chiffre sans source 3.6",
-       "chiffre sans source 160.4"
+       "« L'appréciation du rupee a été constatée immédiatement lors de la publication des données de prix du brut » : aucun fait ni donnée cité ne soutient cette affirmation temporelle ; [F7] et [F8] ne précisent ni le moment de la constatation ni sa simultanéité avec une publication de données."
       ],
-      "remarques": []
+      "remarques": [
+       "« observable via le Brent spot à 101,36 $/b [D1] » : un niveau ponctuel ne démontre pas à lui seul une baisse ; la formulation pourrait laisser entendre que le prix de 101,36 $/b constitue la preuve du mouvement, alors qu'il s'agit simplement du niveau courant de l'indicateur à surveiller."
+      ]
      },
      {
-      "evenement": "Production et transport du pétrole en Alaska",
-      "valide": true,
-      "erreurs": [],
+      "evenement": "Alaska: Production et demande de carburants",
+      "valide": false,
+      "erreurs": [
+       "« Les produits raffinés d'Alaska sont distribués par pipeline, rail, camion et navire, ce qui permet d'importer des produits depuis d'autres raffineries américaines en cas de besoin [F10] » : aucun fait cité ne mentionne les modes de distribution ni la capacité d'importation depuis d'autres raffineries américaines ; F10 se limite à indiquer que les raffineries d'Alaska fournissent la majorité des carburants de transport consommés dans l'État."
+      ],
       "remarques": [
-       "Le second paragraphe reformule [F4] en « Les carburants raffinés sont distribués… » alors que le fait original parle de « carburants de transport » ; la nuance entre carburants destinés au transport et carburants raffinés au sens large (peut inclure lubrifiants, bitume) est perdue."
+       "La comparaison « modestes comparés aux 14,21 Mb/j de production de brut des États-Unis [D18] » oppose des volumes de produits raffinés (non chiffrés) à la production de brut nationale ; une référence à la production de produits raffinés américains serait plus homogène."
       ]
      }
     ]
    }
   ],
   "llm_calls": {
-   "groq": 29
+   "groq": 32
   },
-  "llm_incidents": [
-   "controller : réponse invalide après 2 essais (1 validation error for _Critic\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For further information visit https://errors.pydanti)",
-   "controller : aucun fournisseur disponible (groq : pas de réponse après 5 essais ; gemini : pas de réponse après 5 essais)"
-  ],
-  "rejected": []
- },
- "news_skipped": "passage déclenché par une modification du code"
+  "llm_incidents": [],
+  "rejected": [
+   {
+    "id": "F9",
+    "url": "https://www.thehindubusinessline.com/markets/forex/rupee-rises-3-paise-to-9261-against-us-dollar-in-early-trade/article71794142.ece",
+    "claim": "Les flux d’investisseurs institutionnels étrangers ont dépassé 1 10 000 crore rupees en novembre.",
+    "reason": "chiffres absents de la citation : [10000.0]"
+   }
+  ]
+ }
 }
