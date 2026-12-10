@@ -46,17 +46,28 @@ function bindSeg(root, name, cb) {
 }
 const RANGES = [['6', '6 mois'], ['12', '1 an'], ['36', '3 ans']];
 
-/* ---------- navigation ---------- */
-const VIEWS = ['apercu', 'prix', 'spreads', 'qualites', 'offre', 'flux', 'stocks', 'pompe', 'positions', 'outils', 'calendrier', 'news', 'methode'];
+/* ---------- navigation (deux niveaux : groupes, puis pages du groupe) ---------- */
+const GROUPS = [
+  ['Marché', [['apercu', 'Aperçu'], ['prix', 'Prix et courbe'], ['spreads', 'Spreads'], ['mouvements', 'Mouvements du jour'], ['previsions', 'Prévisions et saisonnalité']]],
+  ['Fondamentaux', [['offre', 'Offre et demande'], ['clients', 'Qui achète à qui'], ['flux', 'Flux et détroits'], ['stocks', 'Stocks'], ['qualites', 'Qualités et marchés']]],
+  ['Chaîne', [['pompe', 'Du puits à la pompe'], ['transmission', 'Transmission'], ['entreprises', 'Entreprises']]],
+  ['Desk', [['positions', 'Positions et corrélations'], ['desk', 'Trade finance'], ['risques', 'Risques'], ['outils', 'Outils']]],
+  ['Histoire', [['rejeux', 'Rejeux de crises']]],
+  ['Infos', [['news', 'News'], ['calendrier', 'Calendrier'], ['methode', 'Méthode et sources']]],
+];
+const VIEWS = GROUPS.flatMap(g => g[1].map(v => v[0]));
+const groupOf = v => GROUPS.find(g => g[1].some(x => x[0] === v));
 const rendered = new Set();
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'apercu';
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.view === v));
-  VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+  const g = groupOf(v);
+  $('#groups').innerHTML = GROUPS.map(([name, views]) => `<button class="grp" role="tab" data-view="${views[0][0]}" aria-selected="${name === g[0]}">${esc(name)}</button>`).join('');
+  $('#subtabs').innerHTML = g[1].map(([id, label]) => `<button class="tab" role="tab" data-view="${id}" aria-selected="${id === v}">${esc(label)}</button>`).join('');
+  VIEWS.forEach(x => { const s = $('#v-' + x); if (s) s.hidden = x !== v; });
   if (M && !rendered.has(v)) { rendered.add(v); RENDER[v]($('#v-' + v)); }
   window.scrollTo({top: 0});
 }
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { location.hash = t.dataset.view; }));
+document.addEventListener('click', e => { const b = e.target.closest('.grp, .tab'); if (b?.dataset.view) location.hash = b.dataset.view; });
 addEventListener('hashchange', route);
 $('#theme').addEventListener('click', () => {
   const cur = document.documentElement.dataset.theme;
@@ -268,6 +279,8 @@ const RENDER = {
           <li>Les cracks sur premiers mois et la décomposition du prix à la pompe par différence sont des approximations, signalées là où elles servent.</li>
           <li>Le bilan offre-demande vient du Short-Term Energy Outlook de l'EIA : les mois récents sont des estimations révisées chaque mois, les suivants des prévisions. JODI et le rapport mensuel de l'OPEP ne publient pas de fichier gratuit exploitable.</li>
           <li>Les positions (Commitments of Traders) décrivent le mardi précédent ; l'ICE publie ses fichiers avec quelques semaines de retard.</li>
+          <li>Mouvements du jour : la part des marchés larges vient d'une régression ; c'est une décomposition statistique, pas une causalité.</li>
+          <li>Pas d'indice de fret gratuit : les actions d'armateurs servent de proxy. Les importations mondiales (UN Comtrade) sont annuelles.</li>
           <li>Les agents peuvent se tromper : chaque analyse reste « à relire ».</li></ul></div>
       </div>
       <div class="card" style="margin-top:16px"><h2>Données citables par les agents</h2><div class="sub">Les agents ne peuvent citer que ces chiffres et les faits vérifiés.</div>
@@ -278,6 +291,10 @@ const RENDER = {
 
 const V1V = V1.make({tile, src, seg, bindSeg, fr, signed, dayFr, monthFr, lastOf, sinceMonths, RANGES, $, getM: () => M, getN: () => N});
 Object.assign(RENDER, {offre: V1V.offre, flux: V1V.flux, positions: V1V.positions, outils: V1V.outils});
+let D = null;   // deep.json : séries longues des pages V2, chargées à la première visite
+const getD = () => D ? Promise.resolve(D) : load('data/deep.json').then(x => (D = x));
+const V2V = V2.make({tile, src, seg, bindSeg, fr, signed, dayFr, monthFr, lastOf, sinceMonths, RANGES, $, chip, getM: () => M, getN: () => N, getD});
+Object.assign(RENDER, V2V);
 
 /* ---------- news ---------- */
 const STATUS = {confirme: '✓ Confirmé', source_unique: '◐ Source unique', rejete: '✕ Rejeté', ok: '✓ À jour', partiel: '◐ Partiel', erreur: '✕ Erreur', test: '◐ Données de test'};
