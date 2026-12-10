@@ -111,6 +111,25 @@ def parse_ice_csv(text: str, names: dict[str, str]) -> dict[str, list[dict]]:
     return out
 
 
+def _get_csv(client, url: str, tries: int = 3, pause: float = 4.0) -> tuple[str | None, str]:
+    """Le serveur de l'ICE renvoie parfois une page HTML (protection anti-robots) au lieu du CSV :
+    on la reconnaît à l'en-tête attendu et on réessaie, avec une pause."""
+    import time
+    why = ""
+    for i in range(tries):
+        try:
+            r = client.get(url)
+            head = r.text[:200]
+            if r.status_code == 200 and head.lstrip("\ufeff").startswith("Market_and_Exchange_Names"):
+                return r.text, ""
+            why = f"HTTP {r.status_code}, {r.headers.get('content-type', '?').split(';')[0]}"
+        except Exception as e:
+            why = type(e).__name__
+        if i < tries - 1:
+            time.sleep(pause * (i + 1))
+    return None, why
+
+
 def fetch_ice(cfg: dict, today: date, offline_dir: Path | None = None, client=None) -> Fetched:
     c = cfg["cot"]["ice"]
     st = SourceStatus(id="ice:cot", label="ICE Futures Europe, Commitments of Traders (Brent, gasoil)",
@@ -127,12 +146,11 @@ def fetch_ice(cfg: dict, today: date, offline_dir: Path | None = None, client=No
             client = client or httpx.Client(timeout=60, headers={"User-Agent": UA}, follow_redirects=True)
             texts = []
             for y in years:
-                try:
-                    r = client.get(c["url_pattern"].format(year=y))
-                    r.raise_for_status()
-                    texts.append(r.text)
-                except Exception as e:      # une année manquante n'empêche pas les autres
-                    errors.append(f"{y} : {type(e).__name__}")
+                text, why = _get_csv(client, c["url_pattern"].format(year=y))
+                if text is None:            # une année manquante n'empêche pas les autres
+                    errors.append(f"{y} ({why})")
+                else:
+                    texts.append(text)
         for t in texts:
             for k, rows in parse_ice_csv(t, names).items():
                 out[k] += rows
