@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-10T14:04:03+00:00",
+ "updated": "2026-12-10T14:05:06+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
-  "updated": "2026-12-10T13:08:22+00:00",
+  "updated": "2026-12-10T14:05:06+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,37 +12,64 @@
    },
    {
     "agent": "extracteur",
-    "out": 32
+    "out": 14
    },
    {
     "agent": "verificateur",
-    "confirmes": 0,
-    "source_unique": 31,
-    "rejetes": 1
+    "confirmes": 2,
+    "source_unique": 12,
+    "rejetes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 8,
+    "evenements": 3,
     "analyses": 3,
-    "breves": 5
+    "breves": 0
    },
    {
     "agent": "controleur",
-    "analyses_validees": 3
+    "analyses_validees": 2,
+    "detail": [
+     {
+      "evenement": "Attaques pétroliers et retards au détroit du Hormuz",
+      "valide": true,
+      "erreurs": [],
+      "remarques": [
+       "« Les faits rapportés couvrent la période du 3 au 8 décembre 2026 » : la donnée [D10] est datée du 10 décembre, donc la période couverte s'étend en réalité au 10 décembre.",
+       "« un incitatif économique majeur pour détourner le trafic de la région du Golfe » : le fait [F5] indique simplement que l'Inde veut « attirer le trafic de pétrole brut, de GNL et de LPG » ; la spécificité « de la région du Golfe » est une inférence contextuelle raisonnable mais non explicite dans le fait.",
+       "« l'utilisation de routes alternatives hors du détroit » n'apparaît dans aucun fait ni donnée ; le texte le signale (« bien que ces options ne soient pas détaillées dans les faits »), ce qui est correct, mais la mention reste une hypothèse non sourcée."
+      ]
+     },
+     {
+      "evenement": "Changements de consommation et de raffinage en Chine",
+      "valide": false,
+      "erreurs": [
+       "contrôle critique indisponible",
+       "chiffre sans source 57",
+       "chiffre sans source 1.8",
+       "chiffre sans source 3.6",
+       "chiffre sans source 160.4"
+      ],
+      "remarques": []
+     },
+     {
+      "evenement": "Production et transport du pétrole en Alaska",
+      "valide": true,
+      "erreurs": [],
+      "remarques": [
+       "Le second paragraphe reformule [F4] en « Les carburants raffinés sont distribués… » alors que le fait original parle de « carburants de transport » ; la nuance entre carburants destinés au transport et carburants raffinés au sens large (peut inclure lubrifiants, bitume) est perdue."
+      ]
+     }
+    ]
    }
   ],
   "llm_calls": {
-   "groq": 20
+   "groq": 29
   },
-  "llm_incidents": [],
-  "rejected": [
-   {
-    "id": "F24",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Glut-Fears-Overshadow-Middle-East-Tensions.html",
-    "claim": "Les attaques Houthi sur l'Arabie Saoudite n'ont pas réussi à modifier le sentiment baissier sur les balances 2027.",
-    "reason": "chiffres absents de la citation : [2027.0]"
-   }
-  ]
- },
- "news_skipped": "passage déclenché par une modification du code"
+  "llm_incidents": [
+   "controller : réponse invalide après 2 essais (1 validation error for _Critic\n  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]\n    For further information visit https://errors.pydanti)",
+   "controller : aucun fournisseur disponible (groq : pas de réponse après 5 essais ; gemini : pas de réponse après 5 essais)"
+  ],
+  "rejected": []
+ }
 }
