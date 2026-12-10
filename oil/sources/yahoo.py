@@ -59,13 +59,23 @@ def _read_csv_series(path: Path) -> dict[str, list[tuple[str, float]]]:
 
 
 def fetch_front(cfg: dict, offline_dir: Path | None = None) -> Fetched:
+    return fetch_daily(cfg, "front", "Yahoo Finance, premiers mois et change", offline_dir)
+
+
+def fetch_markets(cfg: dict, offline_dir: Path | None = None) -> Fetched:
+    """Marchés liés (dollar, actions, or, cuivre, OVX, taux courts) : corrélations et pricer."""
+    return fetch_daily(cfg, "markets", "Yahoo Finance, marchés liés (dollar, S&P 500, or, cuivre, OVX, taux)",
+                       offline_dir, optional=True)
+
+
+def fetch_daily(cfg: dict, key: str, label: str, offline_dir: Path | None = None, optional: bool = False) -> Fetched:
     y = cfg["yahoo"]
-    tickers = list(y["front"])
-    st = SourceStatus(id="yahoo:front", label="Yahoo Finance, premiers mois et change",
-                      url=y["page_url"], status="test" if offline_dir else "ok")
+    tickers = list(y.get(key) or {})
+    st = SourceStatus(id=f"yahoo:{key}", label=label, url=y["page_url"], status="test" if offline_dir else "ok",
+                      optional=optional)
     try:
         if offline_dir is not None:
-            data = _read_csv_series(offline_dir / "yahoo_front.csv")
+            data = _read_csv_series(offline_dir / f"yahoo_{key}.csv")
         else:
             import yfinance as yf
             df = yf.download(tickers, period=f"{y['history_years']}y", interval="1d",
@@ -112,7 +122,10 @@ def fetch_curves(cfg: dict, today: date, offline_dir: Path | None = None) -> Fet
                 if expiry and expiry(int(month[:4]), int(month[5:])) < today:
                     continue        # contrat expiré : son dernier cours n'est plus une échéance de la courbe
                 d, px = last[sym]
-                cands.append({"symbol": sym, "month": month, "price": px, "date": d})
+                pt = {"symbol": sym, "month": month, "price": px, "date": d}
+                if expiry:   # dernier jour de cotation : horizon du pricer d'options
+                    pt["last_trade"] = expiry(int(month[:4]), int(month[5:])).isoformat()
+                cands.append(pt)
             if cands:   # cours périmé (contrat qui ne cote plus) : écarté
                 newest = max(date.fromisoformat(p["date"]) for p in cands)
                 cands = [p for p in cands if (newest - date.fromisoformat(p["date"])).days <= 4]

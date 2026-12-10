@@ -17,7 +17,7 @@ const Charts = (() => {
     return (/^-0(,0+)?$/.test(t) ? t.slice(1) : t).replace(/^-/, '−');   // pas de « −0,0 »
   };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const dateFr = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MOIS[m - 1]} ${y}`; };
+  const dateFr = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d === 1 ? '1er' : d} ${MOIS[m - 1]} ${y}`; };
 
   function niceTicks(lo, hi, n = 5) {
     if (lo === hi) { lo -= 1; hi += 1; }
@@ -56,7 +56,7 @@ const Charts = (() => {
       const k = Math.max(1, Math.ceil(categories.length / max));
       return categories.map((c, i) => [i, c]).filter((_, i) => i % k === 0);
     }
-    return niceTicks(lo, hi, max).ticks.map(v => [v, nf(v, 0)]);
+    return niceTicks(lo, hi, max).ticks.filter(v => v >= lo - 1e-9 && v <= hi + 1e-9).map(v => [v, nf(v, 0)]);
   }
 
   function table(container, cfg) {
@@ -208,5 +208,86 @@ const Charts = (() => {
     new ResizeObserver(() => draw()).observe(box);
   }
 
-  return {line, scatter, nf, esc, dateFr, css};
+  /* Barres verticales autour de zéro (soldes, variations). Les catégories marquées « forecast »
+     sont hachurées : prévision, pas une donnée observée. */
+  function bars(container, cfg) {
+    container.innerHTML = '';
+    const items = cfg.items.filter(i => i.value != null);
+    if (!items.length) { container.innerHTML = '<div class="empty">Pas encore de données pour ce graphique.</div>'; return; }
+    if (cfg.legend) {
+      const lg = document.createElement('div');
+      lg.className = 'legend';
+      lg.innerHTML = cfg.legend.map(l => `<span><i class="sw${l.hatch ? ' hatch' : ''}" style="background-color:${css(l.color)}"></i>${esc(l.name)}</span>`).join('');
+      container.appendChild(lg);
+    }
+    const box = document.createElement('div');
+    box.className = 'chart';
+    container.appendChild(box);
+    const tip = document.createElement('div');
+    tip.className = 'tipbox';
+    box.appendChild(tip);
+    const H = cfg.height || 240, m = {t: 10, r: 10, b: 26, l: 46};
+    const draw = () => {
+      box.querySelector('svg')?.remove();
+      const W = Math.max(280, box.clientWidth);
+      const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.title || ''});
+      box.insertBefore(svg, tip);
+      const defs = el('defs', {}, svg);
+      const vs = items.map(i => i.value);
+      const {ticks} = niceTicks(Math.min(0, ...vs), Math.max(0, ...vs), Math.max(3, Math.floor(H / 55)));
+      const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+      const Y = v => m.t + (y1 - v) / ((y1 - y0) || 1) * (H - m.t - m.b);
+      const g = el('g', {}, svg);
+      for (const t of ticks) {
+        el('line', {x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: t === 0 ? 'zero' : 'gridl'}, g);
+        el('text', {x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end'}, g).textContent = nf(t, cfg.tickDecimals ?? 1);
+      }
+      const n = items.length, slot = (W - m.l - m.r) / n, bw = Math.max(4, Math.min(42, slot - 2));
+      const k = Math.max(1, Math.ceil(n / Math.floor((W - m.l) / 70)));
+      items.forEach((it, i) => {
+        const x = m.l + i * slot + (slot - bw) / 2, v = it.value;
+        const top = Y(Math.max(v, 0)), h = Math.max(1, Math.abs(Y(v) - Y(0)));
+        const color = css(v >= 0 ? (cfg.colorPos || '--s1') : (cfg.colorNeg || '--s2'));
+        const r = Math.min(4, bw / 2, h / 2);
+        // extrémité arrondie côté donnée, base droite sur l'axe zéro
+        const d = v >= 0
+          ? `M${x},${top + h}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${top + h}Z`
+          : `M${x},${top}V${top + h - r}Q${x},${top + h} ${x + r},${top + h}H${x + bw - r}Q${x + bw},${top + h} ${x + bw},${top + h - r}V${top}Z`;
+        const bar = el('path', {d, fill: color}, g);
+        if (it.forecast) {
+          const pid = 'hatch-' + (cfg.id || 'b') + '-' + i;
+          const pp = el('pattern', {id: pid, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)'}, defs);
+          el('rect', {width: 6, height: 6, fill: color, 'fill-opacity': 0.35}, pp);
+          el('line', {x1: 0, y1: 0, x2: 0, y2: 6, stroke: color, 'stroke-width': 3}, pp);
+          bar.setAttribute('fill', `url(#${pid})`);
+        }
+        if (i % k === 0) el('text', {x: x + bw / 2, y: H - 6, 'text-anchor': 'middle'}, g).textContent = it.label;
+        const hit = el('rect', {x: m.l + i * slot, y: m.t, width: slot, height: H - m.t - m.b, fill: 'transparent'}, svg);
+        hit.addEventListener('pointerenter', () => {
+          tip.innerHTML = `<b>${esc(it.label)}${it.forecast ? ' (prévision)' : ''}</b>${esc(cfg.valueLabel || '')} : <span class="num">${nf(v, cfg.decimals ?? 2)}</span> ${esc(cfg.unit || '')}${it.note ? `<br>${esc(it.note)}` : ''}`;
+          const rr = svg.getBoundingClientRect();
+          tip.style.left = Math.min(Math.max(0, (x + bw) / W * rr.width + 8), rr.width - tip.offsetWidth) + 'px';
+          tip.style.top = '8px';
+          tip.classList.add('on');
+        });
+        hit.addEventListener('pointerleave', () => tip.classList.remove('on'));
+      });
+    };
+    draw();
+    new ResizeObserver(() => draw()).observe(box);
+    if (cfg.table !== false) table(container, {xLabel: cfg.xLabel || 'Période', decimals: cfg.decimals, xType: 'cat',
+      series: [{name: cfg.valueLabel || 'Valeur', data: items.map(i => [i.label + (i.forecast ? ' (prévision)' : ''), i.value])}]});
+  }
+
+  /* Barres horizontales classées (producteurs, détroits) : étiquette et valeur écrites en clair. */
+  function hbars(container, cfg) {
+    const rows = cfg.rows.filter(r => r.value != null);
+    if (!rows.length) { container.innerHTML = '<div class="empty">Pas encore de données.</div>'; return; }
+    const max = Math.max(...rows.map(r => Math.abs(r.value))) || 1;
+    container.innerHTML = `<div class="hbars">${rows.map(r => `<div class="hb"><div class="hl">${esc(r.label)}</div>
+      <div class="ht"><span style="width:${(Math.abs(r.value) / max * 100).toFixed(1)}%;background:${css(r.color || cfg.color || '--s1')}"></span></div>
+      <div class="hv num">${nf(r.value, cfg.decimals ?? 2)}<small> ${esc(cfg.unit || '')}</small>${r.sub ? `<div class="hs">${esc(r.sub)}</div>` : ''}</div></div>`).join('')}</div>`;
+  }
+
+  return {line, scatter, bars, hbars, nf, esc, dateFr, css};
 })();

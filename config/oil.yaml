@@ -40,6 +40,82 @@ eia:
       years: 7
       series:
         WCRFPUS2: Production de brut, États-Unis
+    trade:
+      route: petroleum/move/wkly
+      frequency: weekly
+      years: 3
+      series:
+        WCRIMUS2: Importations de brut, États-Unis
+        WCREXUS2: Exportations de brut, États-Unis
+        WCRNTUS2: Importations nettes de brut, États-Unis
+    yields:
+      # Rendements moyens des raffineries américaines : base de l'outil « valeur d'un brut »
+      route: petroleum/pnp/pct
+      frequency: monthly
+      years: 2
+      max_age_days: 140      # publiées avec environ trois mois de décalage
+      series:
+        MGFRYUS3: Rendement en essence finie
+        MDIRYUS3: Rendement en distillats (diesel, fioul domestique)
+        MKJRYUS3: Rendement en carburéacteur
+        MRERYUS3: Rendement en fioul résiduel
+        MCKRYUS3: Rendement en coke de pétrole
+        MAPRYUS3: Rendement en bitume
+        MSGRYUS3: Rendement en gaz de raffinerie
+        M_EPL0_YRY_NUS_PER: Rendement en liquides de gaz (GPL)
+    steo:
+      # Short-Term Energy Outlook : historique récent et prévisions mensuelles de l'EIA (facette seriesId)
+      route: steo
+      facet: seriesId
+      forecast: true
+      frequency: monthly
+      years: 3
+      label: EIA, Short-Term Energy Outlook (bilan mondial, OPEP+, producteurs, demande)
+      page_url: https://www.eia.gov/outlooks/steo/
+      series:
+        PAPR_WORLD: Production mondiale de pétrole et liquides
+        PATC_WORLD: Consommation mondiale de pétrole et liquides
+        T3_STCHANGE_WORLD: Déstockage mondial net (consommation moins production)
+        PAPR_OPEC: Production de l'OPEP (liquides)
+        PAPR_NONOPEC: Production hors OPEP (liquides)
+        PAPR_OPECPLUS: Production de l'OPEP+ (liquides)
+        COPR_OPECPLUS: Production de brut de l'OPEP+
+        COPR_OPEC: Production de brut de l'OPEP
+        COPC_OPEC: Capacité de production de brut de l'OPEP
+        COPS_OPEC: Capacité disponible (spare) de l'OPEP
+        COPR_SA: Brut, Arabie saoudite
+        COPR_RS: Brut, Russie
+        COPR_IZ: Brut, Irak
+        COPR_IR: Brut, Iran
+        COPR_KU: Brut, Koweït
+        COPR_KZ: Brut, Kazakhstan
+        COPR_AG: Brut, Algérie
+        COPR_LY: Brut, Libye
+        COPR_NI: Brut, Nigeria
+        COPR_VE: Brut, Venezuela
+        COPR_MX: Brut, Mexique
+        COPR_MU: Brut, Oman
+        PAPR_US: Liquides, États-Unis
+        PAPR_SA: Liquides, Arabie saoudite
+        PAPR_RS: Liquides, Russie
+        PAPR_CA: Liquides, Canada
+        PAPR_CH: Liquides, Chine
+        PAPR_IZ: Liquides, Irak
+        PAPR_TC: Liquides, Émirats arabes unis
+        PAPR_BR: Liquides, Brésil
+        PAPR_IR: Liquides, Iran
+        PAPR_KU: Liquides, Koweït
+        PAPR_KZ: Liquides, Kazakhstan
+        PAPR_NO: Liquides, Norvège
+        PAPR_GY: Liquides, Guyana
+        PATC_OECD: Consommation, OCDE
+        PATC_NON_OECD: Consommation, hors OCDE
+        PATC_US: Consommation, États-Unis
+        PATC_CH: Consommation, Chine
+        PATC_IN: Consommation, Inde
+        PATC_JA: Consommation, Japon
+        BREPUUS: Brent, prix moyen mensuel (historique et prévision EIA)
+        WTIPUUS: WTI, prix moyen mensuel (historique et prévision EIA)
 
 # --- Yahoo Finance via yfinance (gratuit, non officiel, usage personnel) ----------------------
 yahoo:
@@ -52,11 +128,38 @@ yahoo:
     "HO=F": Diesel ULSD, premier mois ($/gallon)
     "NG=F": Gaz Henry Hub, premier mois ($/MMBtu)
     "EURUSD=X": Euro-dollar
+  # Marchés liés, pour les corrélations et le pricer (volatilité implicite, taux sans risque)
+  markets:
+    "^OVX": Volatilité implicite du pétrole (CBOE OVX)
+    "DX-Y.NYB": Indice dollar (DXY)
+    "^GSPC": S&P 500
+    "GC=F": Or, premier mois (COMEX)
+    "HG=F": Cuivre, premier mois (COMEX)
+    "^IRX": Taux des bons du Trésor américain à 13 semaines (%)
   curves:
     # expiry : règle de dernier jour de cotation (oil/compute/calendar.py) ; un contrat expiré est écarté
     wti: {root: CL, suffix: NYM, label: "WTI (NYMEX)", expiry: wti}
     brent: {root: BZ, suffix: NYM, label: "Brent (NYMEX, financier)", expiry: brent}
   curve_months: 24
+
+# --- Positions des opérateurs (Commitments of Traders) -------------------------------------------
+# CFTC, rapport désagrégé « futures seulement », publié le vendredi pour le mardi. API Socrata, sans clé.
+cot:
+  cftc:
+    url: https://publicreporting.cftc.gov/resource/72hh-3qpy.json
+    page_url: https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm
+    contracts:
+      wti: {code: "067651", label: "WTI (NYMEX)"}
+      rbob: {code: "111659", label: "Essence RBOB (NYMEX)"}
+      ulsd: {code: "022651", label: "Diesel ULSD (NYMEX)"}
+  # ICE Futures Europe publie le même rapport pour le Brent et le gasoil (un CSV par année).
+  ice:
+    url_pattern: https://www.ice.com/publicdocs/futures/COTHist{year}.csv
+    page_url: https://www.ice.com/report/122
+    contracts:
+      brent: {name: "ICE Brent Crude Futures - ICE Futures Europe", label: "Brent (ICE)"}
+      gasoil: {name: "ICE Gasoil Futures - ICE Futures Europe", label: "Gasoil (ICE)"}
+  years: 3
 
 # --- Prix à la pompe en France (Licence ouverte 2.0) ------------------------------------------
 carburants:

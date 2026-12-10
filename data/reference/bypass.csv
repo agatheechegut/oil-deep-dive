@@ -1,0 +1,4 @@
+id,chokepoint,name,route,operator,capacity_mbd,note,source_label,source_url
+east_west,hormuz,Oléoduc Est-Ouest (Petroline),Abqaiq → Yanbu (mer Rouge),Saudi Aramco,5.0,"Capacité de 5 Mb/j, portée temporairement à 7,0 Mb/j en 2019",EIA Today in Energy (16 juin 2025),https://www.eia.gov/todayinenergy/detail.php?id=65504
+adcop,hormuz,Oléoduc des Émirats (ADCOP),Champs terrestres → Fujairah (golfe d'Oman),Émirats arabes unis,1.8,"Utilisation quotidienne croissante, ce qui réduit sa capacité libre",EIA Today in Energy (16 juin 2025),https://www.eia.gov/todayinenergy/detail.php?id=65504
+goreh_jask,hormuz,Oléoduc Goreh-Jask,Goreh → Jask (golfe d'Oman),Iran,0.3,"Moins de 0,07 Mb/j exportés à l'été 2024, chargements arrêtés après septembre 2024",EIA Today in Energy (16 juin 2025),https://www.eia.gov/todayinenergy/detail.php?id=65504

@@ -4,7 +4,7 @@ Un outil de suivi du marché du pétrole, du puits à la pompe : prix, courbe à
 
 Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage.** Chaque chiffre publié garde sa source et sa date. Une source en panne laisse un bloc vide, jamais une valeur inventée.
 
-## Ce que contient la phase 1
+## Ce que contient le site
 
 | Onglet | Contenu | Sources |
 |---|---|---|
@@ -12,8 +12,12 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 | Prix et courbe | Brent et WTI spot, courbes à terme sur 24 mois, backwardation ou contango | EIA, Yahoo Finance |
 | Spreads | Brent − WTI (spot et même échéance à terme), prime du Brent physique sur le Brent à terme, cracks 3-2-1, essence et diesel, spreads calendaires | EIA, Yahoo Finance |
 | Qualités et marchés | API et soufre de neuf bruts, bourses et contrats, méthode du Brent daté | référentiel, S&P Global |
+| Offre et demande (V1) | Solde mondial par trimestre (estimations et prévisions), production et consommation, premiers producteurs, OPEP+ par pays, capacité disponible de l'OPEP, demande par zone, prévision de prix de l'EIA face à la courbe, commerce de brut des États-Unis | EIA (STEO, API v2) |
+| Flux et détroits (V1) | Volumes par détroit et par trimestre, détail d'Ormuz, oléoducs de contournement, news vérifiées qui citent un détroit | EIA (Global Energy Security, Today in Energy) |
 | Stocks | Stocks américains face à leur bande sur 5 ans, raffineries, production | EIA |
-| Prix à la pompe | Décomposition du litre de gazole et d'essence : brut, aval, accise, TVA | data.gouv.fr, EIA, Yahoo Finance |
+| Du puits à la pompe | Les six maillons de la chaîne avec un chiffre du jour chacun (V1), puis la décomposition du litre de gazole et d'essence : brut, aval, accise, TVA | data.gouv.fr, EIA, Yahoo Finance |
+| Positions et corrélations (V1) | Positions des money managers, producteurs et swap dealers (WTI, Brent, RBOB, ULSD, gasoil) avec leur rang sur 3 ans ; corrélations du Brent avec le dollar, le S&P 500, l'or, le cuivre, le gaz et l'OVX ; volatilités implicite et réalisée | CFTC, ICE, Yahoo Finance |
+| Outils (V1) | Pricer Black-76 (prime, grecques, profil), tunnel à prime nulle, swap sur moyenne ; simulateur de cargaison avec couverture ; stockage en contango ; valeur d'un brut par ses produits | courbe et prix du jour, hypothèses affichées |
 | Calendrier | Publications de la semaine (heure de Paris) et expirations des futures | règles des publications et des bourses |
 | News | Faits vérifiés, résumé puis analyse contrôlée | GDELT, flux RSS, agents |
 | Méthode et sources | État de chaque source, données citables, limites | |
@@ -22,7 +26,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 79 tests : calculs, connecteurs, garde-fous des agents
+pytest -q                                # 88 tests : calculs, connecteurs, garde-fous des agents, outils du site
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
@@ -37,7 +41,7 @@ set GROQ_API_KEY=ta_cle_groq
 python -m oil.run                        # données + news
 ```
 
-Si une ligne de `smoke-report.txt` est en erreur, envoie le fichier : il suffit pour corriger la configuration. Pour retrouver un identifiant de série EIA : `python -m oil.smoke --eia-facets petroleum/pri/fut`.
+Si une ligne de `smoke-report.txt` est en erreur, envoie le fichier : il suffit pour corriger la configuration. Pour retrouver un identifiant de série EIA : `python -m oil.smoke --eia-facets petroleum/pri/fut` (ou `--eia-facets steo` pour le Short-Term Energy Outlook).
 
 ## Mise en ligne sur GitHub
 
@@ -54,13 +58,14 @@ Si une ligne de `smoke-report.txt` est en erreur, envoie le fichier : il suffit 
 ```
 config/oil.yaml          tout ce qui est propre au pétrole : séries, contrats, flux de news, accise
 oil/sources/             un connecteur par source ; aucun ne fait planter le passage
-oil/compute/             courbe, spreads, cracks, stocks sur 5 ans, cascade du prix, calendrier
+oil/compute/             courbe, spreads, cracks, stocks sur 5 ans, cascade du prix, calendrier,
+                         bilan offre-demande, positions COT, corrélations et volatilités
 oil/market.py            assemble les données → site/data/market.json, avec les « données citables » [D1]…
 oil/news/                six agents (collecteur, extracteur, vérificateur, résumeur, analyste, contrôleur)
 oil/run.py               point d'entrée
 oil/smoke.py             vérification des sources en conditions réelles
-site/                    le site (HTML, CSS, JavaScript sans dépendance)
-data/reference/          fiches des bruts et des contrats
+site/                    le site (HTML, CSS, JavaScript sans dépendance) ; tools.js : calculs des outils
+data/reference/          fiches des bruts et des contrats, volumes par détroit, oléoducs de contournement
 data/history/            relevés quotidiens des courbes : l'historique des spreads calendaires se construit
 tests/                   tests ; les données de test fictives sont générées à la volée
 ```
@@ -91,12 +96,21 @@ tests/                   tests ; les données de test fictives sont générées 
 - Les dates d'expiration sont calculées à partir des règles des bourses et des jours fériés principaux ; elles servent aussi à écarter les contrats expirés des courbes.
 - Les premiers mois du Brent et du WTI ne portent pas sur le même mois de livraison : l'écart Brent − WTI à terme est aussi donné sur une même échéance.
 - Les API et teneurs en soufre des bruts sont indicatives.
+- Le bilan offre-demande est celui du Short-Term Energy Outlook : les mois récents sont des estimations révisées chaque mois, les mois à venir des prévisions (hachurées sur le site).
+- Les corrélations sont calculées sur les rendements quotidiens, aux dates communes aux deux marchés.
+- Le pricer prend l'échéance du future comme échéance de l'option (les options expirent quelques jours avant) ; la volatilité par défaut est l'OVX, calculée sur des options de l'ETF USO (WTI).
+- Dans les outils, le fret, l'assurance, les pertes, les différentiels physiques, le coût de raffinage et la valeur des produits lourds sont des hypothèses marquées comme telles : leurs sources (Baltic Exchange, Platts, Argus) sont payantes.
 
 ## Sources
 
 | Donnée | Source | Accès |
 |---|---|---|
-| Prix spot, stocks, raffinage, production | [EIA, API v2](https://www.eia.gov/opendata/documentation.php) | gratuit, clé |
+| Prix spot, stocks, raffinage, production, commerce, rendements | [EIA, API v2](https://www.eia.gov/opendata/documentation.php) | gratuit, clé |
+| Bilan mondial, producteurs, OPEP+, demande, prévisions | [EIA, Short-Term Energy Outlook](https://www.eia.gov/outlooks/steo/) (route `steo` de l'API v2) | gratuit, clé |
+| Volumes par détroit | [EIA, Global Energy Security](https://www.eia.gov/outlooks/steo/report/energysecurity/article.php), [EIA, Today in Energy](https://www.eia.gov/todayinenergy/detail.php?id=65504) | gratuit |
+| Positions COT (NYMEX) | [CFTC, rapport désagrégé](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm), API publique `72hh-3qpy` | gratuit, sans clé |
+| Positions COT (Brent, gasoil) | [ICE Futures Europe](https://www.ice.com/report/122) | gratuit, CSV annuel |
+| Dollar, S&P 500, or, cuivre, OVX, taux à 13 semaines | Yahoo Finance via yfinance | gratuit, non officiel, usage personnel |
 | Courbes à terme, produits, euro-dollar | Yahoo Finance via yfinance | gratuit, non officiel, usage personnel |
 | Prix à la pompe | [data.gouv.fr, flux instantané](https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations) | Licence ouverte 2.0 |
 | Accise 2026 | [TotalEnergies](https://services.totalenergies.fr/fr/particuliers/conseils/energies-vehicules/carburants-thermiques/fixation-des-prix-du-carburant), [Service-public.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31222) | |
@@ -106,5 +120,5 @@ tests/                   tests ; les données de test fictives sont générées 
 
 ## Suite prévue
 
-- **V1 (21 décembre)** : offre et demande (JODI, OPEP, Baker Hughes), flux et pipelines, chaîne de valeur, valeur d'un brut face à l'indice, corrélations, positions COT, simulateur de cargaison, dérivés et pricer.
+- **V1 (en ligne)** : offre et demande, flux et détroits, chaîne de valeur, positions COT, corrélations, outils (pricer, cargaison, valeur d'un brut). JODI, le rapport mensuel de l'OPEP et le comptage des forages Baker Hughes ne sont pas repris : le Short-Term Energy Outlook de l'EIA couvre le bilan mondial, l'OPEP+ et les producteurs avec une API gratuite.
 - **V2 (8 janvier)** : prévisions et saisonnalité, explication des mouvements, desk et trade finance, transmission entre marchés, vues par entreprise, rejeu de mars 2026 et d'avril 2020, risk management, version anglaise.

@@ -20,15 +20,16 @@ def _params(ds: dict, start: str, offset: int, api_key: str) -> list[tuple[str, 
     p = [("api_key", api_key), ("frequency", ds["frequency"]), ("data[0]", "value"),
          ("start", start), ("sort[0][column]", "period"), ("sort[0][direction]", "asc"),
          ("offset", str(offset)), ("length", str(PAGE))]
-    p += [("facets[series][]", s) for s in ds["series"]]
+    facet = ds.get("facet", "series")
+    p += [(f"facets[{facet}][]", s) for s in ds["series"]]
     return p
 
 
-def parse(payloads: list[dict], wanted: list[str]) -> dict[str, list[tuple[str, float]]]:
+def parse(payloads: list[dict], wanted: list[str], facet: str = "series") -> dict[str, list[tuple[str, float]]]:
     out: dict[str, dict[str, float]] = {s: {} for s in wanted}
     for pl in payloads:
         for row in pl.get("response", {}).get("data", []):
-            sid, period, val = row.get("series"), row.get("period"), row.get("value")
+            sid, period, val = row.get(facet), row.get("period"), row.get("value")
             if sid not in out or period is None or val in (None, "", "NA"):
                 continue
             try:
@@ -41,8 +42,8 @@ def parse(payloads: list[dict], wanted: list[str]) -> dict[str, list[tuple[str, 
 def fetch_dataset(name: str, ds: dict, cfg: dict, offline_dir: Path | None = None,
                   client=None, today: date | None = None) -> Fetched:
     labels = ds["series"]
-    st = SourceStatus(id=f"eia:{name}", label=f"EIA, {name} ({', '.join(labels)})",
-                      url=f"{cfg['eia']['page_url']}", status="test" if offline_dir else "ok")
+    st = SourceStatus(id=f"eia:{name}", label=ds.get("label") or f"EIA, {name} ({', '.join(labels)})",
+                      url=ds.get("page_url") or cfg["eia"]["page_url"], status="test" if offline_dir else "ok")
     wanted = list(labels)
     try:
         if offline_dir is not None:
@@ -66,13 +67,18 @@ def fetch_dataset(name: str, ds: dict, cfg: dict, offline_dir: Path | None = Non
                 offset += PAGE
                 if offset >= total:
                     break
-        series = parse(payloads, wanted)
+        series = parse(payloads, wanted, ds.get("facet", "series"))
     except Exception as e:
         return Fetched(st.fail(f"{type(e).__name__} : {e}"), {})
     missing = [s for s, v in series.items() if not v]
     lasts = [v[-1][0] for v in series.values() if v]
+    if ds.get("forecast"):   # les prévisions dépassent aujourd'hui : on affiche le dernier mois écoulé
+        cur = (today or date.today()).isoformat()[:7]
+        lasts = [max((p for p, _ in v if p[:7] < cur), default=None) for v in series.values() if v]
+        lasts = [p for p in lasts if p]
     st.last_period = max(lasts) if lasts else None
-    stale = [s for s, v in series.items() if v and _is_stale(v[-1][0], ds["frequency"], today)]
+    max_age = ds.get("max_age_days")
+    stale = [s for s, v in series.items() if v and _is_stale(v[-1][0], ds["frequency"], today, max_age)]
     if missing and len(missing) == len(series):
         st.fail(f"aucune donnée pour {', '.join(missing)} (identifiants à vérifier avec oil.smoke)")
     elif missing or stale:
@@ -85,20 +91,21 @@ def fetch_dataset(name: str, ds: dict, cfg: dict, offline_dir: Path | None = Non
 MAX_AGE_DAYS = {"daily": 10, "weekly": 21, "monthly": 70}
 
 
-def _is_stale(period: str, frequency: str, today: date | None) -> bool:
+def _is_stale(period: str, frequency: str, today: date | None, max_age: int | None = None) -> bool:
     """Une série dont la dernière valeur est trop ancienne a probablement été arrêtée."""
     try:
         last = date.fromisoformat(period[:10] if len(period) >= 10 else period + "-01")
     except ValueError:
         return False
-    return ((today or date.today()) - last).days > MAX_AGE_DAYS.get(frequency, 70)
+    return ((today or date.today()) - last).days > (max_age or MAX_AGE_DAYS.get(frequency, 70))
 
 
-def list_series(route: str, cfg: dict, client=None) -> list[tuple[str, str]]:
+def list_series(route: str, cfg: dict, client=None, facet: str | None = None) -> list[tuple[str, str]]:
     """Identifiants disponibles sur une route (pour corriger la configuration)."""
     import httpx
     client = client or httpx.Client(timeout=60)
-    r = client.get(f"{cfg['eia']['base_url']}/{route}/facet/series",
+    facet = facet or ("seriesId" if route.strip("/") == "steo" else "series")
+    r = client.get(f"{cfg['eia']['base_url']}/{route}/facet/{facet}",
                    params={"api_key": os.environ.get("EIA_API_KEY", "")})
     r.raise_for_status()
     return [(f.get("id"), f.get("name", "")) for f in r.json().get("response", {}).get("facets", [])]
