@@ -22,15 +22,17 @@ source unique cité normalement n'est PAS un problème.
 
 Classe ce que tu relèves en deux listes.
 "erreurs" : uniquement ce qui rend le texte FAUX ou TROMPEUR pour un lecteur. Exemples :
-- affirmation qu'aucun fait ni donnée cité ne soutient ;
+- affirmation qu'aucun fait ni donnée cité ne soutient, ou fait réinterprété (cause ou conséquence ajoutée) ;
 - prévision présentée comme certaine (sans « hypothèse », « pourrait », conditionnel) ;
 - fait en source unique présenté explicitement comme confirmé ;
 - erreur de raisonnement de marché : brut et produits raffinés confondus, sens d'un spread ou d'un crack
   inversé, effet sur le Brent sans commune mesure avec les volumes, donnée [Dx] présentée comme causée
   par l'événement ;
-- conclusion de prix qui contredit le raisonnement.
+- conclusion de prix qui contredit le raisonnement (par exemple « neutre » face à une menace sur l'offre) ;
+- « substitution » qui n'est pas une alternative au flux touché.
 "remarques" : tout le reste (précision possible, nuance utile, formulation). Elles ne bloquent pas la publication.
-En cas de doute, c'est une remarque. Ne relève ni le style ni la longueur.
+Une précision possible, une nuance ou une formulation améliorable est une remarque. Ne relève ni le style
+ni la longueur, ni l'écriture des nombres.
 Écris chaque point en une phrase qui cite le passage visé.
 Format : {"erreurs": [str], "remarques": [str]}  (listes vides si rien à signaler)"""
 

@@ -37,6 +37,12 @@ Règles de raisonnement, vérifiées par le desk :
   américaines sont contraintes ; une backwardation plus forte signale une tension immédiate ; des cracks
   en hausse signalent des produits rares par rapport au brut.
 - Une donnée [Dx] ne se cite que si elle éclaire l'événement ; ne la présente jamais comme causée par lui.
+- Un risque sur l'offre (attaques, menaces sur une route maritime, pannes, sanctions) est haussier pour le brut
+  exposé, même sans volume chiffré : c'est une prime de risque, à écrire comme telle et au conditionnel.
+- Ne réinterprète pas un fait : n'ajoute ni cause ni conséquence qu'il ne contient pas (moins de navires au mouillage
+  ne veut pas dire moins de capacité ; un report de livraison n'est pas une perte de volume).
+- Une substitution est une vraie alternative au flux touché (autre route, autre origine, stocks, capacité inutilisée).
+  Un fait sans lien avec ce flux n'est pas une substitution.
 - Si l'événement n'a pas d'effet clair sur le marché du pétrole, impact_direction = "neutre" et explique pourquoi.
 Format : {"event_id":str,"calculations":[{"id":"C1","label":str,"formula":str,"unit":str}],
 "sections":[{"key":str,"title":str,"text":str}],"impact_direction":"haussier|baissier|neutre",

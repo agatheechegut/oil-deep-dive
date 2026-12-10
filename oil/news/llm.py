@@ -82,11 +82,14 @@ PRESETS = {
                    "summarizer": "openai/gpt-oss-20b", "verifier": "qwen/qwen3.8-27b",
                    "controller": "qwen/qwen3.8-27b"},
         # Ces modèles raisonnent avant de répondre : ces tokens comptent dans le quota. Effort bas pour
-        # l'extraction et le résumé ; moyen pour l'analyse et la relecture, où le raisonnement compte.
+        # l'extraction, le résumé et la relecture ; moyen pour l'analyse, où le raisonnement compte.
         # (Qwen ne raisonne pas du tout à l'effort « default » sur Groq : on le fixe.)
         "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "medium", "max_tokens": 3500},
                   "openai/gpt-oss-20b": {"reasoning_effort": "low"},
-                  "qwen/qwen3.8-27b": {"reasoning_effort": "medium", "max_tokens": 4000}},
+                  "qwen/qwen3.8-27b": {"reasoning_effort": "low", "max_tokens": 4000}},
+        # Si Qwen est surchargé ou au quota du jour, sa tâche passe à gpt-oss-120b, puis l'inverse.
+        "fallback": {"qwen/qwen3.8-27b": "openai/gpt-oss-120b", "openai/gpt-oss-120b": "qwen/qwen3.8-27b",
+                     "openai/gpt-oss-20b": "openai/gpt-oss-120b"},
         "min_interval": 20.0,
     },
     # Google AI Studio, offre gratuite. Secours si Groq atteint son quota.
@@ -103,15 +106,17 @@ PRESETS = {
 class OpenAICompatLLM:
     def __init__(self, name: str, url: str, api_key: str, models: dict[str, str],
                  min_interval: float = 3.0, max_calls: int | None = None, client=None,
-                 extra: dict[str, dict] | None = None):
+                 extra: dict[str, dict] | None = None, fallback: dict[str, str] | None = None):
         import httpx
         self.name, self.url, self.models, self.extra = name, url, models, extra or {}
+        self.fallback = fallback or {}
         self.min_interval, self.max_calls = min_interval, max_calls
         self.client = client or httpx.Client(
             timeout=90, follow_redirects=True,
             headers={"Authorization": f"Bearer {api_key}", "Accept": "application/json",
                      "X-GitHub-Api-Version": "2022-11-28"})
         self.calls, self._last, self.exhausted = 0, 0.0, False
+        self.dead_models: set[str] = set()   # modèles au quota du jour atteint (les autres restent utilisables)
         self.bad_streak = 0   # réponses inexploitables consécutives
 
     def model_for(self, agent: str) -> str:
@@ -123,6 +128,21 @@ class OpenAICompatLLM:
             self.exhausted = True
             raise LLMUnavailable(f"{self.name} : quota du run atteint")
         model = self.model_for(agent)
+        if model in self.dead_models and self.fallback.get(model):
+            model = self.fallback[model]
+        try:
+            return self._call(model, system, user)
+        except LLMUnavailable as e:
+            fb = self.fallback.get(model)
+            if not fb or fb in self.dead_models or self.exhausted:
+                raise
+            # Modèle indisponible (surcharge, quota du jour) : même fournisseur, autre modèle.
+            print(f"[llm] {agent} : {model} indisponible, essai avec {fb} ({str(e)[:160]})")
+            return self._call(fb, system, user)
+
+    def _call(self, model: str, system: str, user: str) -> str:
+        if model in self.dead_models:
+            raise LLMUnavailable(f"{self.name} ({model}) : quota du jour déjà atteint")
         body = {
             "model": model, "temperature": 0, "max_tokens": 2500,
             "messages": [{"role": "system", "content": system + "\nRéponds uniquement avec un objet JSON, sans texte autour."},
@@ -130,6 +150,7 @@ class OpenAICompatLLM:
             "response_format": {"type": "json_object"},
             **self.extra.get(model, {}),
         }
+        last = ""
         for attempt in range(5):
             wait = self.min_interval - (time.monotonic() - self._last)
             if wait > 0:
@@ -138,18 +159,26 @@ class OpenAICompatLLM:
             try:
                 r = self.client.post(self.url, json=body)
             except Exception as e:  # timeout, coupure réseau
+                last = f"erreur réseau {type(e).__name__}"
                 if attempt == 4:
-                    raise LLMUnavailable(f"{self.name} : erreur réseau {type(e).__name__}") from e
+                    raise LLMUnavailable(f"{self.name} : {last}") from e
                 time.sleep(5 * (attempt + 1))
                 continue
             self.calls += 1
+            last = f"HTTP {r.status_code} {r.text[:200]}"
             if r.status_code == 429:
                 retry = float(r.headers.get("retry-after", "0") or 0)
-                if retry > 300 or attempt == 4:     # quota journalier : on passe au suivant
-                    self.exhausted = True
-                    raise LLMUnavailable(f"{self.name} ({body['model']}) : quota atteint (429, "
+                daily = retry > 300 or any(k in r.text.lower() for k in ("per day", "tpd", "rpd"))
+                if daily or attempt == 4:     # quota du jour : ce modèle est écarté pour le run
+                    if daily:
+                        self.dead_models.add(model)
+                        if all(m in self.dead_models for m in set(self.models.values())):
+                            self.exhausted = True
+                    raise LLMUnavailable(f"{self.name} ({model}) : quota atteint (429, "
                                          f"retry-after {retry:g} s) {r.text[:160]}")
-                time.sleep(max(retry, 15 * (attempt + 1)))   # quota par minute : on attend
+                pause = max(retry, 15 * (attempt + 1))
+                print(f"[llm] {model} : limite par minute, pause de {pause:g} s ({r.text[:120]})")
+                time.sleep(pause)                            # quota par minute : on attend
                 continue
             if (r.status_code == 400 and "response_format" in body
                     and ("response_format" in r.text or "json_validate_failed" in r.text)):
@@ -159,10 +188,13 @@ class OpenAICompatLLM:
                 body.pop("reasoning_effort")       # paramètre refusé par ce modèle : on s'en passe
                 continue
             if r.status_code >= 500:
+                print(f"[llm] {model} : erreur serveur {r.status_code}, nouvel essai")
+                if attempt >= 2:                    # serveur surchargé : inutile d'insister
+                    break
                 time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code >= 400:
-                raise LLMUnavailable(f"{self.name} : erreur {r.status_code} {r.text[:200]}")
+                raise LLMUnavailable(f"{self.name} ({model}) : erreur {r.status_code} {r.text[:200]}")
             try:
                 content = r.json()["choices"][0]["message"]["content"] or ""
             except (ValueError, KeyError, IndexError, TypeError):
@@ -171,10 +203,12 @@ class OpenAICompatLLM:
                     self.exhausted = True
                 raise LLMUnavailable(
                     f"{self.name} : réponse inexploitable (HTTP {r.status_code}, "
-                    f"type {r.headers.get('content-type', '?')}, modèle {body['model']}) : {r.text[:300]!r}")
+                    f"type {r.headers.get('content-type', '?')}, modèle {model}) : {r.text[:300]!r}")
             self.bad_streak = 0
+            if not content.strip():    # tout le budget parti en raisonnement : réponse vide
+                raise LLMUnavailable(f"{self.name} ({model}) : réponse vide")
             return content
-        raise LLMUnavailable(f"{self.name} : pas de réponse après 5 essais")
+        raise LLMUnavailable(f"{self.name} ({model}) : pas de réponse exploitable ({last})")
 
 
 class AnthropicLLM:
@@ -243,7 +277,7 @@ def make_llm(max_calls: int | None = None) -> FallbackLLM:
             print(f"[llm] {name} ignoré : {cfg['key_env']} absent" + (""))
             continue
         providers.append(OpenAICompatLLM(name, cfg["url"], key, cfg["models"], cfg["min_interval"], max_calls,
-                                         extra=cfg.get("extra")))
+                                         extra=cfg.get("extra"), fallback=cfg.get("fallback")))
     print("[llm] fournisseurs actifs :", [p.name for p in providers])
     return FallbackLLM(providers)
 

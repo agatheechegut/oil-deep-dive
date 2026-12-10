@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from ..checks import extract_numbers
+from ..checks import extract_numbers, fix_scale_words
 from ..llm import LLM, ask
 from ..models import Article, Fact
 
@@ -17,12 +17,14 @@ Règles strictes :
 - `quote` = extrait COPIÉ MOT POUR MOT de l'article (langue d'origine), 5 à 25 mots,
   qui prouve le fait. Pas de paraphrase, pas de points de suspension.
 - N'ajoute aucune information absente de l'article, aucun chiffre calculé.
+- Unités : « million » se traduit « million », « billion » se traduit « milliard », « thousand » « millier ».
 - `modules` = 1 à 3 clés parmi la liste fournie.
 - `country_iso` = code ISO numérique à 3 chiffres du pays concerné, sinon null.
 - `impact` = effet du fait sur le marché pétrolier dans les jours qui viennent :
   3 = direct (attaque, panne ou fermeture, décision de l'OPEP+, sanction, surprise sur les stocks, mouvement de prix) ;
   2 = notable (flux commerciaux, données publiées, contrat, acquisition d'un actif) ;
-  1 = faible ; 0 = contexte ou article explicatif sans nouvelle.
+  1 = faible ; 0 = contexte : description d'une infrastructure ou d'un fonctionnement, rappel historique,
+  article explicatif sans nouvelle. Un fait sans changement récent vaut 0 ou 1, jamais 2 ou 3.
 - Si l'article ne concerne pas le marché pétrolier : {"facts": []}.
 Format : {"facts":[{"claim":str,"quote":str,"entities":[str],"modules":[str],"country_iso":str|null,"impact":int}]}"""
 
@@ -50,7 +52,8 @@ def extract(llm: LLM, article: Article, modules: dict[str, str], start_idx: int)
     facts = []
     for i, rf in enumerate(out.facts[:4]):
         mods = [m for m in rf.modules if m in modules][:3]
-        facts.append(Fact(id=f"F{start_idx + i}", claim=rf.claim, quote=rf.quote, article_id=article.id,
+        facts.append(Fact(id=f"F{start_idx + i}", claim=fix_scale_words(rf.claim, rf.quote), quote=rf.quote,
+                          article_id=article.id,
                           entities=rf.entities, modules=mods, country_iso=rf.country_iso,
                           impact=max(0, min(3, rf.impact)),
                           numbers=[f"{n:g}" for n in extract_numbers(rf.quote)]))

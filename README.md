@@ -22,7 +22,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 56 tests : calculs, connecteurs, garde-fous des agents
+pytest -q                                # 61 tests : calculs, connecteurs, garde-fous des agents
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
@@ -68,7 +68,8 @@ tests/                   tests ; les données de test fictives sont générées 
 ### Les garde-fous
 
 - Chaque fait d'une news porte une citation mot pour mot, retrouvée par le code dans la page. Sinon, il est rejeté et listé.
-- « Confirmé » exige deux origines indépendantes. Une dépêche reprise par plusieurs sites compte pour une (`syndication_groups` dans la configuration).
+- « Confirmé » exige deux origines indépendantes. Une dépêche reprise par plusieurs sites compte pour une : groupes connus (`syndication_groups` dans la configuration), et titre ou texte quasi identiques sur deux sites.
+- Les ordres de grandeur sont recalés sur la citation (« 716 million tons » ne devient jamais « 716 milliards de tonnes ») et les textes publiés gardent la virgule décimale.
 - L'analyste ne peut citer que les faits vérifiés et les données calculées par le code. Ses calculs sont des formules exécutées par `safe_eval`, qui refuse tout nombre non sourcé.
 - Le contrôleur vérifie que chaque chiffre du texte existe dans une source ; sinon l'analyse est retirée et le résumé reste.
 - Le contrôleur relit aussi le raisonnement, sur une autre famille de modèle que l'analyste (Qwen contre gpt-oss) : une erreur (texte faux ou trompeur) bloque l'analyse, une simple remarque non.
@@ -76,7 +77,7 @@ tests/                   tests ; les données de test fictives sont générées 
 - Un passage où toutes les sources échouent n'efface pas les données déjà publiées ; un passage sans news n'efface pas les news publiées.
 - Priorité d'analyse : l'extracteur note l'effet de chaque fait sur le marché (0 à 3) ; les événements sont classés par effet, modules, confirmations et fraîcheur, et un article de contexte reste une brève. Les histoires reprises par plusieurs médias sont lues en premier.
 - Si le quota est épuisé et qu'aucune analyse n'a pu être faite, les analyses déjà publiées restent en ligne.
-- Quotas gratuits : chaque famille d'agents a son modèle (quotas séparés), au plus 8 articles et 6 appels de corroboration par passage ; les incidents (quota atteint, réponse invalide) sont écrits dans `site/data/run.json`.
+- Quotas gratuits : chaque famille d'agents a son modèle (quotas séparés) ; un modèle surchargé ou au quota du jour passe la main à un autre modèle du même fournisseur ; au plus 8 articles et 6 appels de corroboration par passage ; les incidents (quota atteint, réponse invalide) sont écrits dans `site/data/run.json`.
 
 ### Les approximations, signalées sur le site
 

@@ -181,14 +181,38 @@ def test_collector_alternates_feeds_and_skips_unreadable_pages(monkeypatch, tmp_
               "China import quotas"]
     def feed(prefix, n):
         return type("P", (), {"entries": [feedparser.FeedParserDict(
-            title=f"Crude: {topics[i]} ({prefix})", summary="", link=f"https://{prefix}.com/{i}", published_parsed=now)
+            title=f"Crude: {topics[i if prefix == 'a' else 5 - i]}", summary="", link=f"https://{prefix}.com/{i}", published_parsed=now)
             for i in range(n)], "status": 200, "bozo": 0})()
     feeds = {"https://a.com/rss": feed("a", 6), "https://b.com/rss": feed("b", 6)}
     monkeypatch.setattr(feedparser, "parse", lambda url, agent=None: feeds[url])
     monkeypatch.setattr(C, "gdelt_candidates", lambda cfg, days: [])
-    monkeypatch.setattr(C, "fetch_text", lambda url, cache: "" if url.endswith("/0") else "texte " * 100)
+    import hashlib
+    monkeypatch.setattr(C, "fetch_text", lambda url, cache: "" if url.endswith("/0")
+                        else hashlib.sha256(url.encode()).hexdigest() * 10)        # textes tous différents
     cfg = {"keywords": ["crude"], "feeds": [{"name": "A", "url": "https://a.com/rss"},
                                              {"name": "B", "url": "https://b.com/rss"}]}
     arts = C.collect(cfg, tmp_path, days=3, limit=4)
     assert [a.url for a in arts] == ["https://a.com/1", "https://b.com/1", "https://a.com/2", "https://b.com/2"]
     assert all(a.text for a in arts)
+
+
+def test_wire_copies_on_several_sites_count_once(monkeypatch, tmp_path):
+    """Une dépêche reprise mot pour mot par plusieurs journaux locaux n'est lue qu'une fois
+    et ne passe pas devant une histoire couverte par des rédactions différentes."""
+    import oil.news.agents.collector as C
+    wire = "Oil prices rise as Opec+ agrees to extend output cuts into 2027"
+    cands = [{"title": wire, "link": f"https://paper{i}.co.uk/news/1", "published": None} for i in range(4)]
+    cands += [{"title": "Tankers attacked near Fujairah in Gulf of Oman", "link": "https://reuters.com/x", "published": None},
+              {"title": "Gulf of Oman: tankers attacked off Fujairah", "link": "https://apnews.com/y", "published": None}]
+    ranked = C.by_coverage(cands, {})
+    assert {c["link"] for c in ranked[:2]} == {"https://reuters.com/x", "https://apnews.com/y"}
+
+    import feedparser
+    monkeypatch.setattr(feedparser, "parse", lambda url, agent=None: type("P", (), {"entries": [], "status": 200, "bozo": 0})())
+    monkeypatch.setattr(C, "gdelt_candidates", lambda cfg, days: cands)
+    texts = {"reuters.com": "Tankers were attacked near Fujairah on Tuesday. " * 20,
+             "apnews.com": "Two vessels came under fire off the UAE port of Fujairah, officials said. " * 20}
+    monkeypatch.setattr(C, "fetch_text", lambda url, cache: next((t for d, t in texts.items() if d in url),
+                                                                 "OPEC+ ministers agreed on Sunday to extend cuts. " * 20))
+    arts = C.collect({"keywords": ["oil"], "feeds": [{"name": "X", "url": "x"}]}, tmp_path, days=3, limit=8)
+    assert len([a for a in arts if "paper" in a.url]) == 1 and len(arts) == 3

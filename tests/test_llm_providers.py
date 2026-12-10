@@ -29,7 +29,7 @@ def test_quota_exhausted_falls_back(monkeypatch):
     groq = provider("gemini", lambda r: answer('{"ok": true}'))
     llm = FallbackLLM([gh, groq])
     assert ask(llm, "extractor", "s", "u", Out).ok
-    assert gh.exhausted and llm.used == {"gemini": 1}
+    assert "m-small" in gh.dead_models and llm.used == {"gemini": 1}
     ask(llm, "extractor", "s", "u", Out)          # github n'est plus retenté
     assert llm.used == {"gemini": 2}
 
@@ -126,3 +126,31 @@ def test_exhausted_provider_is_logged_once(monkeypatch):
 
 def test_reasoning_shown_in_content_is_ignored():
     assert json.loads(L._extract_json('<think>je réfléchis {"x": 1}</think>\n{"ok": true}')) == {"ok": True}
+
+
+def test_overloaded_model_hands_over_to_its_fallback(monkeypatch):
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    seen = []
+    def h(r):
+        m = json.loads(r.content)["model"]; seen.append(m)
+        return httpx.Response(503, text="over capacity") if m == "qwen" else answer('{"ok": true}')
+    client = httpx.Client(transport=httpx.MockTransport(h))
+    p = OpenAICompatLLM("groq", "https://groq.test/v1/chat/completions", "k", {"default": "big", "controller": "qwen"},
+                        min_interval=0, client=client, fallback={"qwen": "big"})
+    assert ask(FallbackLLM([p]), "controller", "s", "u", Out).ok
+    assert seen.count("qwen") == 3 and seen[-1] == "big"          # trois essais au plus, puis l'autre modèle
+
+
+def test_daily_quota_on_one_model_keeps_the_others(monkeypatch):
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    def h(r):
+        m = json.loads(r.content)["model"]
+        if m == "qwen":
+            return httpx.Response(429, headers={"retry-after": "60"}, text="Rate limit reached on tokens per day (TPD)")
+        return answer('{"ok": true}')
+    client = httpx.Client(transport=httpx.MockTransport(h))
+    p = OpenAICompatLLM("groq", "https://groq.test/v1/chat/completions", "k", {"default": "big", "verifier": "qwen"},
+                        min_interval=0, client=client, fallback={"qwen": "big"})
+    llm = FallbackLLM([p])
+    assert ask(llm, "verifier", "s", "u", Out).ok and "qwen" in p.dead_models and not p.exhausted
+    assert ask(llm, "extractor", "s", "u", Out).ok
