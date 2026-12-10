@@ -158,6 +158,7 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
     data_allowed = {d.value for d in data}
     for d in data:
         data_allowed |= set(extract_numbers(d.label))
+    controls: list[dict] = []
     for ev in events:
         efacts = [by_id[i] for i in ev.fact_ids]
         allowed = set(data_allowed)
@@ -205,13 +206,18 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         if not (ana and rep.passed):
             withheld = ("Analyse indisponible : le modèle n'a pas répondu (quota atteint ou réponse invalide)."
                         if ana is None else "Analyse retirée par le contrôleur : " + controller.feedback_text(rep))
+        controls.append({"evenement": (summ.title or ev.id)[:90], "valide": bool(ana and rep.passed),
+                         "erreurs": (rep.issues + [f"chiffre sans source {n}" for n in rep.ungrounded_numbers]
+                                     + [f"référence inconnue {r}" for r in rep.unknown_refs])[:6],
+                         "remarques": rep.notes[:4]})
         record.update({"brief": brief, "summary": summ.model_dump(),
                        "analysis": ana.model_dump() if (ana and rep.passed) else None,
                        "analysis_withheld_reason": withheld, "computed": [c.model_dump() for c in computed],
                        "control": rep.model_dump(mode="json")})
         published.append(record)
     trace.append({"agent": "resumeur+analyste", "evenements": len(published), "analyses": n_analysed, "breves": n_briefs})
-    trace.append({"agent": "controleur", "analyses_validees": sum(1 for p in published if p.get("analysis"))})
+    trace.append({"agent": "controleur", "analyses_validees": sum(1 for p in published if p.get("analysis")),
+                  "detail": controls})
 
     news_path = out / "news.json"
     starved = (not offline and not any(p.get("analysis") for p in published)
