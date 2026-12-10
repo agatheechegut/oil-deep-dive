@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:20:59+00:00",
+ "updated": "2026-12-10T16:43:49+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
@@ -69,5 +69,6 @@
   },
   "llm_incidents": [],
   "rejected": []
- }
+ },
+ "news_skipped": "passage déclenché par une modification du code"
 }
