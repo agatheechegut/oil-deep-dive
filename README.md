@@ -22,7 +22,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 61 tests : calculs, connecteurs, garde-fous des agents
+pytest -q                                # 68 tests : calculs, connecteurs, garde-fous des agents
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
@@ -77,6 +77,7 @@ tests/                   tests ; les données de test fictives sont générées 
 - Un passage où toutes les sources échouent n'efface pas les données déjà publiées ; un passage sans news n'efface pas les news publiées.
 - Priorité d'analyse : l'extracteur note l'effet de chaque fait sur le marché (0 à 3) ; les événements sont classés par effet, modules, confirmations et fraîcheur, et un article de contexte reste une brève. Les histoires reprises par plusieurs médias sont lues en premier.
 - Si le quota est épuisé et qu'aucune analyse n'a pu être faite, les analyses déjà publiées restent en ligne.
+- Une analyse validée reste en ligne trois jours si le passage suivant n'en produit pas pour le même événement ; elle garde les chiffres du jour où elle a été écrite. Un événement à faible effet (impact 0 ou 1) reste une brève.
 - Quotas gratuits : chaque famille d'agents a son modèle (quotas séparés) ; un modèle surchargé ou au quota du jour passe la main à un autre modèle du même fournisseur ; au plus 8 articles et 6 appels de corroboration par passage ; les incidents (quota atteint, réponse invalide) sont écrits dans `site/data/run.json`.
 
 ### Les approximations, signalées sur le site
