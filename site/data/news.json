@@ -1,24 +1,18 @@
 {
- "updated": "2026-12-10T14:34:36+00:00",
+ "updated": "2026-12-10T15:03:33+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-356-india",
+    "id": "E-784-fujairah",
     "commodity": "oil",
-    "title": "Impact du prix du pétrole sur l'Inde",
+    "title": "Tensions et retards dans le Golfe d'Oman",
     "date": "2026-12-10",
     "site_id": null,
-    "country_iso": "356",
+    "country_iso": "784",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F1",
-     "F2",
-     "F3",
-     "F4",
-     "F5",
-     "F6",
      "F14",
      "F15",
      "F16",
@@ -32,7 +26,343 @@
      "demande",
      "flux",
      "geopolitique",
-     "politique",
+     "offre",
+     "prix"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F14",
+     "claim": "Six tankers idling near Fujairah and Sohar avoid ship‑to‑ship transfers outside the Strait of Hormuz.",
+     "quote": "Six tankers en route to Fujairah offshore the UAE and Sohar offshore Oman are now idling either in the Gulf of Oman or further off in the Arabian Sea",
+     "article_id": "Af7def510b6",
+     "entities": [
+      "Fujairah",
+      "Sohar",
+      "Gulf of Oman",
+      "Arabian Sea"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Af7def510b6",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Six tankers en route to Fujairah offshore the UAE and Sohar offshore Oman are now idling either in the Gulf of Oman or further off in the Arabian Sea",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F15",
+     "claim": "At least five tankers have been attacked in the Gulf of Oman since December 4.",
+     "quote": "At least five tankers have been attacked in the Gulf of Oman since December 4, according to incidents reported to the UK Maritime Trade Operations (UKMTO)",
+     "article_id": "Af7def510b6",
+     "entities": [
+      "Gulf of Oman"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "4"
+     ],
+     "evidence": [
+      {
+       "article_id": "Af7def510b6",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "At least five tankers have been attacked in the Gulf of Oman since December 4, according to incidents reported to the UK Maritime Trade Operations (UKMTO)",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F16",
+     "claim": "Shuttle shipments via Fujairah have raised Middle Eastern crude exports to nearly pre‑war levels on some days.",
+     "quote": "Middle Eastern producers have materially raised their crude oil exports since August, bringing volumes to nearly pre‑war levels on some days",
+     "article_id": "Af7def510b6",
+     "entities": [
+      "Fujairah"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre",
+      "demande"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Af7def510b6",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Middle Eastern producers have materially raised their crude oil exports since August, bringing volumes to nearly pre‑war levels on some days",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F17",
+     "claim": "The heightened risk to shuttle shipments could lower Middle East oil exports and push oil prices higher.",
+     "quote": "The heightened risk to the shuttle shipments in the Gulf could push Middle East oil exports lower and oil prices higher",
+     "article_id": "Af7def510b6",
+     "entities": [
+      "Middle East",
+      "oil prices"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre",
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Af7def510b6",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The heightened risk to the shuttle shipments in the Gulf could push Middle East oil exports lower and oil prices higher",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": "contredit par thehindubusinessline.com - à arbitrer"
+    },
+    {
+     "id": "F22",
+     "claim": "Les pétroliers se tiennent à l'écart des zones de transbordement près de l'Hormuz.",
+     "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
+     "article_id": "A446c771a77",
+     "entities": [
+      "Strait of Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Af7def510b6",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "appear to be idling at sea and not in a rush to approach the key areas offshore Oman and the UAE",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F23",
+     "claim": "Au moins six navires se trouvent en attente dans le Golfe d'Oman et la mer d'Arabie.",
+     "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
+     "article_id": "A446c771a77",
+     "entities": [
+      "Fujairah",
+      "Sohar"
+     ],
+     "site_id": null,
+     "country_iso": "512",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Af7def510b6",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Six tankers en route to Fujairah offshore the UAE and Sohar offshore Oman are now idling either in the Gulf of Oman or further off in the Arabian Sea",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F24",
+     "claim": "Les attaques récentes sur des navires à Fujairah ont réduit le nombre de pétroliers dans l'ancrage de Fujairah de plus de 40.",
+     "quote": "The number of vessels in the Fujairah anchorage fell by more than 40 from Dec. 3 to Dec. 6",
+     "article_id": "A446c771a77",
+     "entities": [
+      "Fujairah"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [
+      "40",
+      "3",
+      "6"
+     ],
+     "evidence": [
+      {
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The number of vessels in the Fujairah anchorage fell by more than 40 from Dec. 3 to Dec. 6",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F25",
+     "claim": "Les retards de chargement entraîneront des livraisons tardives et des temps d'attente plus longs pour les pétroliers de transbordement.",
+     "quote": "The delays will not only lead to late deliveries, but also result in longer waiting times for shuttle tankers",
+     "article_id": "A446c771a77",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The delays will not only lead to late deliveries, but also result in longer waiting times for shuttle tankers",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-784-fujairah",
+    "title": "Tensions et retards dans le Golfe d'Oman",
+    "bullets": [
+     "Six pétroliers se tiennent à l'écart des zones de transbordement près de l'Hormuz, évitant les transferts ship‑to‑ship en dehors du détroit, selon oilprice.com [F14] [F22]",
+     "Au moins six navires attendent dans le Golfe d'Oman et la mer d'Arabie, selon gcaptain.com [F23]",
+     "Au moins cinq pétroliers ont été attaqués dans le Golfe d'Oman depuis le 4 décembre, selon oilprice.com [F15]",
+     "Les expéditions de navettes via Fujairah ont augmenté les exportations de brut moyen‑oriental à près des niveaux pré‑guerre certains jours, selon oilprice.com [F16]",
+     "Les attaques récentes à Fujairah ont réduit le nombre de pétroliers en ancrage de plus de 40, et les retards de chargement entraîneront des livraisons tardives et des temps d'attente plus longs pour les pétroliers de transbordement, selon gcaptain.com [F24] [F25]"
+    ]
+   },
+   "analysis": null,
+   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - The statement \"Global commercial crude stocks in the United States amount to 424,6 Mb\" incorrectly presents U.S. commercial crude stocks as global stocks.",
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 8 décembre 2026",
+     "value": 17.15,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 4 décembre 2026",
+     "value": 424.6,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-784-fujairah",
+    "passed": false,
+    "issues": [
+     "The statement \"Global commercial crude stocks in the United States amount to 424,6 Mb\" incorrectly presents U.S. commercial crude stocks as global stocks."
+    ],
+    "notes": [
+     "The phrase \"Six tankers en route to Fujairah and Sohar are idling\" slightly reinterprets the fact that the tankers are idling near those ports, not necessarily en route.",
+     "The repeated sentences about the anchorage losing more than 40 vessels are redundant and could be streamlined.",
+     "The comment that the U.S. stock level \"provides a buffer for supply disruptions\" is an interpretation not directly supported by the data, though not false."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T15:13:33.912148Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-356-divers",
+    "commodity": "oil",
+    "title": "Impact du prix du pétrole sur l'économie indienne",
+    "date": "2026-12-09",
+    "site_id": null,
+    "country_iso": "356",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "modules": [
+     "demande",
+     "geopolitique",
      "prix"
     ],
     "status": "confirme"
@@ -80,9 +410,7 @@
      "claim": "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique.",
      "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
      "article_id": "A3a20143dd9",
-     "entities": [
-      "Brent"
-     ],
+     "entities": [],
      "site_id": null,
      "country_iso": null,
      "modules": [
@@ -106,8 +434,8 @@
        "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
        "domain": "thehindubusinessline.com",
        "origin": "thehindubusinessline.com",
-       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
-       "match_score": 98.66666666666667
+       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade",
+       "match_score": 98.64864864864865
       }
      ],
      "status": "confirme",
@@ -115,13 +443,10 @@
     },
     {
      "id": "F3",
-     "claim": "La guerre entre les États-Unis et l’Iran, débutée en février, a contribué à faire grimper les prix du pétrole.",
+     "claim": "La guerre entre les États-Unis et l’Iran, débutée en février, a entraîné une hausse des prix du pétrole.",
      "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
      "article_id": "A3a20143dd9",
-     "entities": [
-      "US",
-      "Iran"
-     ],
+     "entities": [],
      "site_id": null,
      "country_iso": null,
      "modules": [
@@ -137,385 +462,6 @@
        "domain": "economictimes.indiatimes.com",
        "origin": "economictimes.indiatimes.com",
        "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "the US-Iran war, which began in February, lifted oil prices",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F4",
-     "claim": "India est très vulnérable aux hausses de prix du brut, ce qui exerce une pression fiscale, stimule l’inflation et pèse sur le roupie.",
-     "quote": "India, the world’s third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
-     "article_id": "Ac6beee79ee",
-     "entities": [
-      "India"
-     ],
-     "site_id": null,
-     "country_iso": "356",
-     "modules": [
-      "geopolitique",
-      "demande"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "India, the world’s third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F5",
-     "claim": "Le Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique.",
-     "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
-     "article_id": "Ac6beee79ee",
-     "entities": [
-      "Brent"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 1,
-     "numbers": [
-      "90"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
-       "match_score": 98.66666666666667
-      },
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F6",
-     "claim": "La guerre entre les États-Unis et l’Iran, débutée en février, a fait monter les prix du pétrole.",
-     "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
-     "article_id": "Ac6beee79ee",
-     "entities": [
-      "US",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique",
-      "prix"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
-       "match_score": 99.33333333333333
-      },
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "the US-Iran war, which began in February, lifted oil prices",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F14",
-     "claim": "India a réduit de 80 % les frais de transbordement STS au port de Kochi pour attirer les opérations de transshipment de pétrole brut, de GNL et de LPG.",
-     "quote": "Port Authority of Kochi in southwestern India slashed key port charges for ship-to-ship (STS) transshipment operations at its outer anchorage by 80%",
-     "article_id": "A723d7e31b3",
-     "entities": [
-      "India",
-      "Kochi"
-     ],
-     "site_id": null,
-     "country_iso": "356",
-     "modules": [
-      "politique",
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [
-      "80"
-     ],
-     "evidence": [
-      {
-       "article_id": "A723d7e31b3",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Port Authority of Kochi in southwestern India slashed key port charges for ship-to-ship (STS) transshipment operations at its outer anchorage by 80%",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F15",
-     "claim": "Les opérations STS se déplacent vers l’Inde en raison de menaces croissantes à la navigation dans les zones STS du Golfe d’Oman.",
-     "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
-     "article_id": "A723d7e31b3",
-     "entities": [
-      "India",
-      "Gulf of Oman",
-      "Strait of Hormuz"
-     ],
-     "site_id": null,
-     "country_iso": "356",
-     "modules": [
-      "geopolitique",
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A723d7e31b3",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F16",
-     "claim": "Au moins cinq pétroliers ont été attaqués dans les eaux du Golfe d’Oman la semaine dernière, dont trois à proximité de Fujairah.",
-     "quote": "At least five tankers at anchorages in the Gulf of Oman have been attacked over the past week, including at least three vessels off Fujairah",
-     "article_id": "A723d7e31b3",
-     "entities": [
-      "Gulf of Oman",
-      "Fujairah"
-     ],
-     "site_id": null,
-     "country_iso": "784",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A723d7e31b3",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "At least five tankers at anchorages in the Gulf of Oman have been attacked over the past week, including at least three vessels off Fujairah",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F17",
-     "claim": "Les attaques sur les pétroliers se sont étendues aux zones hors du détroit et à Fujairah, représentant une nouvelle menace pour les exportations pétrolières du Golfe.",
-     "quote": "The tanker attacks near the Strait of Hormuz have expanded to areas outside the chokepoint and offshore Fujairah in the United Arab Emirates",
-     "article_id": "A723d7e31b3",
-     "entities": [
-      "Strait of Hormuz",
-      "Fujairah",
-      "United Arab Emirates"
-     ],
-     "site_id": null,
-     "country_iso": "784",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A723d7e31b3",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "The tanker attacks near the Strait of Hormuz have expanded to areas outside the chokepoint and offshore Fujairah in the United Arab Emirates",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "A446c771a77",
-       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F22",
-     "claim": "Des pétroliers évitent la zone proche de l’estuaire d’Hormuz en raison d’attaques récentes.",
-     "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
-     "article_id": "A446c771a77",
-     "entities": [
-      "Hormuz"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "flux",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A446c771a77",
-       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "A723d7e31b3",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F23",
-     "claim": "Au moins six navires se trouvent en attente dans le Golfe d’Oman et la mer d’Arabie.",
-     "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
-     "article_id": "A446c771a77",
-     "entities": [
-      "Fujairah",
-      "Sohar",
-      "Oman",
-      "Arabian Sea"
-     ],
-     "site_id": null,
-     "country_iso": "512",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A446c771a77",
-       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F24",
-     "claim": "Le nombre de navires ancrés à Fujairah a chuté de plus de 40 entre le 3 et le 6 décembre.",
-     "quote": "The number of vessels in the Fujairah anchorage fell by more than 40 from Dec. 3 to Dec. 6",
-     "article_id": "A446c771a77",
-     "entities": [
-      "Fujairah"
-     ],
-     "site_id": null,
-     "country_iso": "784",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [
-      "40",
-      "3",
-      "6"
-     ],
-     "evidence": [
-      {
-       "article_id": "A446c771a77",
-       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "The number of vessels in the Fujairah anchorage fell by more than 40 from Dec. 3 to Dec. 6",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F25",
-     "claim": "Les retards entraînent des temps d’attente plus longs pour les pétroliers de transbordement, retardant leurs livraisons.",
-     "quote": "The delays will not only lead to late deliveries, but also result in longer waiting times for shuttle tankers",
-     "article_id": "A446c771a77",
-     "entities": [
-      "shuttle tankers"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A446c771a77",
-       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "The delays will not only lead to late deliveries, but also result in longer waiting times for shuttle tankers",
        "match_score": 100.0
       }
      ],
@@ -525,68 +471,180 @@
    ],
    "brief": false,
    "summary": {
-    "event_id": "E-356-india",
-    "title": "Impact du prix du pétrole sur l'Inde",
+    "event_id": "E-356-divers",
+    "title": "Impact du prix du pétrole sur l'économie indienne",
     "bullets": [
-     "L'Inde, troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut, ce qui augmente les pressions fiscales, l’inflation et pèse sur le roupie. [F1] [F4]",
-     "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique. [F2] [F5]",
-     "La guerre entre les États-Unis et l’Iran, débutée en février, a contribué à faire grimper les prix du pétrole. [F3] [F6]"
+     "L'Inde, troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut, ce qui augmente les pressions fiscales, l’inflation et pèse sur le roupie. [F1]",
+     "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique. [F2]",
+     "Selon economictimes.indiatimes.com, la guerre entre les États-Unis et l’Iran, débutée en février, a entraîné une hausse des prix du pétrole. [F3]"
     ]
    },
    "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - Chiffres sans source : 12.6, 100\n- Le passage « Le Brent spot s'établit à 101.36 $/b, soit 0,13 ≈ 12.6 % au-dessus du seuil de 90 $/b » introduit un prix précis non soutenu par aucun fait ni donnée fourni, et contredit la caractérisation des faits [F2]/[F5] qui décrivent un Brent ayant « eu du mal à rester en dessous de 90 dollars » et ayant « légèrement augmenté », ce qui suggère un prix proche de 90 et non 101.36 (soit +12.6 %).\n- Le passage « Le canal de transmission vers les prix est le Brent spot (D1) et l'écart Brent‑WTI (D3) » cite des données Dx qui n'existent pas dans les matériaux fournis (la section données et calculs est vide).",
-   "computed": [
+   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - Chiffres sans source : 3.6\n- Le texte indique que le conflit US‑Iran a commencé en février 2026 [F3], alors que le fait source_unique ne précise que le mois de février sans indiquer l’année, ajoutant ainsi une information non corroborée.",
+   "computed": [],
+   "data_snapshot": [
     {
-     "id": "C1",
-     "label": "Écart du Brent par rapport à 90 $/b",
-     "value": 0.13,
-     "unit": "fraction",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "(101.36-90)/90"
+     "id": "D1",
+     "label": "Brent spot au 8 décembre 2026",
+     "value": 101.36,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (RBRTE)",
+     "formula": null
+    },
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 8 décembre 2026",
+     "value": 17.15,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 4 décembre 2026",
+     "value": 424.6,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D12",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR) : écart à la moyenne 5 ans",
+     "value": -3.6,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "stock − moyenne des 5 années précédentes, même semaine"
     }
    ],
    "control": {
-    "event_id": "E-356-india",
+    "event_id": "E-356-divers",
     "passed": false,
     "issues": [
-     "Le passage « Le Brent spot s'établit à 101.36 $/b, soit 0,13 ≈ 12.6 % au-dessus du seuil de 90 $/b » introduit un prix précis non soutenu par aucun fait ni donnée fourni, et contredit la caractérisation des faits [F2]/[F5] qui décrivent un Brent ayant « eu du mal à rester en dessous de 90 dollars » et ayant « légèrement augmenté », ce qui suggère un prix proche de 90 et non 101.36 (soit +12.6 %).",
-     "Le passage « Le canal de transmission vers les prix est le Brent spot (D1) et l'écart Brent‑WTI (D3) » cite des données Dx qui n'existent pas dans les matériaux fournis (la section données et calculs est vide)."
+     "Le texte indique que le conflit US‑Iran a commencé en février 2026 [F3], alors que le fait source_unique ne précise que le mois de février sans indiquer l’année, ajoutant ainsi une information non corroborée."
     ],
     "notes": [
-     "Le passage « Le marché mondial du Brent tourne autour de 100 Mb/j » est une donnée de contexte général non soutenue par aucun fait ni donnée fourni."
+     "La répétition du même paragraphe plusieurs fois alourdit le texte sans apporter d’information supplémentaire.",
+     "L’expression « pèse sur le roupie » devrait être « pèse sur la roupie » pour respecter l’accord grammatical.",
+     "Affirmer que les stocks élevés offrent une capacité d’exportation supplémentaire vers l’Asie est une interprétation qui mérite une nuance : des stocks élevés ne garantissent pas automatiquement une capacité d’exportation supplémentaire sans considérer les contraintes logistiques et contractuelles.",
+     "Le terme « canal de transmission » pourrait être précisé comme « mécanisme de transmission du prix du Brent vers les marchés asiatiques » pour plus de clarté."
     ],
     "ungrounded_numbers": [
-     "12.6",
-     "100"
+     "3.6"
     ],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-10T14:42:50.003105Z"
+    "checked_at": "2026-12-10T15:16:53.668932Z"
    }
   },
   {
    "event": {
-    "id": "E-xx-rupee",
+    "id": "E-840-divers",
     "commodity": "oil",
-    "title": "Rupee se renforce face au dollar",
+    "title": "Hausse des prix du pétrole due à la guerre US-Iran",
     "date": "2026-12-09",
     "site_id": null,
-    "country_iso": null,
+    "country_iso": "840",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F7",
-     "F8"
+     "F6"
     ],
     "modules": [
+     "geopolitique"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F6",
+     "claim": "La guerre entre les États‑Unis et l’Iran, débutée en février, a fait monter les prix du pétrole.",
+     "quote": "the US-Iran war, which began in February, lifted oil prices",
+     "article_id": "Ac6beee79ee",
+     "entities": [
+      "United States",
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ac6beee79ee",
+       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+       "domain": "thehindubusinessline.com",
+       "origin": "thehindubusinessline.com",
+       "quote": "the US-Iran war, which began in February, lifted oil prices",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A3a20143dd9",
+       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
+       "domain": "economictimes.indiatimes.com",
+       "origin": "economictimes.indiatimes.com",
+       "quote": "the US-Iran war, which began in February, lifted oil prices",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-divers",
+    "title": "Hausse des prix du pétrole due à la guerre US-Iran",
+    "bullets": [
+     "La guerre entre les États‑Unis et l’Iran, débutée en février, a fait monter les prix du pétrole. [F6]"
+    ]
+   },
+   "analysis": null,
+   "analysis_withheld_reason": "Analyse indisponible : le modèle n'a pas répondu (quota atteint ou réponse invalide).",
+   "computed": [],
+   "data_snapshot": [],
+   "control": {
+    "event_id": "E-840-divers",
+    "passed": true,
+    "issues": [
+     "réponse de l'analyste invalide"
+    ],
+    "notes": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T15:20:07.799276Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-rupee",
+    "commodity": "oil",
+    "title": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
+    "date": "2026-12-09",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F8",
+     "F9"
+    ],
+    "modules": [
+     "flux",
      "prix"
     ],
     "status": "source_unique"
    },
    "facts": [
     {
-     "id": "F7",
+     "id": "F8",
      "claim": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
      "quote": "softening of crude oil prices amid rising global supplies is supporting the rupee",
      "article_id": "A2f11ca7da4",
@@ -594,11 +652,11 @@
       "crude oil"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "840",
      "modules": [
       "prix"
      ],
-     "impact": 3,
+     "impact": 2,
      "numbers": [],
      "evidence": [
       {
@@ -611,10 +669,10 @@
       }
      ],
      "status": "source_unique",
-     "reject_reason": null
+     "reject_reason": "contredit par oilprice.com - à arbitrer"
     },
     {
-     "id": "F8",
+     "id": "F9",
      "claim": "Le rupee a gagné 3 paise contre le dollar américain.",
      "quote": "The rupee appreciated 3 paise to 92.61 against the US dollar",
      "article_id": "A2f11ca7da4",
@@ -623,11 +681,11 @@
       "US dollar"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "356",
      "modules": [
-      "prix"
+      "flux"
      ],
-     "impact": 3,
+     "impact": 1,
      "numbers": [
       "3",
       "92.61"
@@ -646,38 +704,31 @@
      "reject_reason": null
     }
    ],
-   "brief": false,
+   "brief": true,
    "summary": {
-    "event_id": "E-xx-rupee",
-    "title": "Rupee se renforce face au dollar",
+    "event_id": "E-840-rupee",
+    "title": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
     "bullets": [
-     "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee. [F7]",
-     "Le rupee a gagné 3 paise contre le dollar américain. [F8]"
+     "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee. [F8]",
+     "Le rupee a gagné 3 paise contre le dollar américain. [F9]"
     ]
    },
    "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - « L'appréciation du rupee a été constatée immédiatement lors de la publication des données de prix du brut » : aucun fait ni donnée cité ne soutient cette affirmation temporelle ; [F7] et [F8] ne précisent ni le moment de la constatation ni sa simultanéité avec une publication de données.",
    "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
    "control": {
-    "event_id": "E-xx-rupee",
-    "passed": false,
-    "issues": [
-     "« L'appréciation du rupee a été constatée immédiatement lors de la publication des données de prix du brut » : aucun fait ni donnée cité ne soutient cette affirmation temporelle ; [F7] et [F8] ne précisent ni le moment de la constatation ni sa simultanéité avec une publication de données."
-    ],
-    "notes": [
-     "« observable via le Brent spot à 101,36 $/b [D1] » : un niveau ponctuel ne démontre pas à lui seul une baisse ; la formulation pourrait laisser entendre que le prix de 101,36 $/b constitue la preuve du mouvement, alors qu'il s'agit simplement du niveau courant de l'indicateur à surveiller."
-    ],
+    "passed": true,
+    "issues": [],
     "ungrounded_numbers": [],
     "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T14:45:37.578691Z"
+    "needs_human_review": true
    }
   },
   {
    "event": {
     "id": "E-840-alaska",
     "commodity": "oil",
-    "title": "Alaska: Production et demande de carburants",
+    "title": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés…",
     "date": "2026-12-09",
     "site_id": null,
     "country_iso": "840",
@@ -815,10 +866,10 @@
      "reject_reason": null
     }
    ],
-   "brief": false,
+   "brief": true,
    "summary": {
     "event_id": "E-840-alaska",
-    "title": "Alaska: Production et demande de carburants",
+    "title": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés…",
     "bullets": [
      "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État. [F10]",
      "La demande de carburant jet est particulièrement forte en Alaska en raison de la nécessité des voyages aériens pour relier les communautés éloignées. [F11]",
@@ -827,21 +878,14 @@
     ]
    },
    "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - « Les produits raffinés d'Alaska sont distribués par pipeline, rail, camion et navire, ce qui permet d'importer des produits depuis d'autres raffineries américaines en cas de besoin [F10] » : aucun fait cité ne mentionne les modes de distribution ni la capacité d'importation depuis d'autres raffineries américaines ; F10 se limite à indiquer que les raffineries d'Alaska fournissent la majorité des carburants de transport consommés dans l'État.",
    "computed": [],
+   "analysis_withheld_reason": "Brève : effet limité sur le marché, faits vérifiés seulement.",
    "control": {
-    "event_id": "E-840-alaska",
-    "passed": false,
-    "issues": [
-     "« Les produits raffinés d'Alaska sont distribués par pipeline, rail, camion et navire, ce qui permet d'importer des produits depuis d'autres raffineries américaines en cas de besoin [F10] » : aucun fait cité ne mentionne les modes de distribution ni la capacité d'importation depuis d'autres raffineries américaines ; F10 se limite à indiquer que les raffineries d'Alaska fournissent la majorité des carburants de transport consommés dans l'État."
-    ],
-    "notes": [
-     "La comparaison « modestes comparés aux 14,21 Mb/j de production de brut des États-Unis [D18] » oppose des volumes de produits raffinés (non chiffrés) à la production de brut nationale ; une référence à la production de produits raffinés américains serait plus homogène."
-    ],
+    "passed": true,
+    "issues": [],
     "ungrounded_numbers": [],
     "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T14:50:14.784394Z"
+    "needs_human_review": true
    }
   },
   {
@@ -966,8 +1010,8 @@
     },
     {
      "id": "F21",
-     "claim": "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente enregistrée depuis la pandémie.",
-     "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent",
+     "claim": "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente de l’histoire hors pandémie.",
+     "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent, the slowest growth on record excluding the pandemic",
      "article_id": "Abc3083c9f6",
      "entities": [
       "China"
@@ -987,7 +1031,7 @@
        "url": "https://www.rigzone.com/news/wire/china_oil_demand_at_record_low_following_iran_war_sinopec_says-10-dec-2026-185278-article/?rss=true",
        "domain": "rigzone.com",
        "origin": "rigzone.com",
-       "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent",
+       "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent, the slowest growth on record excluding the pandemic",
        "match_score": 100.0
       }
      ],
@@ -1003,12 +1047,12 @@
      "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année, atteignant 716 millions de tonnes, un record de baisse. [F18]",
      "La consommation de carburant routier en Chine devrait chuter de 9,5 % cette année, tandis que la consommation de diesel devrait diminuer de 12 %. [F19]",
      "La capacité de raffinage en Chine devrait diminuer à 920 millions de tonnes par an en 2027, contre 937 millions de tonnes en 2026. [F20]",
-     "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente enregistrée depuis la pandémie. [F21]"
+     "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente de l’histoire hors pandémie. [F21]"
     ]
    },
    "analysis": null,
    "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "analysis_withheld_reason": "Brève : effet limité sur le marché, faits vérifiés seulement.",
    "control": {
     "passed": true,
     "issues": [],
@@ -1049,7 +1093,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 8.54,
+   "value": 8.56,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1067,7 +1111,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 82.84,
+   "value": 82.99,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1076,7 +1120,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 4.6,
+   "value": 4.62,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1085,7 +1129,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 90.51,
+   "value": 90.7,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1094,7 +1138,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 8.14,
+   "value": 8.33,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1103,7 +1147,7 @@
   {
    "id": "D10",
    "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
-   "value": 34.68,
+   "value": 34.81,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
