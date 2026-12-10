@@ -15,7 +15,7 @@ from pathlib import Path
 from ..paths import CACHE, FIXTURES, SITE_DATA, config, ensure_fixtures
 from ..sources.base import now_iso
 from .agents import analyst, collector, controller, extractor, summarizer, verifier
-from .checks import extract_numbers, fr_decimals
+from .checks import extract_numbers, fr_decimals, refs_in
 from .llm import ReplayLLM, make_llm
 from .models import DataPoint, Event, Status, Summary
 
@@ -23,7 +23,68 @@ from .models import DataPoint, Event, Status, Summary
 _GENERIC = {"oil", "crude", "crude oil", "pétrole", "brut", "brent", "wti", "opec", "opep", "opec+", "opep+",
             "oil prices", "prix du pétrole", "us", "usa", "united states", "états-unis", "china", "chine",
             "russia", "russie", "europe", "asia", "asie", "eia", "iea", "aie", "government", "gouvernement",
-            "middle east", "moyen-orient", "market", "marché"}
+            "middle east", "moyen-orient", "market", "marché",
+            # Un pays relie trop d'histoires différentes (prix en Inde et attaques dans le Golfe, par exemple)
+            "india", "inde", "iran", "iraq", "irak", "saudi arabia", "arabie saoudite", "uae", "émirats arabes unis",
+            "qatar", "kuwait", "koweït", "libya", "libye", "nigeria", "venezuela", "canada", "mexico", "mexique",
+            "norway", "norvège", "brazil", "brésil", "kazakhstan", "japan", "japon", "south korea", "corée du sud",
+            "germany", "allemagne", "france", "united kingdom", "royaume-uni", "uk", "israel", "israël", "ukraine"}
+
+MIN_IMPACT_TO_ANALYSE = 2     # un événement à faible effet reste une brève : pas d'analyse creuse
+CARRY_DAYS = 3                # une analyse validée reste en ligne 3 jours si le passage suivant n'en produit pas
+_PAREN_REF = re.compile(r"\(([FDC]\d{1,3})\)")
+_BARE_REF = re.compile(r"(?<![\[\w])([FDC]\d{1,3})(?![\]\w])")
+
+
+def _fix_refs(text: str, known: set[str]) -> str:
+    """« (D1) » ou « D1 » deviennent « [D1] » quand D1 existe : le contrôle et le site retrouvent la source."""
+    text = _PAREN_REF.sub(lambda m: f"[{m.group(1)}]" if m.group(1) in known else m.group(0), text)
+    return _BARE_REF.sub(lambda m: f"[{m.group(1)}]" if m.group(1) in known else m.group(0), text)
+
+
+def _dedupe_facts(facts) -> tuple[list, int]:
+    """Le même fait tiré de deux articles n'apparaît qu'une fois ; ses preuves sont réunies, et deux origines
+    différentes en font un fait confirmé (chaque citation a déjà été retrouvée par le code)."""
+    from rapidfuzz import fuzz
+    kept, merged = [], 0
+    for f in facts:
+        dup = None
+        if f.status != Status.REJECTED:
+            dup = next((k for k in kept if k.status != Status.REJECTED and k.article_id != f.article_id
+                        and fuzz.token_set_ratio(k.claim, f.claim) >= 90), None)
+        if dup is None:
+            kept.append(f)
+            continue
+        merged += 1
+        urls = {e.url for e in dup.evidence}
+        dup.evidence += [e for e in f.evidence if e.url not in urls]
+        if f.status == Status.CONFIRMED or len({e.origin for e in dup.evidence}) >= 2:
+            dup.status = Status.CONFIRMED
+        dup.impact = max(dup.impact, f.impact)
+        dup.modules = list(dict.fromkeys(dup.modules + f.modules))[:3]
+    return kept, merged
+
+
+def _carry_over(news_path: Path, published: list[dict], today: date) -> list[dict]:
+    """Analyses validées du passage précédent, encore récentes, pour des événements sans analyse aujourd'hui."""
+    try:
+        prev = json.loads(news_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    analysed_now = {p["event"]["id"] for p in published if p.get("analysis")}
+    out = []
+    for e in prev.get("events", []):
+        d = e.get("event", {}).get("date")
+        if not e.get("analysis") or not d or e["event"]["id"] in analysed_now:
+            continue
+        try:
+            if (today - date.fromisoformat(d)).days > CARRY_DAYS:
+                continue
+        except ValueError:
+            continue
+        e.setdefault("carried_over", prev.get("updated"))
+        out.append(e)
+    return out[:3]
 
 
 def _slug(text: str) -> str:
@@ -106,6 +167,15 @@ def _lead_facts(efacts, n: int = 8):
     return sorted(efacts, key=lambda f: order.get(f.status, 2))[:n]
 
 
+def _normalize(summ, ana, known: set[str]) -> None:
+    """Références entre crochets et virgule décimale, avant le contrôle et la publication."""
+    if summ:
+        summ.bullets = [fr_decimals(_fix_refs(b, known)) for b in summ.bullets]
+    if ana:
+        for sec in ana.sections:
+            sec.text = fr_decimals(_fix_refs(sec.text, known))
+
+
 def _data_lines(data, computed) -> list[str]:
     return ([f"[{d.id}] {d.label} = {d.value:g} {d.unit}" for d in data] +
             [f"[{c.id}] {c.label} = {c.value:g} {c.unit} (formule : {c.formula})" for c in computed])
@@ -143,10 +213,11 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
 
     # 3. Vérificateur
     facts = verifier.verify(llm, facts, articles)
+    facts, n_merged = _dedupe_facts(facts)
     n_conf = sum(f.status == Status.CONFIRMED for f in facts)
     n_rej = sum(f.status == Status.REJECTED for f in facts)
     trace.append({"agent": "verificateur", "confirmes": n_conf, "source_unique": len(facts) - n_conf - n_rej,
-                  "rejetes": n_rej})
+                  "rejetes": n_rej, "doublons_fusionnes": n_merged})
     print(f"[news] vérification : {n_conf} confirmés, {n_rej} rejetés")
 
     by_id = {f.id: f for f in facts}
@@ -169,10 +240,12 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         known = {f.id for f in efacts} | {d.id for d in data}
         record = {"event": ev.model_dump(), "facts": [f.model_dump(mode="json") for f in efacts]}
 
-        if n_analysed >= max_events or _top_impact(ev, by_id) == 0:   # brève sans IA : économise le quota
+        top = _top_impact(ev, by_id)
+        if n_analysed >= max_events or top < MIN_IMPACT_TO_ANALYSE:   # brève sans IA : économise le quota
             br = _brief(ev, efacts)
             n_briefs += 1
-            reason = ("Brève : article de contexte, sans effet direct sur le marché." if _top_impact(ev, by_id) == 0
+            reason = ("Brève : article de contexte, sans effet direct sur le marché." if top == 0
+                      else "Brève : effet limité sur le marché, faits vérifiés seulement." if top < MIN_IMPACT_TO_ANALYSE
                       else "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).")
             record.update({"brief": True, "summary": br.model_dump(), "analysis": None, "computed": [],
                            "analysis_withheld_reason": reason,
@@ -189,23 +262,22 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         ana, computed, calc_err = analyst.analyse(llm, ev, lf, data, allowed)
         allowed |= {c.value for c in computed}
         known |= {c.id for c in computed}
+        _normalize(summ, ana, known)
         rep = controller.control(llm, ev.id, summ, ana, lf, allowed, known, _data_lines(data, computed))
         rep.issues += calc_err
         if not rep.passed:
             fb = controller.feedback_text(rep)
             summ = summarizer.summarize(llm, ev, lf, feedback=fb) or summ
-            ana, computed, calc_err = analyst.analyse(llm, ev, lf, data, allowed, feedback=fb)
+            ana, computed, calc_err = analyst.analyse(llm, ev, lf, data, allowed, feedback=fb, previous=ana)
             allowed |= {c.value for c in computed}
             known |= {c.id for c in computed}
+            _normalize(summ, ana, known)
             rep = controller.control(llm, ev.id, summ, ana, lf, allowed, known, _data_lines(data, computed))
             rep.issues += calc_err
         brief = summ is None
         if brief:
             summ = _brief(ev, efacts)
-        summ.bullets = [fr_decimals(b) for b in summ.bullets]
-        if ana:
-            for sec in ana.sections:
-                sec.text = fr_decimals(sec.text)
+        cited = refs_in(" ".join(summ.bullets + ([s.text for s in ana.sections] if ana else [])))
         if summ.title:
             record["event"]["title"] = summ.title
         withheld = None
@@ -219,6 +291,8 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         record.update({"brief": brief, "summary": summ.model_dump(),
                        "analysis": ana.model_dump() if (ana and rep.passed) else None,
                        "analysis_withheld_reason": withheld, "computed": [c.model_dump() for c in computed],
+                       # données citées, figées : l'analyse reste juste si elle est encore affichée demain
+                       "data_snapshot": [d.model_dump() for d in data if d.id in cited],
                        "control": rep.model_dump(mode="json")})
         published.append(record)
         print(f"[news] analyse « {controls[-1]['evenement']} » : "
@@ -228,6 +302,12 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
                   "detail": controls})
 
     news_path = out / "news.json"
+    if not offline:
+        carried = _carry_over(news_path, published, today)
+        if carried:
+            ids = {c["event"]["id"] for c in carried}
+            published = [p for p in published if p["event"]["id"] not in ids] + carried
+            trace.append({"agent": "publication", "analyses_conservees": len(carried)})
     starved = (not offline and not any(p.get("analysis") for p in published)
                and any("quota" in i for i in getattr(llm, "log", [])) and _has_analyses(news_path))
     if starved:   # quota épuisé : on garde les analyses déjà publiées plutôt que des brèves
