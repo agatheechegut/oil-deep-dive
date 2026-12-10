@@ -104,12 +104,25 @@ def _words(title: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) >= 4 and w not in _STOP}
 
 
+def _same_story_copy(a: str, b: str) -> bool:
+    """Même dépêche publiée par deux sites : titres quasi identiques."""
+    return fuzz.ratio(a.lower(), b.lower()) >= 90
+
+
+def _same_text(a: str, b: str) -> bool:
+    """Même texte à peu de chose près (reprise d'agence sous un autre titre)."""
+    return fuzz.ratio(a[:1500], b[:1500]) >= 85
+
+
 def by_coverage(cands: list[dict], groups: dict) -> list[dict]:
     """Les histoires reprises par plusieurs médias passent en premier : elles comptent pour le marché,
     et une seconde origine pourra confirmer leurs faits. À égalité, l'ordre d'origine (le plus récent) reste."""
     words = [_words(c["title"]) for c in cands]
     origins = [origin_of(c["link"], groups) for c in cands]
-    cover = [sum(1 for j in range(len(cands)) if j != i and origins[j] != origins[i] and len(words[i] & words[j]) >= 2)
+    # Un titre identique sur un autre site est une reprise de la même dépêche (agence, groupe de presse) :
+    # seule une couverture rédigée autrement compte.
+    cover = [sum(1 for j in range(len(cands)) if j != i and origins[j] != origins[i] and len(words[i] & words[j]) >= 2
+                 and not _same_story_copy(cands[i]["title"], cands[j]["title"]))
              for i in range(len(cands))]
     return [cands[i] for i in sorted(range(len(cands)), key=lambda i: -cover[i])]
 
@@ -133,6 +146,8 @@ def collect(cfg: dict, cache_dir: Path, days: int = 4, limit: int = 60) -> list[
         origin = origin_of(url, groups)
         if any(a.url == url or (a.origin == origin and fuzz.token_set_ratio(a.title, title) > 90) for a in seen):
             return "doublon"
+        if any(_same_story_copy(a.title, title) for a in seen):
+            return "reprise"           # même dépêche sur un autre site : ni une place, ni une confirmation
         # Le texte est lu tout de suite : un article payant ou illisible ne prend pas la place d'un autre.
         if fetches[0] >= 4 * limit:
             return "plafond_lectures"
@@ -144,6 +159,8 @@ def collect(cfg: dict, cache_dir: Path, days: int = 4, limit: int = 60) -> list[
             return "illisible"
         if len(text) <= 300:
             return "illisible"
+        if any(_same_text(a.text, text) for a in seen):
+            return "reprise"
         seen.append(Article(id=_id(url), url=url, domain=domain_of(url), origin=origin,
                             title=title, published=pub, feed=feed_name, text=text))
         return "retenu"
