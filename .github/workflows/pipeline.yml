@@ -5,7 +5,7 @@ on:
     - cron: "41 21 * * 1-5"   # du lundi au vendredi, 21:41 UTC, après la clôture du NYMEX
   workflow_dispatch: {}
   push:
-    branches: [main]      # chaque modification du code relance un passage complet
+    branches: [main]      # une modification du code republie les données ; les news attendent le passage planifié
 
 permissions:
   contents: write
@@ -19,9 +19,6 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +29,7 @@ jobs:
       - name: Tests
         run: python -m pytest -q
 
-      # 2. Données de marché puis news (seulement en tâche planifiée ou manuelle)
+      # 2. Données de marché, puis news (passage planifié ou manuel seulement)
       - name: Données et news
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}        # gratuit : https://www.eia.gov/opendata/
@@ -53,5 +50,21 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
+
+  # 3. Publication dans un job séparé, comme le recommande deploy-pages.
+  #    GitHub ne trouve parfois pas encore le paquet du site : second essai une minute plus tard.
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+    steps:
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
