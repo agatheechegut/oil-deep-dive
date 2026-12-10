@@ -103,6 +103,9 @@ def fetch_cftc(cfg: dict, today: date, offline_dir: Path | None = None, client=N
 def parse_ice_csv(text: str, names: dict[str, str]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {k: [] for k in names}
     by_name = {v.strip().lower(): k for k, v in names.items()}
+    text = text.lstrip("\ufeff")
+    if text.startswith("\u00ef\u00bb\u00bf"):       # BOM décodé en latin-1
+        text = text[3:]
     for row in csv.DictReader(io.StringIO(text)):
         key = by_name.get((row.get("Market_and_Exchange_Names") or "").strip().lower())
         n = normalize(row, ("As_of_Date_Form_MM/DD/YYYY",)) if key else None
@@ -119,9 +122,11 @@ def _get_csv(client, url: str, tries: int = 3, pause: float = 4.0) -> tuple[str 
     for i in range(tries):
         try:
             r = client.get(url)
-            head = r.text[:200]
-            if r.status_code == 200 and head.lstrip("\ufeff").startswith("Market_and_Exchange_Names"):
-                return r.text, ""
+            # Certains fichiers commencent par un BOM UTF-8 (2023, 2026) : décodés en utf-8-sig,
+            # sinon la première colonne s'appelle « \ufeffMarket_and_Exchange_Names » et rien n'est lu.
+            text = r.content.decode("utf-8-sig", errors="replace") if hasattr(r, "content") else r.text
+            if r.status_code == 200 and text.lstrip("\ufeff").startswith("Market_and_Exchange_Names"):
+                return text, ""
             why = f"HTTP {r.status_code}, {r.headers.get('content-type', '?').split(';')[0]}"
         except Exception as e:
             why = type(e).__name__

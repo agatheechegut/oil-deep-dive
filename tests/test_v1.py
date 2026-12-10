@@ -46,6 +46,11 @@ def test_ice_csv_keeps_futures_only_rows():
             "ICE Cocoa Futures - ICE Futures Europe,11/03/2026,5,1,1\n")
     out = cot.parse_ice_csv(text, {"brent": "ICE Brent Crude Futures - ICE Futures Europe"})
     assert [(r["date"], r["oi"]) for r in out["brent"]] == [("2026-11-03", 100)]
+    # Les fichiers 2023 et 2026 de l'ICE commencent par un BOM UTF-8
+    raw = b"\xef\xbb\xbf" + text.encode("utf-8")
+    for decoded in (raw.decode("utf-8"), raw.decode("latin-1")):
+        got = cot.parse_ice_csv(decoded, {"brent": "ICE Brent Crude Futures - ICE Futures Europe"})
+        assert len(got["brent"]) == 1
 
 
 def test_ice_retries_when_served_html(monkeypatch):
@@ -64,7 +69,9 @@ def test_ice_retries_when_served_html(monkeypatch):
             self.n += 1
             if self.n == 1:
                 return R("<html>Access denied</html>", "text/html; charset=utf-8")
-            return R("Market_and_Exchange_Names,As_of_Date_Form_MM/DD/YYYY\n", "text/csv")
+            r = R("Market_and_Exchange_Names,As_of_Date_Form_MM/DD/YYYY\n", "text/csv")
+            r.content = b"\xef\xbb\xbf" + r.text.encode()
+            return r
 
     text, why = cot._get_csv(Client(), "u")
     assert text and text.startswith("Market_and_Exchange_Names")
