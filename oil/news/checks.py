@@ -59,14 +59,42 @@ def to_number(raw: str) -> float:
     return float(s)
 
 
+_SCALE_RE = re.compile(r"\s*(milliards?|billions?|bn|millions?|mn|thousands?|milliers?)\b", re.I)
+_SCALES = (("milliard", 1e9), ("billion", 1e9), ("bn", 1e9), ("million", 1e6), ("mn", 1e6),
+           ("thousand", 1e3), ("millier", 1e3))
+
+
+def readings(m: re.Match, text: str) -> list[tuple[float, float, bool]]:
+    """Lectures possibles d'un nombre trouvé dans `text` : (valeur, tolérance d'arrondi, avec multiplicateur).
+
+    « 424,555 » est ambigu (milliers en anglais, décimales en français) : les deux lectures
+    sont gardées. « 1.4 million » donne 1,4 et 1 400 000.
+    """
+    s = re.sub(r"[  ]", "", m.group(0))
+    out = []
+    if re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", s):
+        dec = len(s.split(".")[1]) if "." in s else 0
+        out.append((float(s.replace(",", "")), 0.5 * 10 ** -dec, False))
+        if re.fullmatch(r"\d{1,3},\d{3}", s):
+            out.append((float(s.replace(",", ".")), 0.0005, False))
+    else:
+        dec = len(m.group(2)) if m.group(2) else 0
+        out.append((float(s.replace(",", ".")), 0.5 * 10 ** -dec, False))
+    sc = _SCALE_RE.match(text, m.end())
+    if sc:
+        word = sc.group(1).lower()
+        k = next(v for w, v in _SCALES if word.startswith(w))
+        out += [(v * k, tol * k, True) for v, tol, _ in out]
+    return out
+
+
 def extract_numbers(text: str) -> list[float]:
-    """Chiffres significatifs d'un texte (ignore les références [F1], les années seules restent)."""
+    """Chiffres significatifs d'un texte, avec toutes leurs lectures (ignore les références [F1])."""
     clean = _REF_RE.sub(" ", text)
     out = []
     for m in _NUM_RE.finditer(clean):
-        raw = m.group(0)
         try:
-            out.append(to_number(raw))
+            out += [v for v, _, _ in readings(m, clean)]
         except ValueError:
             continue
     return out
@@ -84,14 +112,15 @@ def numbers_grounded(text: str, allowed: set[float], rel_tol: float = 0.005,
     clean = _REF_RE.sub(" ", text)
     for m in _NUM_RE.finditer(clean):
         try:
-            n = to_number(m.group(0))
+            rs = readings(m, clean)
         except ValueError:
             continue
+        n = rs[0][0]
         if n < ignore_small and float(n).is_integer():
             continue
-        decimals = len(m.group(2)) if m.group(2) and not re.fullmatch(r"\d{1,3}(,\d{3})+", m.group(0)) else 0
-        round_tol = 0.5 * 10 ** (-decimals)  # "1,5 %" accepte 1,54 ; "23 %" accepte 23,04
-        if any(abs(n - a) <= max(rel_tol * abs(a), round_tol if abs(a) < 1000 else 0, 1e-9) for a in allowed):
+        # "1,5 %" accepte 1,54 ; "23 %" accepte 23,04 ; "1,4 million" accepte 1 430 000
+        if any(abs(v - a) <= max(rel_tol * abs(a), tol if (abs(a) < 1000 or scaled) else 0, 1e-9)
+               for v, tol, scaled in rs for a in allowed):
             continue
         bad.append(n)
     return bad

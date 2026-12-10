@@ -39,6 +39,10 @@ def day_fr(iso: str | None) -> str:
     return f"{d.day} {calendar.MONTHS_FR[d.month - 1]} {d.year}"
 
 
+def month_fr(ym: str) -> str:
+    return f"{calendar.MONTHS_FR[int(ym[5:7]) - 1]} {ym[:4]}"
+
+
 def signed(v: float | None, d: int = 2) -> str:
     return "—" if v is None else ("+" if v > 0 else "") + fr(v, d)
 
@@ -80,7 +84,6 @@ def build(offline: bool = False, today: date | None = None) -> dict:
         "brent_spot": _trim(brent_spot), "wti_spot": _trim(wti_spot),
         "brent_front": _trim(fd.get("BZ=F", [])), "wti_front": _trim(fd.get("CL=F", [])),
         "henry_hub": _trim(fd.get("NG=F", [])),
-        "wti_futures_eia": {k: last(eia_data.get(k, [])) for k in ("RCLC1", "RCLC2", "RCLC3", "RCLC4")},
     }
     eurusd = last(fd.get("EURUSD=X", []))
     m["prices"]["eurusd"] = eurusd
@@ -96,6 +99,10 @@ def build(offline: bool = False, today: date | None = None) -> dict:
     # --- spreads ------------------------------------------------------------------------
     cr = spreads.cracks(fd.get("CL=F", []), fd.get("RB=F", []), fd.get("HO=F", []))
     m["spreads"] = {"brent_wti": _trim(spreads.diff(brent_spot, wti_spot)),
+                    "brent_wti_futures": _trim(spreads.diff(fd.get("BZ=F", []), fd.get("CL=F", []))),
+                    "brent_wti_same_month": spreads.same_month((curves_f.data or {}).get("brent", []),
+                                                               (curves_f.data or {}).get("wti", [])),
+                    "physical_premium": _trim(spreads.diff(brent_spot, fd.get("BZ=F", []))),
                     "cracks": {k: _trim(v) for k, v in cr.items()}}
 
     # --- stocks et activité ----------------------------------------------------------------
@@ -140,11 +147,13 @@ def datapoints(m: dict, cfg: dict) -> list[DataPoint]:
     eia_url, y_url = cfg["eia"]["page_url"], cfg["yahoo"]["page_url"]
     out: list[DataPoint] = []
 
+    digits = {"$/b": 2, "Mb": 1, "Mb/j": 2, "€/L": 3, "%": 1}
+
     def add(label, value, unit, url, src, formula=None):
         if value is None:
             return
-        out.append(DataPoint(id=f"D{len(out) + 1}", label=label, value=round(float(value), 3), unit=unit,
-                             source_url=url, source_label=src, formula=formula))
+        out.append(DataPoint(id=f"D{len(out) + 1}", label=label, value=round(float(value), digits.get(unit, 3)),
+                             unit=unit, source_url=url, source_label=src, formula=formula))
 
     p = m["prices"]
     if p["brent_spot"]:
@@ -156,6 +165,14 @@ def datapoints(m: dict, cfg: dict) -> list[DataPoint]:
     if m["spreads"]["brent_wti"]:
         d, v = m["spreads"]["brent_wti"][-1]
         add(f"Écart Brent − WTI spot au {day_fr(d)}", v, "$/b", eia_url, "EIA, calcul", "RBRTE − RWTC")
+    sm = m["spreads"]["brent_wti_same_month"]
+    if sm:
+        add(f"Écart Brent − WTI à terme, échéance {month_fr(sm['month'])}", sm["spread"], "$/b", y_url,
+            "Yahoo Finance, calcul", f"{sm['brent_symbol']} − {sm['wti_symbol']}")
+    if m["spreads"]["physical_premium"]:
+        d, v = m["spreads"]["physical_premium"][-1]
+        add(f"Brent spot moins Brent premier mois à terme, au {day_fr(d)}", v, "$/b", eia_url,
+            "EIA et Yahoo Finance, calcul", "RBRTE − BZ=F")
     for key, c in m["curves"].items():
         mt = c["metrics"]
         add(f"{c['label']} : premier mois ({mt.get('m1_symbol')})", mt.get("m1"), "$/b", y_url, "Yahoo Finance")
@@ -204,7 +221,18 @@ def highlights(m: dict) -> list[str]:
         out.append(f"La courbe du Brent est {txt} {fr(abs(b['m1_m6']))} $/b.")
     if m["spreads"]["brent_wti"]:
         d, v = m["spreads"]["brent_wti"][-1]
-        out.append(f"Le Brent vaut {fr(v)} $/b de plus que le WTI (prix spot au {day_fr(d)}).")
+        txt = f"Le Brent spot vaut {fr(v)} $/b de plus que le WTI spot (au {day_fr(d)})"
+        sm = m["spreads"]["brent_wti_same_month"]
+        if sm:
+            txt += f" ; sur les futures de même échéance ({month_fr(sm['month'])}), l'écart est de {fr(sm['spread'])} $/b"
+        out.append(txt + ".")
+    pp = m["spreads"]["physical_premium"]
+    if pp and abs(pp[-1][1]) >= 1:
+        d, v = pp[-1]
+        pos = "au-dessus" if v > 0 else "en dessous"
+        out.append(f"Le Brent spot cote {fr(abs(v))} $/b {pos} du Brent premier mois à terme (au {day_fr(d)}) : "
+                   + ("le baril disponible tout de suite se paie plus cher que le baril à terme."
+                      if v > 0 else "le baril disponible tout de suite se paie moins cher que le baril à terme."))
     lt = m["stocks"]["crude"]["latest"]
     if lt and "dev" in lt:
         pos = "au-dessus" if lt["dev"] > 0 else "en dessous"

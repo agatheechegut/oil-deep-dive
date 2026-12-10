@@ -14,6 +14,8 @@ const lastOf = s => (s && s.length ? s[s.length - 1] : null);
 const fr = (v, d = 2) => nf(v, d);
 const signed = (v, d = 2) => v == null ? '—' : (v > 0 ? '+' : '') + nf(v, d);
 const dayFr = iso => iso ? dateFr(iso.slice(0, 10)) : '—';
+const MOIS_LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const monthFr = ym => `${MOIS_LONG[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
 function changeOver(s, days) {
   const l = lastOf(s);
   if (!l) return null;
@@ -70,9 +72,9 @@ const RENDER = {
   apercu(root) {
     const p = M.prices, b = lastOf(p.brent_spot), w = lastOf(p.wti_spot), bw = lastOf(M.spreads.brent_wti);
     const bm = M.curves.brent?.metrics || {}, st = M.stocks.crude.latest, c3 = lastOf(M.spreads.cracks.c321);
-    const g = M.pump.fuels.gazole;
+    const g = M.pump.fuels.gazole, sm = M.spreads.brent_wti_same_month;
     const chB = changeOver(p.brent_spot, 7), chW = changeOver(p.wti_spot, 7);
-    const errs = M.sources.filter(s => s.status === 'erreur').length, part = M.sources.filter(s => s.status === 'partiel').length, okN = M.sources.filter(s => s.status === 'ok').length;
+    const errs = M.sources.filter(s => s.status === 'erreur' && !s.optional).length, part = M.sources.filter(s => s.status === 'partiel').length, okN = M.sources.filter(s => s.status === 'ok').length;
     const ev = (N?.events || []).slice(0, 3);
     root.innerHTML = `<div class="head"><h1>Le marché du pétrole, du puits à la pompe</h1>
       <p class="lede">Prix, courbe, spreads, stocks et prix à la pompe calculés chaque jour à partir de sources publiques. Chaque chiffre garde sa source et sa date ; les news sont vérifiées avant d'être analysées.</p>
@@ -80,7 +82,7 @@ const RENDER = {
       <div class="tiles">
         ${tile('Brent spot', b ? fr(b[1]) : '—', ' $/b', chB != null ? `<span class="${dir(chB)}">${signed(chB)} $</span> sur une semaine` : '')}
         ${tile('WTI spot', w ? fr(w[1]) : '—', ' $/b', chW != null ? `<span class="${dir(chW)}">${signed(chW)} $</span> sur une semaine` : '')}
-        ${tile('Brent − WTI', bw ? fr(bw[1]) : '—', ' $/b', bw ? `au ${dayFr(bw[0])}` : '')}
+        ${tile('Brent − WTI spot', bw ? fr(bw[1]) : '—', ' $/b', sm ? `${fr(sm.spread)} $/b à terme, même échéance` : bw ? `au ${dayFr(bw[0])}` : '')}
         ${tile('Courbe du Brent', bm.shape ? SHAPE[bm.shape] : '—', '', bm.m1_m6 != null ? `M1 − M6 : ${signed(bm.m1_m6)} $/b` : '', true)}
         ${tile('Stocks de brut US', st ? fr(st.value, 1) : '—', ' Mb', st && st.dev != null ? `${signed(st.dev, 1)} Mb face à la moyenne 5 ans` : '')}
         ${tile('Crack 3-2-1', c3 ? fr(c3[1]) : '—', ' $/b', c3 ? `NYMEX, au ${dayFr(c3[0])}` : '')}
@@ -121,28 +123,36 @@ const RENDER = {
   },
 
   spreads(root) {
-    const cr = M.spreads.cracks;
+    const cr = M.spreads.cracks, sm = M.spreads.brent_wti_same_month;
     const cal = Object.values(M.curves);
     const hist = M.curves.brent?.history || [];
     root.innerHTML = `<div class="head"><h1>Spreads et marges de raffinage</h1><p class="lede">Un spread en dit plus qu'un prix : l'écart Brent − WTI mesure le coût pour envoyer le brut américain vers l'Europe, les cracks mesurent ce que rapporte le raffinage, les spreads calendaires mesurent la tension immédiate.</p></div>
       <div class="grid g2">
-        <div class="card"><h2>Brent − WTI, prix spot</h2><div class="bar">${seg('r2', RANGES, 12)}</div><div id="ch-bw"></div>${src('EIA, calcul RBRTE − RWTC', SOURCE_URL.eia, lastOf(M.spreads.brent_wti)?.[0])}</div>
+        <div class="card"><h2>Brent − WTI</h2><div class="sub">${sm ? `Sur les futures de même échéance (${monthFr(sm.month)}) : <b>${fr(sm.spread)} $/b</b> (${esc(sm.brent_symbol)} − ${esc(sm.wti_symbol)}).` : ''}</div>
+          <div class="bar">${seg('r2', RANGES, 12)}</div><div id="ch-bw"></div>${src('EIA (spot, RBRTE − RWTC) et Yahoo Finance (premiers mois, BZ=F − CL=F)', SOURCE_URL.eia, lastOf(M.spreads.brent_wti)?.[0])}
+          <div class="src">Les premiers mois du Brent et du WTI ne portent pas sur le même mois de livraison : l'écart de même échéance est la comparaison propre.</div></div>
         <div class="card"><h2>Cracks de raffinage (NYMEX)</h2><div class="bar">${seg('r3', RANGES, 12)}</div><div id="ch-cracks"></div>
           ${src('Yahoo Finance, calcul', SOURCE_URL.yahoo, lastOf(cr.c321)?.[0])}
           <div class="src">Crack 3-2-1 = (2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3. Premiers mois des trois contrats : leurs échéances ne coïncident pas exactement, c'est une approximation courante.</div></div>
       </div>
+      <div class="card" style="margin-top:16px"><h2>Prime du Brent physique sur le Brent à terme</h2>
+        <div class="sub">Brent spot (EIA) moins Brent premier mois (NYMEX BZ). Positive, elle signale que le baril disponible tout de suite se paie plus cher que le baril papier.</div>
+        <div class="bar">${seg('r4', RANGES, 12)}</div><div id="ch-prem"></div>${src('EIA et Yahoo Finance, calcul RBRTE − BZ=F', SOURCE_URL.eia, lastOf(M.spreads.physical_premium)?.[0])}</div>
       <div class="card" style="margin-top:16px"><h2>Spreads calendaires</h2><div class="sub">Positif : backwardation (le proche vaut plus que le lointain). Négatif : contango.</div>
         <table><thead><tr><th>Courbe</th><th class="r">M1 − M2</th><th class="r">M1 − M6</th><th class="r">M1 − M12</th><th>Forme</th></tr></thead>
         <tbody>${cal.map(x => `<tr><td>${esc(x.label)}</td><td class="r">${signed(x.metrics.m1_m2)}</td><td class="r">${signed(x.metrics.m1_m6)}</td><td class="r">${signed(x.metrics.m1_m12)}</td><td>${x.metrics.shape ? SHAPE[x.metrics.shape] : '—'}</td></tr>`).join('')}</tbody></table>
         <h3 style="margin-top:16px">Historique du M1 − M6 du Brent</h3><div id="ch-hist"></div>
         ${src('Yahoo Finance, relevé à chaque passage du pipeline', SOURCE_URL.yahoo)}</div>`;
     const drawBW = mo => line($('#ch-bw'), {xType: 'date', unit: '$/b', zero: true, title: 'Brent moins WTI',
-      series: [{name: 'Brent − WTI', color: '--s1', data: sinceMonths(M.spreads.brent_wti, +mo)}]});
+      series: [{name: 'Spot (EIA)', color: '--s1', data: sinceMonths(M.spreads.brent_wti, +mo)},
+               {name: 'Premiers mois à terme', color: '--s2', data: sinceMonths(M.spreads.brent_wti_futures, +mo)}]});
+    const drawPrem = mo => line($('#ch-prem'), {xType: 'date', unit: '$/b', zero: true, title: 'Prime du physique',
+      series: [{name: 'Brent spot − Brent M1', color: '--s1', data: sinceMonths(M.spreads.physical_premium, +mo)}]});
     const drawCr = mo => line($('#ch-cracks'), {xType: 'date', unit: '$/b', zero: true, title: 'Cracks',
       series: [{name: 'Crack 3-2-1', color: '--s1', data: sinceMonths(cr.c321, +mo)},
                {name: 'Essence (RBOB − WTI)', color: '--s2', data: sinceMonths(cr.essence, +mo)},
                {name: 'Diesel (ULSD − WTI)', color: '--s3', data: sinceMonths(cr.diesel, +mo)}]});
-    drawBW(12); drawCr(12); bindSeg(root, 'r2', drawBW); bindSeg(root, 'r3', drawCr);
+    drawBW(12); drawCr(12); drawPrem(12); bindSeg(root, 'r2', drawBW); bindSeg(root, 'r3', drawCr); bindSeg(root, 'r4', drawPrem);
     if (hist.length >= 5) line($('#ch-hist'), {xType: 'date', unit: '$/b', zero: true, series: [{name: 'M1 − M6', color: '--s1', data: hist.map(h => [h.date, h.m1_m6])}]});
     else $('#ch-hist').innerHTML = `<div class="empty">L'historique se construit à chaque passage du pipeline (${hist.length} relevé${hist.length > 1 ? 's' : ''} pour l'instant). Le graphique apparaît à partir de cinq.</div>`;
   },
@@ -241,7 +251,7 @@ const RENDER = {
     root.innerHTML = `<div class="head"><h1>Méthode et sources</h1><p class="lede">Les chiffres viennent du code, jamais d'un modèle de langage. Les agents lisent l'actualité, la résument et l'expliquent ; des contrôles par code vérifient chaque citation et chaque chiffre.</p></div>
       <div class="card"><h2>État des sources au dernier passage</h2>
         <table><thead><tr><th>Source</th><th>État</th><th>Dernière donnée</th><th>Détail</th></tr></thead>
-        <tbody>${M.sources.map(s => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></td><td>${chip(s.status)}</td><td>${s.last_period ? dayFr(s.last_period) : '—'}</td><td>${esc(s.detail || '')}</td></tr>`).join('')}</tbody></table></div>
+        <tbody>${M.sources.map(s => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></td><td>${chip(s.status)}${s.optional ? ' <span class="stamp">optionnelle</span>' : ''}</td><td>${s.last_period ? dayFr(s.last_period) : '—'}</td><td>${esc(s.detail || '')}</td></tr>`).join('')}</tbody></table></div>
       <div class="grid g2" style="margin-top:16px">
         <div class="card"><h2>Règles</h2><ul class="hl">
           <li>Chaque chiffre affiché garde sa source et sa date. Une source en panne laisse un bloc vide, jamais une valeur inventée.</li>
@@ -295,7 +305,7 @@ Promise.all([load('data/market.json'), load('data/news.json'), load('data/run.js
   }
   const notes = [];
   if (M.mode === 'test') notes.push('Aperçu avec des données de test fictives : ces chiffres ne décrivent pas le marché réel.');
-  const errs = M.sources.filter(s => s.status === 'erreur');
+  const errs = M.sources.filter(s => s.status === 'erreur' && !s.optional);
   if (errs.length && M.mode !== 'test') notes.push(`${errs.length} source(s) en erreur au dernier passage : voir « Méthode et sources ».`);
   if (notes.length) { $('#banner').hidden = false; $('#banner div').textContent = notes.join(' '); }
   route();

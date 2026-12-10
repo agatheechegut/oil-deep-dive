@@ -24,7 +24,7 @@ def main(argv=None) -> dict:
     p.add_argument("--days", type=int, default=4)
     p.add_argument("--max-articles", type=int, default=12, help="plafond d'articles par run (quotas gratuits)")
     p.add_argument("--max-calls", type=int, default=None)
-    p.add_argument("--max-events", type=int, default=5)
+    p.add_argument("--max-events", type=int, default=3, help="événements analysés par IA ; les autres en brèves")
     a = p.parse_args(argv)
     try:
         sys.stdout.reconfigure(line_buffering=True)

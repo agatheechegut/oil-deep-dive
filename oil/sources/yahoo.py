@@ -14,6 +14,14 @@ from .base import Fetched, SourceStatus
 MONTH_CODES = "FGHJKMNQUVXZ"   # janvier → décembre
 
 
+def _expiry_rules():
+    from ..compute.calendar import brent_last_trade, wti_last_trade
+    return {"wti": wti_last_trade, "brent": brent_last_trade}
+
+
+EXPIRY = _expiry_rules()
+
+
 def contract_symbols(root: str, suffix: str, start: date, n_months: int = 30) -> list[tuple[str, str]]:
     """(symbole Yahoo, mois AAAA-MM) pour les échéances à partir du mois de `start`."""
     out, y, m = [], start.year, start.month
@@ -90,14 +98,19 @@ def fetch_curves(cfg: dict, today: date, offline_dir: Path | None = None) -> Fet
             df = yf.download(syms, period="7d", interval="1d", auto_adjust=False, progress=False, threads=True)
             last = {s: v[-1] for s, v in _closes(df, syms).items() if v}
         for key, c in y["curves"].items():
-            pts = []
+            expiry = EXPIRY.get(c.get("expiry", ""))
+            cands = []
             for sym, month in contract_symbols(c["root"], c["suffix"], today):
-                if sym in last:
-                    d, px = last[sym]
-                    pts.append({"symbol": sym, "month": month, "price": px, "date": d})
-                if len(pts) >= y["curve_months"]:
-                    break
-            curves[key] = pts
+                if sym not in last:
+                    continue
+                if expiry and expiry(int(month[:4]), int(month[5:])) < today:
+                    continue        # contrat expiré : son dernier cours n'est plus une échéance de la courbe
+                d, px = last[sym]
+                cands.append({"symbol": sym, "month": month, "price": px, "date": d})
+            if cands:   # cours périmé (contrat qui ne cote plus) : écarté
+                newest = max(date.fromisoformat(p["date"]) for p in cands)
+                cands = [p for p in cands if (newest - date.fromisoformat(p["date"])).days <= 4]
+            curves[key] = cands[:y["curve_months"]]
     except Exception as e:
         return Fetched(st.fail(f"{type(e).__name__} : {e}"), {})
     n = {k: len(v) for k, v in curves.items()}

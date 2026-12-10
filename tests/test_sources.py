@@ -66,3 +66,21 @@ def test_carburants_average_query_and_units():
     got = carburants.fetch(cfg, client=httpx.Client(transport=httpx.MockTransport(h)))
     assert "avg(gazole_prix) as gazole" in seen["select"]
     assert got.data == {"gazole": {"eur_l": 1.789, "stations": 9000}, "e10": {"eur_l": 1.75, "stations": 7000}}
+
+
+def test_eia_stale_series_is_flagged(monkeypatch):
+    monkeypatch.setenv("EIA_API_KEY", "k")
+    rows = [{"period": "2024-04-05", "series": "RCLC1", "value": 86.9}]
+    h = lambda req: httpx.Response(200, json={"response": {"total": 1, "data": rows}})
+    ds = {"route": "petroleum/pri/fut", "frequency": "daily", "years": 1, "series": {"RCLC1": "WTI"}}
+    got = eia.fetch_dataset("fut", ds, config(), client=httpx.Client(transport=httpx.MockTransport(h)), today=date(2026, 12, 9))
+    assert got.status.status == "partiel" and "plus mises à jour" in got.status.detail
+
+
+def test_curves_skip_expired_contracts(tmp_path):
+    # BZF27 a expiré le 30 novembre 2026 : son dernier cours ne doit pas devenir le M1
+    (tmp_path / "yahoo_curves.csv").write_text(
+        "symbol,date,close\nBZF27.NYM,2026-11-30,95.0\nBZG27.NYM,2026-12-08,90.1\nBZH27.NYM,2026-12-08,88.2\n"
+        "CLF27.NYM,2026-12-08,82.4\n", encoding="utf-8")
+    got = yahoo.fetch_curves(config(), date(2026, 12, 2), offline_dir=tmp_path)
+    assert [p["symbol"] for p in got.data["brent"]] == ["BZG27.NYM", "BZH27.NYM"]

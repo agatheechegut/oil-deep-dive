@@ -45,15 +45,25 @@ def ask(llm: LLM, agent: str, system: str, user: str, schema: type[T], retries: 
             raw = llm.complete_json(agent, system, prompt)
         except LLMUnavailable as e:
             print(f"[llm] {agent} : aucun fournisseur disponible ({e})")
+            _note(llm, f"{agent} : aucun fournisseur disponible ({e})")
             return None
         except Exception as e:  # ne jamais faire tomber tout le run pour un appel
             print(f"[llm] {agent} : erreur inattendue {type(e).__name__} : {e}")
+            _note(llm, f"{agent} : erreur inattendue {type(e).__name__} : {e}")
             return None
         try:
             return schema.model_validate_json(_extract_json(raw))
         except ValidationError as e:
             last_err = str(e)[:500]
+    _note(llm, f"{agent} : réponse invalide après {retries + 1} essais ({last_err[:200]})")
     return None
+
+
+def _note(llm, msg: str) -> None:
+    """Garde les incidents LLM du run (écrits dans run.json, pour le diagnostic)."""
+    log = getattr(llm, "log", None)
+    if isinstance(log, list) and len(log) < 40:
+        log.append(msg[:400])
 
 
 # --- Fournisseurs compatibles OpenAI (GitHub Models, Groq, Gemini) -------------------------
@@ -181,6 +191,7 @@ class FallbackLLM:
             raise LLMUnavailable("aucun fournisseur configuré : définis GROQ_API_KEY, GEMINI_API_KEY ou ANTHROPIC_API_KEY")
         self.providers = providers
         self.used: dict[str, int] = {}
+        self.log: list[str] = []
 
     def complete_json(self, agent: str, system: str, user: str) -> str:
         errors = []

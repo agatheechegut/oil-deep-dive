@@ -72,11 +72,26 @@ def fetch_dataset(name: str, ds: dict, cfg: dict, offline_dir: Path | None = Non
     missing = [s for s, v in series.items() if not v]
     lasts = [v[-1][0] for v in series.values() if v]
     st.last_period = max(lasts) if lasts else None
+    stale = [s for s, v in series.items() if v and _is_stale(v[-1][0], ds["frequency"], today)]
     if missing and len(missing) == len(series):
         st.fail(f"aucune donnée pour {', '.join(missing)} (identifiants à vérifier avec oil.smoke)")
-    elif missing:
-        st.status, st.detail = "partiel", f"séries vides : {', '.join(missing)}"
+    elif missing or stale:
+        notes = ([f"séries vides : {', '.join(missing)}"] if missing else []) + \
+                ([f"séries plus mises à jour : {', '.join(stale)}"] if stale else [])
+        st.status, st.detail = "partiel", " ; ".join(notes)
     return Fetched(st, series)
+
+
+MAX_AGE_DAYS = {"daily": 10, "weekly": 21, "monthly": 70}
+
+
+def _is_stale(period: str, frequency: str, today: date | None) -> bool:
+    """Une série dont la dernière valeur est trop ancienne a probablement été arrêtée."""
+    try:
+        last = date.fromisoformat(period[:10] if len(period) >= 10 else period + "-01")
+    except ValueError:
+        return False
+    return ((today or date.today()) - last).days > MAX_AGE_DAYS.get(frequency, 70)
 
 
 def list_series(route: str, cfg: dict, client=None) -> list[tuple[str, str]]:

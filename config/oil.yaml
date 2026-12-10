@@ -16,15 +16,8 @@ eia:
       series:
         RBRTE: Brent spot (Europe, FOB)
         RWTC: WTI spot (Cushing)
-    futures:
-      route: petroleum/pri/fut
-      frequency: daily
-      years: 3
-      series:
-        RCLC1: WTI, contrat 1 (NYMEX)
-        RCLC2: WTI, contrat 2 (NYMEX)
-        RCLC3: WTI, contrat 3 (NYMEX)
-        RCLC4: WTI, contrat 4 (NYMEX)
+    # Les futures NYMEX (RCLC1-4) ne sont plus publiés par l'EIA depuis avril 2024 :
+    # les courbes viennent de Yahoo Finance.
     stocks:
       route: petroleum/stoc/wstk
       frequency: weekly
@@ -60,8 +53,9 @@ yahoo:
     "NG=F": Gaz Henry Hub, premier mois ($/MMBtu)
     "EURUSD=X": Euro-dollar
   curves:
-    wti: {root: CL, suffix: NYM, label: "WTI (NYMEX)"}
-    brent: {root: BZ, suffix: NYM, label: "Brent (NYMEX, financier)"}
+    # expiry : règle de dernier jour de cotation (oil/compute/calendar.py) ; un contrat expiré est écarté
+    wti: {root: CL, suffix: NYM, label: "WTI (NYMEX)", expiry: wti}
+    brent: {root: BZ, suffix: NYM, label: "Brent (NYMEX, financier)", expiry: brent}
   curve_months: 24
 
 # --- Prix à la pompe en France (Licence ouverte 2.0) ------------------------------------------
@@ -81,7 +75,8 @@ fiscalite:
     - {label: "Service-public.fr, montants de l'accise par région", url: "https://entreprendre.service-public.gouv.fr/vosdroits/F31222"}
 
 # --- Note hebdomadaire de la DGEC (PDF, optionnelle) ------------------------------------------
-# Publiée le vendredi ; le connecteur essaie les vendredis récents.
+# Publiée le vendredi ; le connecteur essaie les vendredis récents. Source optionnelle : le site
+# du ministère ne répond pas toujours depuis les serveurs de GitHub.
 dgec:
   url_pattern: https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-{date}.pdf
   date_format: "%Y.%m.%d"

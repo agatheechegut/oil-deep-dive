@@ -24,6 +24,7 @@ class SourceStatus:
     fetched_at: str = field(default_factory=now_iso)
     last_period: str | None = None
     detail: str = ""
+    optional: bool = False        # une panne n'alerte pas le bandeau du site
 
     def fail(self, detail: str) -> "SourceStatus":
         self.status, self.detail = "erreur", detail[:300]
