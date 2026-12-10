@@ -216,3 +216,69 @@ def test_wire_copies_on_several_sites_count_once(monkeypatch, tmp_path):
                                                                  "OPEC+ ministers agreed on Sunday to extend cuts. " * 20))
     arts = C.collect({"keywords": ["oil"], "feeds": [{"name": "X", "url": "x"}]}, tmp_path, days=3, limit=8)
     assert len([a for a in arts if "paper" in a.url]) == 1 and len(arts) == 3
+
+
+def test_revision_fixes_only_the_flagged_passages():
+    from oil.news.agents import analyst
+    from oil.news.models import Event
+    prompts = []
+
+    class Capture:
+        def complete_json(self, agent, system, user):
+            prompts.append(user)
+            return json.dumps({"event_id": "E", "sections": [{"key": "quoi", "title": "Quoi", "text": "ok [F1]"}],
+                               "impact_direction": "neutre", "horizon": "court terme", "confidence": 0.5})
+    prev = Analysis(event_id="E", impact_direction="haussier", horizon="court terme", confidence=0.5,
+                    sections=[AnalysisSection(key="quoi", title="Quoi", text="Phrase gardée [F1]. Phrase fautive.")])
+    f = Fact(id="F1", claim="x", quote="q", article_id="A1")
+    analyst.analyse(Capture(), Event(id="E", commodity="oil", title="t"), [f], [], set(),
+                    feedback="- « Phrase fautive » : non soutenue", previous=prev)
+    assert "Phrase gardée [F1]. Phrase fautive." in prompts[0] and "UNIQUEMENT" in prompts[0]
+
+
+def test_same_fact_from_two_outlets_is_merged_and_confirmed():
+    from oil.news.models import Evidence
+    def fact(i, art, origin):
+        return Fact(id=f"F{i}", claim="Le Brent a eu du mal à rester sous 90 dollars le baril.", quote="q",
+                    article_id=art, impact=3, status=Status.SINGLE,
+                    evidence=[Evidence(article_id=art, url=f"https://{origin}/x", domain=origin, origin=origin, quote="q")])
+    kept, merged = run_news._dedupe_facts([fact(1, "A1", "economictimes.com"), fact(2, "A2", "thehindubusinessline.com")])
+    assert merged == 1 and len(kept) == 1 and kept[0].status == Status.CONFIRMED and len(kept[0].evidence) == 2
+
+
+def test_references_are_put_back_in_brackets():
+    assert run_news._fix_refs("Brent spot (D1) et écart D3, voir [F2] ; D99 inconnu", {"D1", "D3", "F2"}) == \
+        "Brent spot [D1] et écart [D3], voir [F2] ; D99 inconnu"
+
+
+def test_recent_analysis_stays_online_when_new_run_has_none(tmp_path):
+    from datetime import date
+    prev = {"updated": "2026-12-09T21:50:00+00:00", "events": [
+        {"event": {"id": "E-a", "date": "2026-12-09"}, "analysis": {"sections": []}},
+        {"event": {"id": "E-old", "date": "2026-12-01"}, "analysis": {"sections": []}},
+        {"event": {"id": "E-brief", "date": "2026-12-09"}, "analysis": None}]}
+    (tmp_path / "news.json").write_text(json.dumps(prev), encoding="utf-8")
+    new = [{"event": {"id": "E-a"}, "analysis": None}, {"event": {"id": "E-b"}, "analysis": {"sections": []}}]
+    carried = run_news._carry_over(tmp_path / "news.json", new, date(2026, 12, 10))
+    assert [c["event"]["id"] for c in carried] == ["E-a"] and carried[0]["carried_over"] == prev["updated"]
+
+
+def test_low_impact_event_is_a_brief():
+    m = market.build(offline=True)
+    from oil.news.agents import collector as C
+    import oil.news.agents.extractor as X
+    real = X.extract
+    def low(llm, a, modules, start_idx):
+        fs = real(llm, a, modules, start_idx)
+        for f in fs:
+            f.impact = 1
+        return fs
+    import pytest
+    mp = pytest.MonkeyPatch()
+    mp.setattr(run_news.extractor, "extract", low)
+    try:
+        run_news.run(m["datapoints"], offline=True, out=OUT)
+    finally:
+        mp.undo()
+    e = json.loads((OUT / "news.json").read_text(encoding="utf-8"))["events"][0]
+    assert e["brief"] and e["analysis"] is None and "effet limité" in e["analysis_withheld_reason"]
