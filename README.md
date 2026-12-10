@@ -26,7 +26,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 88 tests : calculs, connecteurs, garde-fous des agents, outils du site
+pytest -q                                # 89 tests : calculs, connecteurs, garde-fous des agents, outils du site
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
