@@ -103,7 +103,8 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         arts = collector.load_fixture_articles(fx / "articles.json", ncfg["syndication_groups"])
         llm = ReplayLLM(fx / "llm")
     else:
-        arts = collector.collect(ncfg, CACHE / "pages", days=days, limit=max_articles)
+        arts = collector.collect(ncfg, CACHE / "pages", days=days,
+                                 limit=min(max_articles, ncfg.get("max_articles", max_articles)))
         llm = make_llm(max_calls=max_calls)
     articles = {a.id: a for a in arts}
     trace.append({"agent": "collecteur", "out": len(arts)})

@@ -72,3 +72,30 @@ def test_low_priority_events_become_briefs_without_llm():
     e = json.loads((OUT / "news.json").read_text(encoding="utf-8"))["events"][0]
     assert e["brief"] is True and e["analysis"] is None
     assert all(b.rstrip().endswith("]") for b in e["summary"]["bullets"])
+
+
+def test_verifier_call_budget():
+    from oil.news.agents import verifier
+    from oil.news.agents.collector import load_fixture_articles
+    from oil.news.agents.extractor import extract
+    from oil.paths import FIXTURES, config
+    cfg = config()
+    arts = {a.id: a for a in load_fixture_articles(FIXTURES / "news" / "articles.json", cfg["news"]["syndication_groups"])}
+    llm = ReplayLLM(FIXTURES / "news" / "llm")
+    facts = []
+    for a in arts.values():
+        facts += extract(llm, a, cfg["modules"], start_idx=len(facts) + 1)
+    out = verifier.verify(llm, facts, arts, max_calls=0)
+    assert not any(f.status == Status.CONFIRMED for f in out)       # aucun appel : rien n'est confirmé
+
+
+def test_push_run_keeps_published_news(monkeypatch, tmp_path):
+    import oil.run as R
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    monkeypatch.setattr(R, "SITE_DATA", tmp_path)
+    called = []
+    monkeypatch.setattr(R.run_news, "run", lambda *a, **k: called.append(1))
+    real_build = market.build
+    monkeypatch.setattr(R.market, "build", lambda offline=False: real_build(offline=True))
+    log = R.main([])
+    assert not called and "news_skipped" in log

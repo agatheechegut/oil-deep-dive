@@ -83,6 +83,7 @@ dgec:
 
 # --- News ------------------------------------------------------------------------------------
 news:
+  max_articles: 8        # articles lus par passage : plafond pour rester dans les quotas gratuits
   keywords: [crude, brent, wti, opec, "oil price", "oil prices", refinery, refining, tanker, "oil output",
              "oil exports", "oil production", hormuz, "oil supply", "oil demand", pétrole, brut, raffinerie]
   exclude_keywords: ["olive oil", "palm oil", "essential oil", "cooking oil", "oil painting"]

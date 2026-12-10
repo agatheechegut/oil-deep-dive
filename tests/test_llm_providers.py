@@ -94,3 +94,31 @@ def test_retired_provider_is_skipped(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDERS", "github,groq")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     assert [p.name for p in L.make_llm().providers] == ["groq"]
+
+
+def test_reasoning_effort_sent_then_dropped_if_refused():
+    bodies = []
+    def h(r):
+        body = json.loads(r.content); bodies.append(body)
+        if "reasoning_effort" in body:
+            return httpx.Response(400, text='{"error": "reasoning_effort is not supported"}')
+        return answer('{"ok": true}')
+    client = httpx.Client(transport=httpx.MockTransport(h))
+    p = OpenAICompatLLM("groq", "https://groq.test/v1/chat/completions", "k", {"default": "m"}, min_interval=0,
+                        client=client, extra={"m": {"reasoning_effort": "low"}})
+    assert p.complete_json("x", "s", "u") == '{"ok": true}'
+    assert bodies[0]["reasoning_effort"] == "low" and "reasoning_effort" not in bodies[1]
+
+
+def test_agents_spread_over_models_with_separate_quotas():
+    m = L.PRESETS["groq"]["models"]
+    assert len({m["default"], m["extractor"], m["verifier"]}) == 3
+
+
+def test_exhausted_provider_is_logged_once(monkeypatch):
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+    p = provider("groq", lambda r: httpx.Response(429, headers={"retry-after": "86400"}, text="tokens per day"))
+    llm = FallbackLLM([p])
+    for _ in range(3):
+        ask(llm, "extractor", "s", "u", Out)
+    assert any("quota atteint" in x and "tokens per day" in x for x in llm.log)

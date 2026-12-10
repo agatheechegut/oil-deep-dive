@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from . import market
@@ -43,7 +44,16 @@ def main(argv=None) -> dict:
     for s in m["sources"]:
         print(f"[source] {s['id']:<18} {s['status']:<8} {s['last_period'] or '':<12} {s['detail']}")
     log = {"updated": m["updated"], "mode": m["mode"], "sources_en_erreur": len(bad), "news": None}
-    if not a.data_only:
+    if not a.data_only and not a.offline and os.environ.get("GITHUB_EVENT_NAME") == "push":
+        # Une modification du code republie les données, mais garde les news du dernier passage
+        # planifié : les quotas gratuits des modèles sont réservés au passage quotidien.
+        print("[run] passage déclenché par une modification du code : news non relancées")
+        log["news_skipped"] = "passage déclenché par une modification du code"
+        try:   # le journal des news du dernier passage reste lisible
+            log["news"] = json.loads((out / "run.json").read_text(encoding="utf-8")).get("news")
+        except (OSError, ValueError):
+            pass
+    elif not a.data_only:
         log["news"] = run_news.run(m["datapoints"], offline=a.offline, days=a.days, max_articles=a.max_articles,
                                    max_calls=a.max_calls, max_events=a.max_events, out=out)
         print("[llm] appels par fournisseur :", log["news"].get("llm_calls"))
