@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from ..checks import extract_numbers, fix_scale_words
+from ..checks import extract_numbers, fix_scale_words, looks_english
 from ..llm import LLM, ask
 from ..models import Article, Fact
 
@@ -47,6 +47,9 @@ def extract(llm: LLM, article: Article, modules: dict[str, str], start_idx: int)
     user = (f"KEY: {article.id}\nModules possibles : {mod_list}\n"
             f"Titre : {article.title}\nURL : {article.url}\n\nTexte :\n{article.text[:5000]}")
     out = ask(llm, "extractor", SYSTEM, user, _Out)
+    if out and looks_english(" ".join(f.claim for f in out.facts)):
+        out = ask(llm, "extractor", SYSTEM, user + "\n\nTes `claim` étaient en anglais : rédige-les en français "
+                  "(les `quote` restent dans la langue de l'article).", _Out) or out
     if not out:
         return []
     facts = []
