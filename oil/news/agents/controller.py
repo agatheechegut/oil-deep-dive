@@ -77,6 +77,8 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
     if analysis:
         rep.issues += [f"{SUBST_PREFIX}« {s} » : ni fait, ni donnée, ni hypothèse annoncée"
                        for s in unsupported_substitution(analysis)]
+        rep.issues += [f"« {s} » : « spot moins premier mois » est la prime du physique, pas la pente de la courbe"
+                       for s in misnamed_curve(analysis, data_lines or [])]
     fl = "\n".join(f"[{f.id}] ({f.status.value}) {f.claim}" for f in facts if f.status != Status.REJECTED)
     body = "\n".join(texts)
     if analysis and analysis.flux_touche:
@@ -117,6 +119,17 @@ def unsupported_substitution(analysis: Analysis) -> list[str]:
             continue
         out += [s for s in sentences(sec.text) if not refs_in(s) and not _HYPOTHETICAL.search(s)
                 and s.strip() != NO_SUBSTITUTE]
+    return out
+
+
+def misnamed_curve(analysis: Analysis, data_lines: list[str]) -> list[str]:
+    """Phrases qui appellent « backwardation » ou « contango » l'écart entre le Brent spot et le premier mois :
+    cet écart mesure la prime du physique ; la pente de la courbe se lit sur M1 − M6."""
+    premium = {l[1:l.index("]")] for l in data_lines if l.startswith("[") and "spot moins" in l.lower()}
+    out = []
+    for sec in analysis.sections:
+        out += [s for s in sentences(sec.text)
+                if re.search(r"backwardation|contango", s, re.I) and refs_in(s) & premium]
     return out
 
 

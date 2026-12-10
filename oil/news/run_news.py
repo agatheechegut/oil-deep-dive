@@ -15,7 +15,7 @@ from pathlib import Path
 from ..paths import CACHE, FIXTURES, SITE_DATA, config, ensure_fixtures
 from ..sources.base import now_iso
 from .agents import analyst, collector, controller, extractor, summarizer, verifier
-from .checks import extract_numbers, fr_decimals, refs_in
+from .checks import extract_numbers, fr_decimals, normalize, refs_in
 from .llm import ReplayLLM, make_llm
 from .models import DataPoint, Event, Status, Summary
 
@@ -42,22 +42,39 @@ def _fix_refs(text: str, known: set[str]) -> str:
     return _BARE_REF.sub(lambda m: f"[{m.group(1)}]" if m.group(1) in known else m.group(0), text)
 
 
+def _same_passage(a: str, b: str) -> bool:
+    from rapidfuzz import fuzz
+    a, b = normalize(a), normalize(b)
+    return bool(a and b) and fuzz.partial_ratio(a, b) >= 90
+
+
+def _same_fact(k, f) -> bool:
+    """Deux faits de deux articles disent la même chose si le vérificateur a retrouvé l'un dans l'article
+    de l'autre, sur le même passage. La ressemblance des phrases ne suffit pas : « les prix ont baissé » et
+    « les prix ont augmenté » se ressemblent à plus de 90 %."""
+    if k.article_id == f.article_id:
+        return False
+    if any(e.article_id == f.article_id and _same_passage(e.quote, f.quote) for e in k.evidence):
+        return True
+    if any(e.article_id == k.article_id and _same_passage(e.quote, k.quote) for e in f.evidence):
+        return True
+    return normalize(k.claim) == normalize(f.claim)
+
+
 def _dedupe_facts(facts) -> tuple[list, int]:
     """Le même fait tiré de deux articles n'apparaît qu'une fois ; ses preuves sont réunies, et deux origines
     différentes en font un fait confirmé (chaque citation a déjà été retrouvée par le code)."""
-    from rapidfuzz import fuzz
     kept, merged = [], 0
     for f in facts:
         dup = None
         if f.status != Status.REJECTED:
-            dup = next((k for k in kept if k.status != Status.REJECTED and k.article_id != f.article_id
-                        and fuzz.token_set_ratio(k.claim, f.claim) >= 90), None)
+            dup = next((k for k in kept if k.status != Status.REJECTED and _same_fact(k, f)), None)
         if dup is None:
             kept.append(f)
             continue
         merged += 1
-        urls = {e.url for e in dup.evidence}
-        dup.evidence += [e for e in f.evidence if e.url not in urls]
+        seen = {(e.article_id, e.url) for e in dup.evidence}
+        dup.evidence += [e for e in f.evidence if (e.article_id, e.url) not in seen]
         if f.status == Status.CONFIRMED or len({e.origin for e in dup.evidence}) >= 2:
             dup.status = Status.CONFIRMED
         dup.impact = max(dup.impact, f.impact)
@@ -134,9 +151,19 @@ def _cluster(facts) -> list[Event]:
             i = parent[i]
         return i
 
+    # Deux articles qui se confirment l'un l'autre sur au moins deux faits racontent la même histoire.
+    # Un seul fait commun (« la guerre a fait monter les prix ») ne suffit pas à relier deux sujets.
+    links: dict[tuple[str, str], int] = defaultdict(int)
+    for f in fs:
+        for a in {e.article_id for e in f.evidence if e.article_id != f.article_id}:
+            links[tuple(sorted((f.article_id, a)))] += 1
+    same_story = {a: b for (a, b), n in links.items() if n >= 2}
+
     first_by = {}
     for i, f in enumerate(fs):
         keys = [f"a:{f.article_id}"] + [f"e:{k}" for k in sorted(_keys(f))]
+        keys += [f"a:{b}" for a, b in same_story.items() if a == f.article_id]
+        keys += [f"a:{a}" for a, b in same_story.items() if b == f.article_id]
         for k in keys:
             if k in first_by:
                 parent[find(i)] = find(first_by[k])
@@ -145,14 +172,19 @@ def _cluster(facts) -> list[Event]:
     groups = defaultdict(list)
     for i, f in enumerate(fs):
         groups[find(i)].append(f)
-    events = []
+    events, used = [], set()
     for g in groups.values():
         ents = [k for f in g for k in sorted(_keys(f))]
-        main = max(ents, key=ents.count) if ents else "divers"
+        main = max(ents, key=ents.count) if ents else " ".join(g[0].claim.split()[:5])
         country = next((f.country_iso for f in g if f.country_iso), None)
         mods = sorted({m for f in g for m in f.modules})
         status = Status.CONFIRMED if any(f.status == Status.CONFIRMED for f in g) else Status.SINGLE
-        events.append(Event(id=f"E-{country or 'xx'}-{_slug(main)}", commodity="oil", title=main,
+        eid = base = f"E-{country or 'xx'}-{_slug(main)}"
+        n = 2
+        while eid in used:            # deux sujets différents ne partagent jamais un identifiant
+            eid, n = f"{base}-{n}", n + 1
+        used.add(eid)
+        events.append(Event(id=eid, commodity="oil", title=main,
                             country_iso=country, fact_ids=[f.id for f in g], modules=mods, status=status))
     return events
 
