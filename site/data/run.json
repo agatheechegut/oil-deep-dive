@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:35:32+00:00",
+ "updated": "2026-12-10T16:20:03+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
@@ -95,5 +95,6 @@
     "reason": "citation introuvable dans la source (score 78)"
    }
   ]
- }
+ },
+ "news_skipped": "passage déclenché par une modification du code"
 }
