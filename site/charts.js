@@ -11,7 +11,11 @@ const Charts = (() => {
     return e;
   };
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const nf = (v, d = 2) => v == null || Number.isNaN(v) ? '—' : v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/^-/, '−');
+  const nf = (v, d = 2) => {
+    if (v == null || Number.isNaN(v)) return '—';
+    const t = v.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
+    return (/^-0(,0+)?$/.test(t) ? t.slice(1) : t).replace(/^-/, '−');   // pas de « −0,0 »
+  };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const dateFr = iso => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MOIS[m - 1]} ${y}`; };
 
