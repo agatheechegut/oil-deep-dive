@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T00:50:40+00:00",
+ "updated": "2026-12-10T12:35:16+00:00",
  "mode": "live",
- "sources_en_erreur": 1,
+ "sources_en_erreur": 2,
  "news": {
   "updated": "2026-12-10T00:50:40+00:00",
   "offline": false,
@@ -96,5 +96,6 @@
     "reason": "chiffres absents de la citation : [1.4]"
    }
   ]
- }
+ },
+ "news_skipped": "passage déclenché par une modification du code"
 }
