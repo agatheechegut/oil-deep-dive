@@ -15,7 +15,7 @@ from pathlib import Path
 from ..paths import CACHE, FIXTURES, SITE_DATA, config, ensure_fixtures
 from ..sources.base import now_iso
 from .agents import analyst, collector, controller, extractor, summarizer, verifier
-from .checks import extract_numbers
+from .checks import extract_numbers, fr_decimals
 from .llm import ReplayLLM, make_llm
 from .models import DataPoint, Event, Status, Summary
 
@@ -139,6 +139,7 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
     for a in arts:
         facts += extractor.extract(llm, a, cfg["modules"], start_idx=len(facts) + 1)
     trace.append({"agent": "extracteur", "out": len(facts)})
+    print(f"[news] extraction : {len(facts)} faits")
 
     # 3. Vérificateur
     facts = verifier.verify(llm, facts, articles)
@@ -146,6 +147,7 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
     n_rej = sum(f.status == Status.REJECTED for f in facts)
     trace.append({"agent": "verificateur", "confirmes": n_conf, "source_unique": len(facts) - n_conf - n_rej,
                   "rejetes": n_rej})
+    print(f"[news] vérification : {n_conf} confirmés, {n_rej} rejetés")
 
     by_id = {f.id: f for f in facts}
     events = _cluster(facts)
@@ -200,6 +202,10 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         brief = summ is None
         if brief:
             summ = _brief(ev, efacts)
+        summ.bullets = [fr_decimals(b) for b in summ.bullets]
+        if ana:
+            for sec in ana.sections:
+                sec.text = fr_decimals(sec.text)
         if summ.title:
             record["event"]["title"] = summ.title
         withheld = None
@@ -215,6 +221,8 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
                        "analysis_withheld_reason": withheld, "computed": [c.model_dump() for c in computed],
                        "control": rep.model_dump(mode="json")})
         published.append(record)
+        print(f"[news] analyse « {controls[-1]['evenement']} » : "
+              + ("validée" if controls[-1]["valide"] else "retirée " + "; ".join(controls[-1]["erreurs"])[:300]))
     trace.append({"agent": "resumeur+analyste", "evenements": len(published), "analyses": n_analysed, "breves": n_briefs})
     trace.append({"agent": "controleur", "analyses_validees": sum(1 for p in published if p.get("analysis")),
                   "detail": controls})
