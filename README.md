@@ -22,7 +22,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 44 tests : calculs, connecteurs, garde-fous des agents
+pytest -q                                # 49 tests : calculs, connecteurs, garde-fous des agents
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
@@ -47,7 +47,7 @@ Si une ligne de `smoke-report.txt` est en erreur, envoie le fichier : il suffit 
    - `GROQ_API_KEY` : clé gratuite sur console.groq.com ;
    - `GEMINI_API_KEY` (optionnel) : secours quand Groq atteint son quota.
 3. *Settings → Pages* : source **GitHub Actions**.
-4. *Actions → Pipeline quotidien → Run workflow* pour le premier passage. Ensuite il tourne du lundi au vendredi à 21 h 41 UTC et à chaque modification du code, publie les données et redéploie le site.
+4. *Actions → Pipeline quotidien → Run workflow* pour le premier passage. Ensuite il tourne du lundi au vendredi à 21 h 41 UTC et à chaque modification du code, publie les données et redéploie le site. Les news ne sont relancées qu'au passage planifié ou manuel : une modification du code ne consomme pas les quotas gratuits des modèles.
 
 ## Comment c'est construit
 
@@ -72,6 +72,7 @@ tests/                   tests ; les données de test fictives sont générées 
 - L'analyste ne peut citer que les faits vérifiés et les données calculées par le code. Ses calculs sont des formules exécutées par `safe_eval`, qui refuse tout nombre non sourcé.
 - Le contrôleur vérifie que chaque chiffre du texte existe dans une source ; sinon l'analyse est retirée et le résumé reste.
 - Un passage où toutes les sources échouent n'efface pas les données déjà publiées ; un passage sans news n'efface pas les news publiées.
+- Quotas gratuits : chaque famille d'agents a son modèle (quotas séparés), au plus 8 articles et 6 appels de corroboration par passage ; les incidents (quota atteint, réponse invalide) sont écrits dans `site/data/run.json`.
 
 ### Les approximations, signalées sur le site
 
