@@ -386,3 +386,54 @@ def test_substitution_flagged_by_reviewer_replaces_the_section():
                              set(), {"F1", "D1"})
     assert not rep.passed and controller.prune(rep, summ, ana, set(), {"F1", "D1"})
     assert next(s for s in ana.sections if s.key == "substitution").text == controller.NO_SUBSTITUTE
+
+
+def _f(i, art, claim, quote, confirmed_by=None, ents=()):
+    from oil.news.models import Evidence
+    ev = [Evidence(article_id=art, url=f"https://{art}.com", domain=f"{art}.com", origin=art, quote=quote)]
+    if confirmed_by:
+        other, q = confirmed_by
+        ev.append(Evidence(article_id=other, url=f"https://{other}.com", domain=f"{other}.com", origin=other, quote=q))
+    return Fact(id=f"F{i}", claim=claim, quote=quote, article_id=art, entities=list(ents), impact=2, evidence=ev,
+                status=Status.CONFIRMED if confirmed_by else Status.SINGLE)
+
+
+def test_two_articles_on_the_same_story_make_one_event_without_repeated_facts():
+    # cas du run #18 : deux journaux indiens, trois faits communs, publiés en deux brèves presque identiques
+    q1, q2 = "India is the third-largest oil importer", "Brent struggled to stay below $90 a barrel"
+    facts = [_f(1, "ET", "L'Inde est le troisième importateur mondial de pétrole.", q1, ("HBL", q1)),
+             _f(2, "ET", "Le Brent a eu du mal à rester sous 90 dollars le baril.", q2, ("HBL", q2)),
+             _f(3, "HBL", "L'Inde, troisième importateur mondial de pétrole, est vulnérable.", q1 + " and is vulnerable"),
+             _f(4, "HBL", "Les prix du Brent ont eu du mal à rester sous 90 dollars.", q2),
+             _f(5, "HBL", "La roupie a reculé face au dollar.", "the rupee fell against the dollar")]
+    kept, merged = run_news._dedupe_facts(facts)
+    assert merged == 2 and {f.id for f in kept} == {"F1", "F2", "F5"}
+    events = run_news._cluster(kept)
+    assert len(events) == 1 and sorted(events[0].fact_ids) == ["F1", "F2", "F5"]
+
+
+def test_one_shared_generic_fact_does_not_join_two_stories():
+    q = "the war pushed oil prices higher"
+    facts = [_f(1, "IN", "La guerre a fait monter les prix du pétrole.", q, ("US", q)),
+             _f(2, "IN", "La roupie a reculé.", "the rupee fell"),
+             _f(3, "US", "L'inflation américaine a ralenti.", "US inflation slowed")]
+    events = run_news._cluster(facts)
+    assert len(events) == 2 and len({e.id for e in events}) == 2
+
+
+def test_lookalike_sentences_with_opposite_meaning_are_not_merged():
+    a = Fact(id="F1", claim="Les prix du pétrole ont baissé en novembre.", quote="oil prices fell in November", article_id="A")
+    b = Fact(id="F2", claim="Les prix du pétrole ont augmenté en novembre.", quote="oil prices rose in November", article_id="B")
+    assert run_news._dedupe_facts([a, b])[1] == 0
+
+
+def test_spot_premium_called_backwardation_is_removed():
+    from oil.news.agents import controller
+    secs = [AnalysisSection(key="quoi", title="Quoi", text="Des pétroliers évitent la zone [F1]."),
+            AnalysisSection(key="duree", title="Durée", text="Hypothèse : quelques semaines [F1]."),
+            AnalysisSection(key="prix_risque", title="Prix", text="Le Brent spot est en backwardation de 10,61 $/b [D5]. "
+                            "L'écart M1 − M6 du Brent est de 7,05 $/b [D9].")]
+    ana = Analysis(event_id="E", impact_direction="haussier", horizon="court terme", confidence=0.5, sections=secs)
+    lines = ["[D5] Brent spot moins Brent premier mois à terme, au 8 décembre 2026 = 10.61 $/b",
+             "[D9] Brent (NYMEX, financier) : écart M1 − M6 = 7.05 $/b"]
+    assert controller.misnamed_curve(ana, lines) == ["Le Brent spot est en backwardation de 10,61 $/b [D5]."]
