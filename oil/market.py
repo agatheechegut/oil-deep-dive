@@ -14,7 +14,8 @@ from .compute.series import change_over, last
 from .news.models import DataPoint
 from .paths import CACHE, FIXTURES, HISTORY, SITE_DATA, config, ensure_fixtures
 from .reference import chokepoints, exchanges, grades
-from .sources import carburants, cot, dgec, eia, yahoo
+from . import market_v2
+from .sources import carburants, comtrade, cot, dgec, eia, rates, yahoo
 from .sources.base import now_iso
 
 STOCK_KEYS = {"crude": "WCESTUS1", "cushing": "W_EPC0_SAX_YCUOK_MBBL", "spr": "WCSSTUS1",
@@ -74,11 +75,14 @@ def build(offline: bool = False, today: date | None = None) -> dict:
     today = today or date.today()
     hist_path = (CACHE / "offline" / "curve_snapshots.csv") if offline else (HISTORY / "curve_snapshots.csv")
 
-    eia_data, statuses = {}, []
+    eia_data, eia_sep, statuses = {}, {}, []
     for name, ds in cfg["eia"]["datasets"].items():
         got = eia.fetch_dataset(name, ds, cfg, offline_dir=fx, today=today)
         statuses.append(got.status)
-        eia_data.update(got.data or {})
+        if ds.get("separate"):      # mêmes identifiants qu'un autre jeu (autre fréquence) : gardé à part
+            eia_sep[name] = got.data or {}
+        else:
+            eia_data.update(got.data or {})
     front = yahoo.fetch_front(cfg, offline_dir=fx)
     mkts = yahoo.fetch_markets(cfg, offline_dir=fx)
     curves_f = yahoo.fetch_curves(cfg, today, offline_dir=fx)
@@ -86,7 +90,13 @@ def build(offline: bool = False, today: date | None = None) -> dict:
     note = dgec.fetch_latest(cfg, today, CACHE / "dgec", offline=offline)
     cot_us = cot.fetch_cftc(cfg, today, offline_dir=fx)
     cot_ice = cot.fetch_ice(cfg, today, offline_dir=fx)
-    statuses += [front.status, mkts.status, curves_f.status, pumps.status, note.status, cot_us.status, cot_ice.status]
+    equities = yahoo.fetch_equities(cfg, offline_dir=fx)
+    imports_us = eia.fetch_imports(cfg, offline_dir=fx, today=today)
+    world = comtrade.fetch(cfg, today, offline_dir=fx, pause=0 if offline else 2.5)
+    sofr = rates.fetch_sofr(cfg, offline_dir=fx)
+    bulletin = rates.fetch_bulletin(cfg, today, offline_dir=fx)
+    statuses += [front.status, mkts.status, curves_f.status, pumps.status, note.status, cot_us.status, cot_ice.status,
+                 equities.status, imports_us.status, world.status, sofr.status, bulletin.status]
     fd = front.data or {}
     md = mkts.data or {}
 
@@ -191,6 +201,8 @@ def build(offline: bool = False, today: date | None = None) -> dict:
     m["calendar"] = {"upcoming": calendar.upcoming(today), "monthly": calendar.MONTHLY}
     m["reference"] = {"grades": grades(), "exchanges": exchanges(), "chokepoints": chokepoints()}
 
+    m["deep"] = market_v2.build(m, cfg, today, eia_data, eia_sep, fd, md, equities.data or {}, imports_us.data or [],
+                                world.data or {}, sofr.data or [], bulletin.data or {}, (fr, signed))
     m["sources"] = [s.__dict__ for s in statuses]
     m["datapoints"] = [d.model_dump() for d in datapoints(m, cfg)]
     m["highlights"] = highlights(m)
@@ -285,6 +297,14 @@ def datapoints(m: dict, cfg: dict) -> list[DataPoint]:
             q, v = h["values"][-1]
             add(f"Pétrole transitant par le détroit d'Ormuz, {quarter_fr(q)}", v, "Mb/j", ck["source"]["url"],
                 "EIA, Global Energy Security")
+    mv = m.get("move")
+    if mv and not mv.get("roll"):
+        add(f"Variation du Brent premier mois (BZ=F) le {day_fr(mv['date'])}", mv["move"], "$/b", y_url, "Yahoo Finance, calcul")
+        if "market" in mv:
+            add(f"Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)", mv["market"], "$/b",
+                y_url, "Yahoo Finance, régression sur 250 séances", "somme des bêtas × variations des marchés du jour")
+            add(f"Part de cette variation propre au pétrole", mv["own"], "$/b", y_url, "Yahoo Finance, calcul",
+                "variation du Brent − part des marchés larges")
     ovx = (m.get("correlations") or {}).get("vol", {}).get("ovx")
     if ovx:
         add(f"Volatilité implicite du pétrole (OVX) au {day_fr(ovx[0])}", ovx[1], "%", y_url, "Yahoo Finance (^OVX)")
@@ -295,6 +315,8 @@ def highlights(m: dict) -> list[str]:
     """Phrases écrites par du code, à partir des chiffres calculés : aucun LLM."""
     out = []
     p = m["prices"]
+    if (m.get("move") or {}).get("sentence"):
+        out.append(m["move"]["sentence"])
     if p["brent_spot"]:
         d, v = p["brent_spot"][-1]
         ch = change_over(p["brent_spot"], 7)
@@ -345,7 +367,14 @@ def highlights(m: dict) -> list[str]:
 
 
 def write(m: dict, out_dir: Path = SITE_DATA) -> Path:
+    """market.json (résumé du jour) et deep.json (séries longues des pages V2, chargé à la demande)."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    m = dict(m)
+    deep = m.pop("deep", None)
     path = out_dir / "market.json"
     path.write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
+    if deep is not None:
+        (out_dir / "deep.json").write_text(json.dumps({"updated": m.get("updated"), "mode": m.get("mode"), **deep},
+                                                      ensure_ascii=False, separators=(",", ":"), default=str),
+                                           encoding="utf-8")
     return path

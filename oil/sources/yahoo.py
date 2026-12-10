@@ -68,6 +68,11 @@ def fetch_markets(cfg: dict, offline_dir: Path | None = None) -> Fetched:
                        offline_dir, optional=True)
 
 
+def fetch_equities(cfg: dict, offline_dir: Path | None = None) -> Fetched:
+    """Actions des entreprises du secteur (majors, raffineurs, armateurs, services)."""
+    return fetch_daily(cfg, "equities", "Yahoo Finance, actions du secteur pétrolier", offline_dir, optional=True)
+
+
 def fetch_daily(cfg: dict, key: str, label: str, offline_dir: Path | None = None, optional: bool = False) -> Fetched:
     y = cfg["yahoo"]
     tickers = list(y.get(key) or {})

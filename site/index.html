@@ -12,44 +12,40 @@
 <header class="top">
   <div class="topin">
     <div class="brand"><i aria-hidden="true"></i>Oil Deep Dive</div>
-    <nav class="tabs" role="tablist" aria-label="Modules">
-      <button class="tab" role="tab" data-view="apercu">Aperçu</button>
-      <button class="tab" role="tab" data-view="prix">Prix et courbe</button>
-      <button class="tab" role="tab" data-view="spreads">Spreads</button>
-      <button class="tab" role="tab" data-view="qualites">Qualités et marchés</button>
-      <button class="tab" role="tab" data-view="offre">Offre et demande</button>
-      <button class="tab" role="tab" data-view="flux">Flux et détroits</button>
-      <button class="tab" role="tab" data-view="stocks">Stocks</button>
-      <button class="tab" role="tab" data-view="pompe">Du puits à la pompe</button>
-      <button class="tab" role="tab" data-view="positions">Positions et corrélations</button>
-      <button class="tab" role="tab" data-view="outils">Outils</button>
-      <button class="tab" role="tab" data-view="calendrier">Calendrier</button>
-      <button class="tab" role="tab" data-view="news">News</button>
-      <button class="tab" role="tab" data-view="methode">Méthode et sources</button>
-    </nav>
+    <nav class="groups" id="groups" role="tablist" aria-label="Groupes"></nav>
     <div class="spacer"></div>
     <button class="theme" id="theme" aria-label="Changer de thème">Thème</button>
   </div>
+  <div class="subin"><nav class="tabs" id="subtabs" role="tablist" aria-label="Pages"></nav></div>
 </header>
 <div class="banner" id="banner" hidden><div></div></div>
 <main id="main">
   <section id="v-apercu" class="view"></section>
   <section id="v-prix" class="view" hidden></section>
   <section id="v-spreads" class="view" hidden></section>
-  <section id="v-qualites" class="view" hidden></section>
+  <section id="v-mouvements" class="view" hidden></section>
+  <section id="v-previsions" class="view" hidden></section>
   <section id="v-offre" class="view" hidden></section>
+  <section id="v-clients" class="view" hidden></section>
   <section id="v-flux" class="view" hidden></section>
   <section id="v-stocks" class="view" hidden></section>
+  <section id="v-qualites" class="view" hidden></section>
   <section id="v-pompe" class="view" hidden></section>
+  <section id="v-transmission" class="view" hidden></section>
+  <section id="v-entreprises" class="view" hidden></section>
   <section id="v-positions" class="view" hidden></section>
+  <section id="v-desk" class="view" hidden></section>
+  <section id="v-risques" class="view" hidden></section>
   <section id="v-outils" class="view" hidden></section>
-  <section id="v-calendrier" class="view" hidden></section>
+  <section id="v-rejeux" class="view" hidden></section>
   <section id="v-news" class="view" hidden></section>
+  <section id="v-calendrier" class="view" hidden></section>
   <section id="v-methode" class="view" hidden></section>
 </main>
 <script src="charts.js"></script>
 <script src="tools.js"></script>
 <script src="v1.js"></script>
+<script src="v2.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -88,6 +88,52 @@ const Tools = (() => {
     return {value, totalYield: total};
   }
 
-  return {N, phi, black76, impliedVol, zeroCostCall, swapPrice, cargo, carry, gpw};
+  /* Risque d'un portefeuille : prices[t][k] = prix de l'instrument k au jour t ($/b),
+     positions[k] = barils (positif : acheteur, négatif : vendeur). */
+  function pnlSeries(prices, positions) {
+    const out = [];
+    for (let t = 1; t < prices.length; t++) {
+      let s = 0;
+      for (let k = 0; k < positions.length; k++) s += (positions[k] || 0) * (prices[t][k] - prices[t - 1][k]);
+      out.push(s);
+    }
+    return out;
+  }
+  function quantile(arr, q) {
+    const a = [...arr].sort((x, y) => x - y);
+    if (!a.length) return null;
+    const pos = (a.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+    return a[lo] + (a[hi] - a[lo]) * (pos - lo);
+  }
+  const Z = {0.95: 1.6448536, 0.975: 1.9599640, 0.99: 2.3263479};
+  function risk(pnl, conf) {
+    const n = pnl.length;
+    if (!n) return null;
+    const mean = pnl.reduce((a, b) => a + b, 0) / n;
+    const sd = Math.sqrt(pnl.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(n - 1, 1));
+    const v = -quantile(pnl, 1 - conf);
+    const tail = pnl.filter(x => x <= -v);
+    const es = tail.length ? -tail.reduce((a, b) => a + b, 0) / tail.length : v;
+    return {varHist: v, es, varParam: (Z[conf] || 1.6448536) * sd, sd, worst: Math.min(...pnl), n};
+  }
+
+  /* Financement d'une cargaison par une banque : lettre de crédit, avance sur la valeur, couverture. */
+  function finance(o) {
+    const value = o.volume * o.price;
+    const quarters = Math.max(1, Math.ceil(o.days / 90));
+    const lcFee = value * o.lcPct / 100 * quarters;                 // commission de crédit documentaire, par trimestre entamé
+    const financed = value * o.advancePct / 100;                       // avance de la banque (le reste : fonds propres)
+    const interest = financed * (o.sofr + o.spread) / 100 * o.days / 360;
+    const marginInit = o.volume / 1000 * o.initialMargin;              // dépôt de garantie sur les futures de couverture
+    const equity = value - financed + marginInit;
+    const gross = o.grossMargin * o.volume;
+    const net = gross - lcFee - interest;
+    return {value, lcFee, financed, interest, marginInit, equity, gross, net,
+            costPerBbl: (lcFee + interest) / o.volume, netPerBbl: net / o.volume,
+            roe: equity > 0 ? net / equity * 360 / o.days : null,
+            marginCall: shock => shock * o.volume * (o.hedgedPct / 100)};   // appel de marge sur les futures vendus
+  }
+
+  return {N, phi, black76, impliedVol, zeroCostCall, swapPrice, cargo, carry, gpw, pnlSeries, quantile, risk, finance};
 })();
 if (typeof module !== 'undefined') module.exports = Tools;

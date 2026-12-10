@@ -12,7 +12,7 @@ eia:
     spot:
       route: petroleum/pri/spt
       frequency: daily
-      years: 3
+      years: 7               # 7 ans : couvre le rejeu d'avril 2020
       series:
         RBRTE: Brent spot (Europe, FOB)
         RWTC: WTI spot (Cushing)
@@ -40,6 +40,30 @@ eia:
       years: 7
       series:
         WCRFPUS2: Production de brut, États-Unis
+    prices_long:
+      # Historique mensuel long (saisonnalité) ; gardé à part : mêmes identifiants que la série quotidienne
+      route: petroleum/pri/spt
+      frequency: monthly
+      years: 21
+      separate: true
+      series:
+        RBRTE: Brent spot, moyenne mensuelle
+        RWTC: WTI spot, moyenne mensuelle
+        EER_EPMRU_PF4_Y35NY_DPG: Essence conventionnelle, New York Harbor ($/gallon)
+        EER_EPD2DXL0_PF4_Y35NY_DPG: Diesel ULSD, New York Harbor ($/gallon)
+        EER_EPJK_PF4_RGC_DPG: Carburéacteur, golfe du Mexique ($/gallon)
+    fut_2020:
+      # Futures WTI de l'EIA (publiés jusqu'en avril 2024) : courbe pendant le rejeu d'avril 2020
+      route: petroleum/pri/fut
+      frequency: daily
+      start: "2019-12-01"
+      separate: true
+      historical: true
+      series:
+        RCLC1: WTI, premier mois (NYMEX)
+        RCLC2: WTI, deuxième mois (NYMEX)
+        RCLC3: WTI, troisième mois (NYMEX)
+        RCLC4: WTI, quatrième mois (NYMEX)
     trade:
       route: petroleum/move/wkly
       frequency: weekly
@@ -95,6 +119,7 @@ eia:
         COPR_VE: Brut, Venezuela
         COPR_MX: Brut, Mexique
         COPR_MU: Brut, Oman
+        COPR_MY: Brut, Malaisie
         PAPR_US: Liquides, États-Unis
         PAPR_SA: Liquides, Arabie saoudite
         PAPR_RS: Liquides, Russie
@@ -136,6 +161,25 @@ yahoo:
     "GC=F": Or, premier mois (COMEX)
     "HG=F": Cuivre, premier mois (COMEX)
     "^IRX": Taux des bons du Trésor américain à 13 semaines (%)
+    "TTF=F": Gaz naturel TTF (Pays-Bas), premier mois (€/MWh)
+  # Entreprises : majors, compagnies nationales cotées, raffineurs, armateurs de pétroliers, services
+  equities:
+    "XOM": ExxonMobil
+    "CVX": Chevron
+    "SHEL": Shell
+    "TTE": TotalEnergies
+    "BP": BP
+    "EQNR": Equinor
+    "2222.SR": Saudi Aramco
+    "PBR": Petrobras
+    "OXY": Occidental
+    "VLO": Valero
+    "MPC": Marathon Petroleum
+    "PSX": Phillips 66
+    "FRO": Frontline
+    "DHT": DHT Holdings
+    "STNG": Scorpio Tankers
+    "SLB": SLB
   curves:
     # expiry : règle de dernier jour de cotation (oil/compute/calendar.py) ; un contrat expiré est écarté
     wti: {root: CL, suffix: NYM, label: "WTI (NYMEX)", expiry: wti}
@@ -160,6 +204,48 @@ cot:
       brent: {name: "ICE Brent Crude Futures - ICE Futures Europe", label: "Brent (ICE)"}
       gasoil: {name: "ICE Gasoil Futures - ICE Futures Europe", label: "Gasoil (ICE)"}
   years: 3
+
+# --- Importations de brut (qui achète à qui) ----------------------------------------------------
+# États-Unis : EIA, importations par pays d'origine et par qualité (mensuel).
+imports_us:
+  route: crude-oil-imports
+  page_url: https://www.eia.gov/opendata/browser/crude-oil-imports
+  months: 24
+# Reste du monde : UN Comtrade, API publique sans clé (aperçu limité à 500 lignes, une requête toutes les ~2 s).
+# Code SH 2709 : huiles brutes de pétrole. Données annuelles déclarées par l'importateur.
+comtrade:
+  url: https://comtradeapi.un.org/public/v1/preview/C/A/HS
+  partners_url: https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json
+  page_url: https://comtradeplus.un.org/
+  cmd: "2709"
+  barrels_per_tonne: 7.33
+  reporters:
+    156: Chine
+    699: Inde
+    392: Japon
+    410: Corée du Sud
+    276: Allemagne
+    380: Italie
+    724: Espagne
+    251: France
+    528: Pays-Bas
+    764: Thaïlande
+
+# --- Taux et prix européens ------------------------------------------------------------------------
+sofr:
+  url: https://markets.newyorkfed.org/api/rates/secured/sofr/last/260.json
+  page_url: https://www.newyorkfed.org/markets/reference-rates/sofr
+# Bulletin pétrolier hebdomadaire de la Commission européenne : prix hors taxes depuis 2005.
+oil_bulletin:
+  url: https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx
+  page_url: https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en
+  sheet: Prices wo taxes
+  series:
+    FR_price_wo_tax_diesel: Gazole, France
+    FR_price_wo_tax_euro95: SP95, France
+    DE_price_wo_tax_diesel: Gazole, Allemagne
+    EU_price_wo_tax_diesel: Gazole, moyenne UE
+  years: 8
 
 # --- Prix à la pompe en France (Licence ouverte 2.0) ------------------------------------------
 carburants:
