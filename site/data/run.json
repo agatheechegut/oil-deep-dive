@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T23:54:25+00:00",
+ "updated": "2026-12-10T00:50:40+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
-  "updated": "2026-12-09T23:54:25+00:00",
+  "updated": "2026-12-10T00:50:40+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,19 +12,19 @@
    },
    {
     "agent": "extracteur",
-    "out": 60
+    "out": 24
    },
    {
     "agent": "verificateur",
-    "confirmes": 1,
-    "source_unique": 56,
-    "rejetes": 3
+    "confirmes": 0,
+    "source_unique": 19,
+    "rejetes": 5
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 9,
-    "analyses": 5,
-    "breves": 4
+    "evenements": 5,
+    "analyses": 3,
+    "breves": 2
    },
    {
     "agent": "controleur",
@@ -32,27 +32,68 @@
    }
   ],
   "llm_calls": {
-   "groq": 48,
-   "gemini": 7
+   "groq": 2,
+   "gemini": 4
   },
+  "llm_incidents": [
+   "extractor : aucun fournisseur disponible (gemini : quota atteint (429))",
+   "extractor : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "extractor : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "extractor : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "extractor : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "extractor : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "verifier : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "verifier : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "verifier : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "summarizer : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "analyst : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "controller : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "summarizer : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "analyst : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "controller : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "summarizer : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "analyst : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "controller : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "summarizer : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "analyst : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "controller : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "summarizer : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "analyst : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "controller : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "summarizer : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "analyst : aucun fournisseur disponible (tous les fournisseurs sont épuisés)",
+   "controller : aucun fournisseur disponible (tous les fournisseurs sont épuisés)"
+  ],
   "rejected": [
    {
-    "id": "F29",
+    "id": "F5",
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+    "claim": "Les cinq raffineries du Nord-Ouest du Pacifique ont une capacité de distillation atmosphérique d’environ 650 000 barils par jour, soit 27 % de la capacité totale de raffinage de la côte Ouest.",
+    "reason": "chiffres absents de la citation : [27.0]"
+   },
+   {
+    "id": "F8",
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+    "claim": "Le PNW reçoit des livraisons inter‑PADD via les pipelines Yellowstone et Northwest Products provenant des raffineries du Rocky Mountains (PADD 4).",
+    "reason": "chiffres absents de la citation : [4.0]"
+   },
+   {
+    "id": "F21",
     "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Inventories-Climb-Again.html",
-    "claim": "L’offre totale de produits, indicateur de la demande de pétrole aux États‑Unis, a atteint en moyenne 20,7 millions de barils par jour, +1,4 % sur un an.",
+    "claim": "Les stocks commerciaux de pétrole brut aux États-Unis ont augmenté de 2,4 millions de barils pour atteindre 424,6 millions de barils au cours de la semaine close le 4 décembre.",
+    "reason": "chiffres absents de la citation : [424.6]"
+   },
+   {
+    "id": "F22",
+    "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Inventories-Climb-Again.html",
+    "claim": "Les stocks américains d'essence ont progressé de 4,4 millions de barils, tandis que la production quotidienne moyenne est tombée à 9,4 millions de barils.",
+    "reason": "chiffres absents de la citation : [9.4]"
+   },
+   {
+    "id": "F24",
+    "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Inventories-Climb-Again.html",
+    "claim": "La demande américaine moyenne de produits pétroliers s'est établie à 20,7 millions de barils par jour sur les quatre dernières semaines, en hausse de 1,4 % sur un an.",
     "reason": "chiffres absents de la citation : [1.4]"
-   },
-   {
-    "id": "F35",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Group-Plans-68-Billion-Expansion-in-Africa.html",
-    "claim": "More than two‑thirds of the $68 billion investment will be allocated to oil refining projects",
-    "reason": "chiffres absents de la citation : [68.0]"
-   },
-   {
-    "id": "F45",
-    "url": "https://www.rigzone.com/news/what_would_an_oil_market_without_opec_mean-09-dec-2026-185272-article/?rss=true",
-    "claim": "L'absence de capacité excédentaire d'OPEC aurait entraîné une perte de 185 milliards de dollars du PIB mondial en 2011.",
-    "reason": "citation introuvable dans la source (score 66)"
    }
   ]
  }
