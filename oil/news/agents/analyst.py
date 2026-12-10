@@ -6,6 +6,7 @@ from __future__ import annotations
 from pydantic import BaseModel
 
 from ..calc import safe_eval
+from ..checks import looks_english
 from ..llm import LLM, ask
 from ..models import Analysis, DataPoint, Event, Fact
 
@@ -79,6 +80,9 @@ def analyse(llm: LLM, event: Event, facts: list[Fact], data: list[DataPoint],
     elif feedback:
         user += f"\n\nCorrige ces problèmes relevés par le contrôleur :\n{feedback}"
     out = ask(llm, "analyst", SYSTEM, user, _Out)
+    if out and looks_english(" ".join(s.text for s in out.sections)):
+        out = ask(llm, "analyst", SYSTEM, user + "\n\nTa réponse précédente était en anglais. Rédige tout en français.",
+                  _Out) or out
     if not out:
         return None, [], ["réponse de l'analyste invalide"]
 
