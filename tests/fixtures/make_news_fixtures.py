@@ -54,10 +54,10 @@ def main():
     write("extractor", a, {"facts": [
         {"claim": "Les chargements de brut au terminal d'exportation Zeta sont arrêtés depuis lundi après un incendie.",
          "quote": "Crude loadings at the Zeta export terminal were halted on Monday", "entities": [zeta],
-         "modules": ["flux", "offre"], "country_iso": None},
+         "modules": ["flux", "offre"], "country_iso": None, "impact": 3},
         {"claim": "Le terminal Zeta expédie environ 450 000 barils par jour de brut moyen soufré vers l'Asie.",
          "quote": "The terminal ships about 450,000 barrels per day of medium sour crude", "entities": [zeta],
-         "modules": ["flux"], "country_iso": None}]})
+         "modules": ["flux"], "country_iso": None, "impact": 2}]})
     write("extractor", b, {"facts": [
         {"claim": "Le terminal Zeta a une capacité de 1 200 000 barils par jour.",
          "quote": "which handles 1,200,000 barrels per day of capacity", "entities": [zeta],
