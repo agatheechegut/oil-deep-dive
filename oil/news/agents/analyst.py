@@ -23,8 +23,11 @@ Règles :
 - Pour un calcul, déclare-le dans `calculations` (formule avec des chiffres des faits/données)
   et cite son id [Cx] ; il sera exécuté par code, n'écris jamais le résultat toi-même :
   écris {Cx} dans le texte, il sera remplacé.
-- Distingue ce qui est établi de ce qui est hypothèse (« hypothèse : »).
-- Si un fait est en source unique, dis-le.
+- Tout ce qui n'est pas directement un fait [Fx] ou une donnée [Dx] (prévision, effet probable,
+  durée estimée) commence par « Hypothèse : » ou s'écrit au conditionnel.
+- Un fait en source unique s'écrit au conditionnel ou avec « selon <média> » ; ne le dis jamais confirmé.
+- Recopie les chiffres tels qu'ils figurent dans les faits et les données (virgule décimale), sans les convertir.
+- Sois bref : 1 à 3 phrases par section.
 Format : {"event_id":str,"calculations":[{"id":"C1","label":str,"formula":str,"unit":str}],
 "sections":[{"key":str,"title":str,"text":str}],"impact_direction":"haussier|baissier|neutre",
 "horizon":"court|moyen|long terme","confidence":float}"""
@@ -43,7 +46,8 @@ class _Out(Analysis):
 
 def analyse(llm: LLM, event: Event, facts: list[Fact], data: list[DataPoint],
             allowed: set[float], feedback: str = "") -> tuple[Analysis | None, list[DataPoint], list[str]]:
-    flines = [f"[{f.id}] ({f.status.value}) {f.claim} — « {f.quote} »" for f in facts]
+    flines = [f"[{f.id}] ({f.status.value}, {f.evidence[0].domain if f.evidence else '?'}) {f.claim} — « {f.quote} »"
+              for f in facts]
     dlines = [f"[{d.id}] {d.label} = {d.value:g} {d.unit}" for d in data]
     user = (f"KEY: {event.id}\nÉvénement : {event.title}\n\nFaits :\n" + "\n".join(flines) +
             "\n\nDonnées :\n" + "\n".join(dlines))

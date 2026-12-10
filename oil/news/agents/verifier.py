@@ -71,7 +71,7 @@ def verify(llm: LLM, facts: list[Fact], articles: dict[str, Article]) -> list[Fa
             chunk = todo[i:i + BATCH]
             lines = "\n".join(f"[{f.id}] {f.claim}" for f in chunk)
             user = (f"KEY: VERIF__{cand.id}__{i // BATCH}\nAffirmations :\n{lines}\n\n"
-                    f"Article ({cand.url}) :\n{cand.text[:6000]}")
+                    f"Article ({cand.url}) :\n{cand.text[:4000]}")
             res = ask(llm, "verifier", SYSTEM, user, _Batch)
             if not res:
                 continue

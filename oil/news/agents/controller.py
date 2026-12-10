@@ -10,16 +10,19 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from ..checks import numbers_grounded, unknown_refs
+from ..checks import numbers_grounded, refs_in, unknown_refs
 from ..llm import LLM, ask
 from ..models import Analysis, ControlReport, Fact, Status, Summary
 
 SYSTEM = """Tu es l'agent CONTRÔLEUR, relecteur exigeant d'un desk de recherche.
-On te donne des faits vérifiés, des données, un résumé et une analyse.
+On te donne des faits vérifiés [Fx], des données de marché [Dx] calculées par code, des calculs [Cx],
+un résumé et une analyse. Les chiffres ont déjà été vérifiés par code : ne les recalcule pas.
+Le site affiche à côté de chaque fait son statut (« confirmé » ou « source unique ») : un fait en
+source unique cité normalement n'est PAS un problème.
 Signale uniquement les VRAIS problèmes :
-- affirmation non soutenue par les faits/données cités ;
-- extrapolation présentée comme certaine (doit être marquée « hypothèse ») ;
-- fait en source unique présenté comme confirmé ;
+- affirmation non soutenue par les faits ou données cités ;
+- extrapolation ou prévision présentée comme certaine, sans « hypothèse » ni conditionnel ;
+- fait en source unique explicitement présenté comme confirmé ou certain ;
 - conclusion de prix qui ne découle pas du raisonnement.
 Format : {"issues": [str]}  (liste vide si tout est correct)"""
 
@@ -29,7 +32,8 @@ class _Critic(BaseModel):
 
 
 def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis | None,
-            facts: list[Fact], allowed_numbers: set[float], known_refs: set[str]) -> ControlReport:
+            facts: list[Fact], allowed_numbers: set[float], known_refs: set[str],
+            data_lines: list[str] | None = None) -> ControlReport:
     rep = ControlReport(event_id=event_id, passed=True)
     rejected = {f.id for f in facts if f.status == Status.REJECTED}
     texts = []
@@ -47,12 +51,17 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
 
     fl = "\n".join(f"[{f.id}] ({f.status.value}) {f.claim}" for f in facts if f.status != Status.REJECTED)
     body = "\n".join(texts)
-    critic = ask(llm, "controller", SYSTEM, f"KEY: {event_id}\nFaits :\n{fl}\n\nTexte à contrôler :\n{body}", _Critic)
+    cited = refs_in(body)
+    dl = "\n".join(l for l in (data_lines or []) if l[1:l.index("]")] in cited) or "(aucune)"
+    critic = ask(llm, "controller", SYSTEM,
+                 f"KEY: {event_id}\nFaits :\n{fl}\n\nDonnées et calculs :\n{dl}\n\nTexte à contrôler :\n{body}", _Critic)
     if critic is None:
         rep.issues.append("contrôle critique indisponible")
     else:
         rep.issues += critic.issues
 
+    rep.ungrounded_numbers = list(dict.fromkeys(rep.ungrounded_numbers))
+    rep.unknown_refs = list(dict.fromkeys(rep.unknown_refs))
     rep.passed = not (rep.ungrounded_numbers or rep.unknown_refs or rep.issues)
     rep.needs_human_review = True  # toujours : c'est ton nom sur l'analyse
     return rep

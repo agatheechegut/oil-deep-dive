@@ -21,13 +21,13 @@ def recent_fridays(today: date, n: int = 4) -> list[date]:
 def fetch_latest(cfg: dict, today: date, cache_dir: Path, offline: bool = False, client=None) -> Fetched:
     c = cfg["dgec"]
     st = SourceStatus(id="dgec", label="DGEC, note hebdomadaire sur les prix et marges pétroliers",
-                      url="https://www.ecologie.gouv.fr/", status="test" if offline else "ok")
+                      url="https://www.ecologie.gouv.fr/", status="test" if offline else "ok", optional=True)
     if offline:
         st.detail = "non interrogée en mode test"
         return Fetched(st, {})
     try:
         import httpx
-        client = client or httpx.Client(timeout=60, follow_redirects=True)
+        client = client or httpx.Client(timeout=httpx.Timeout(30, connect=15), follow_redirects=True)
         for d in recent_fridays(today):
             url = c["url_pattern"].format(date=d.strftime(c["date_format"]))
             r = client.get(url)

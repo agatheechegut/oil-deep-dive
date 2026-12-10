@@ -22,3 +22,15 @@ def cracks(wti: Series, rbob: Series, ulsd: Series) -> dict[str, Series]:
         d.append((day, round(GAL_PER_BBL * ho - cl, 3)))
         c321.append((day, round((2 * GAL_PER_BBL * rb + GAL_PER_BBL * ho - 3 * cl) / 3, 3)))
     return {"essence": g, "diesel": d, "c321": c321}
+
+
+def same_month(brent: list[dict], wti: list[dict]) -> dict | None:
+    """Brent − WTI sur la première échéance commune aux deux courbes (même mois de livraison) :
+    les premiers mois du Brent et du WTI ne portent pas sur le même mois."""
+    w = {p["month"]: p for p in wti}
+    for b in brent:
+        if b["month"] in w:
+            x = w[b["month"]]
+            return {"month": b["month"], "brent": b["price"], "wti": x["price"], "spread": round(b["price"] - x["price"], 2),
+                    "brent_symbol": b["symbol"], "wti_symbol": x["symbol"], "date": b["date"]}
+    return None
