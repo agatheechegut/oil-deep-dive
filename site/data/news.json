@@ -1,327 +1,12 @@
 {
- "updated": "2026-12-10T00:50:40+00:00",
+ "updated": "2026-12-10T13:08:22+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-840-iran",
-    "commodity": "oil",
-    "title": "Les États-Unis cherchent l'aide des négociants en matières premières pour stimuler les…",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F9",
-     "F10",
-     "F11",
-     "F12",
-     "F13",
-     "F14",
-     "F15",
-     "F16"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "offre",
-     "politique",
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F9",
-     "claim": "Les États-Unis cherchent l'aide des négociants en matières premières pour stimuler les sorties de pétrole brut du Moyen-Orient face aux attaques de pétroliers dans le détroit d'Ormuz.",
-     "quote": "The United States is reportedly seeking help from commodity traders to boost the outflow of crude from the Middle East",
-     "article_id": "A02d8782422",
-     "entities": [
-      "États-Unis",
-      "Moyen-Orient",
-      "Détroit d'Ormuz"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "flux",
-      "geopolitique"
-     ],
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A02d8782422",
-       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "The United States is reportedly seeking help from commodity traders to boost the outflow of crude from the Middle East",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F10",
-     "claim": "Selon l'Agence internationale de l'énergie, l'offre mondiale de pétrole brut a diminué d'environ 2,8 milliards de barils depuis le début du conflit contre l'Iran.",
-     "quote": "global crude oil supply has shrunk by some 2.8 billion barrels as well as 60 billion cu m of natural gas.",
-     "article_id": "A02d8782422",
-     "entities": [
-      "AIE",
-      "Iran",
-      "États-Unis",
-      "Israël"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre",
-      "geopolitique"
-     ],
-     "numbers": [
-      "2.8",
-      "2.8e+09",
-      "60",
-      "6e+10"
-     ],
-     "evidence": [
-      {
-       "article_id": "A02d8782422",
-       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "global crude oil supply has shrunk by some 2.8 billion barrels as well as 60 billion cu m of natural gas.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F11",
-     "claim": "Kpler rapporte une chute marquée des exportations de brut du Golfe par rapport aux sommets de septembre en raison de l'insécurité croissante.",
-     "quote": "Kpler, which was the first to report a return to pre-war levels in oil exports from the Gulf, has recently been reporting much lower numbers",
-     "article_id": "A02d8782422",
-     "entities": [
-      "Kpler",
-      "Golfe"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux",
-      "offre"
-     ],
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A02d8782422",
-       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Kpler, which was the first to report a return to pre-war levels in oil exports from the Gulf, has recently been reporting much lower numbers",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F12",
-     "claim": "Les taux de fret des pétroliers restent nettement plus élevés qu'avant le début du conflit et le marché fait face à un manque de navires.",
-     "quote": "Freight rates for tankers are off their October highs but are still much higher than they were before the war began",
-     "article_id": "A02d8782422",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux"
-     ],
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A02d8782422",
-       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Freight rates for tankers are off their October highs but are still much higher than they were before the war began",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F13",
-     "claim": "Des intermédiaires iraniens ont acheminé plus de 220 milliards de dollars de pétrole entre 2018 et 2024 pour contourner les sanctions.",
-     "quote": "trustees moved more than $220 billion worth of oil from 2018 through 2024.",
-     "article_id": "Ac3286f4608",
-     "entities": [
-      "Iran",
-      "Mehdi Shams"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "flux",
-      "geopolitique"
-     ],
-     "numbers": [
-      "220",
-      "2.2e+11",
-      "2018",
-      "2024"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac3286f4608",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/The-Architect-of-Irans-220-Billion-Shadow-Oil-Network-Is-Back-in-Business.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "trustees moved more than $220 billion worth of oil from 2018 through 2024.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F14",
-     "claim": "Les intermédiaires chargés de commercialiser le brut iranien doivent entre 10 et 11 milliards d'euros à l'État, soit près de la moitié des recettes pétrolières budgétées.",
-     "quote": "trustees owe the state 10 billion to 11 billion euros, roughly half the oil income Iran budgeted for this fiscal year",
-     "article_id": "Ac3286f4608",
-     "entities": [
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "geopolitique",
-      "politique"
-     ],
-     "numbers": [
-      "10",
-      "1e+10",
-      "11",
-      "1.1e+10"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac3286f4608",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/The-Architect-of-Irans-220-Billion-Shadow-Oil-Network-Is-Back-in-Business.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "trustees owe the state 10 billion to 11 billion euros, roughly half the oil income Iran budgeted for this fiscal year",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F15",
-     "claim": "Des responsables iraniens ont attribué 86 millions de barils de pétrole à des intermédiaires avec une décote de 8 dollars par baril.",
-     "quote": "assigned 86 million barrels in mid-2026 to four trustees who already owed the state billions, at a discount of $8 a barrel",
-     "article_id": "Ac3286f4608",
-     "entities": [
-      "Mohammad Javad Bavand",
-      "Ali Akbar Pour-Ebrahim",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "prix",
-      "flux",
-      "geopolitique"
-     ],
-     "numbers": [
-      "86",
-      "8.6e+07",
-      "2026",
-      "8"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac3286f4608",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/The-Architect-of-Irans-220-Billion-Shadow-Oil-Network-Is-Back-in-Business.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "assigned 86 million barrels in mid-2026 to four trustees who already owed the state billions, at a discount of $8 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F16",
-     "claim": "L'intermédiaire Mehdi Shams a recommencé à faire transiter des produits pétroliers iraniens via des entités au Royaume-Uni et aux Émirats arabes unis.",
-     "quote": "is again moving Iranian petroleum products through companies in Britain and the UAE after walking out of a Tehran prison in 2024",
-     "article_id": "Ac3286f4608",
-     "entities": [
-      "Mehdi Shams",
-      "Iran",
-      "Grande-Bretagne",
-      "Émirats arabes unis"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "flux",
-      "geopolitique"
-     ],
-     "numbers": [
-      "2024"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac3286f4608",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/The-Architect-of-Irans-220-Billion-Shadow-Oil-Network-Is-Back-in-Business.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "is again moving Iranian petroleum products through companies in Britain and the UAE after walking out of a Tehran prison in 2024",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-840-iran",
-    "title": "Les États-Unis cherchent l'aide des négociants en matières premières pour stimuler les…",
-    "bullets": [
-     "Les États-Unis cherchent l'aide des négociants en matières premières pour stimuler les sorties de pétrole brut du Moyen-Orient face aux attaques de pétroliers dans le détroit d'Ormuz. [F9]",
-     "Selon l'Agence internationale de l'énergie, l'offre mondiale de pétrole brut a diminué d'environ 2,8 milliards de barils depuis le début du conflit contre l'Iran. [F10]",
-     "Kpler rapporte une chute marquée des exportations de brut du Golfe par rapport aux sommets de septembre en raison de l'insécurité croissante. [F11]",
-     "Les taux de fret des pétroliers restent nettement plus élevés qu'avant le début du conflit et le marché fait face à un manque de navires. [F12]",
-     "Des intermédiaires iraniens ont acheminé plus de 220 milliards de dollars de pétrole entre 2018 et 2024 pour contourner les sanctions. [F13]"
-    ]
-   },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse indisponible : le modèle n'a pas répondu (quota atteint ou réponse invalide).",
-   "computed": [],
-   "control": {
-    "event_id": "E-840-iran",
-    "passed": false,
-    "issues": [
-     "contrôle critique indisponible",
-     "réponse de l'analyste invalide"
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T00:58:30.799364Z"
-   }
-  },
-  {
-   "event": {
     "id": "E-840-alaska",
     "commodity": "oil",
-    "title": "La demande de carburéacteur est particulièrement forte en Alaska.",
+    "title": "Alaska : approvisionnement et demande de carburants",
     "date": "2026-12-09",
     "site_id": null,
     "country_iso": "840",
@@ -343,7 +28,35 @@
    "facts": [
     {
      "id": "F1",
-     "claim": "La demande de carburéacteur est particulièrement forte en Alaska.",
+     "claim": "Alaska’s transportation fuel supply is mainly from in‑state refineries.",
+     "quote": "Alaska’s transportation fuel supply comes primarily from in‑state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
+     "article_id": "A9e5086861d",
+     "entities": [
+      "Alaska"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A9e5086861d",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Alaska’s transportation fuel supply comes primarily from in‑state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F2",
+     "claim": "Jet fuel demand is high in Alaska due to the need for air travel to remote communities.",
      "quote": "Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities.",
      "article_id": "A9e5086861d",
      "entities": [
@@ -369,36 +82,9 @@
      "reject_reason": null
     },
     {
-     "id": "F2",
-     "claim": "La demande de carburéacteur diesel est renforcée par la production pétrolière, l'extraction de ressources et le transport maritime en Alaska.",
-     "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "demande"
-     ],
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport.",
-       "match_score": 99.33774834437085
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
      "id": "F3",
-     "claim": "L'approvisionnement en carburants de transport en Alaska provient principalement des raffineries locales.",
-     "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
+     "claim": "Distillate fuel demand in Alaska is boosted by oil production, resource extraction, and marine transport.",
+     "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both people and goods throughout the state.",
      "article_id": "A9e5086861d",
      "entities": [
       "Alaska"
@@ -406,33 +92,8 @@
      "site_id": null,
      "country_iso": "840",
      "modules": [
-      "offre"
-     ],
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F4",
-     "claim": "Le pétrole brut restant est transporté via le Trans‑Alaska Pipeline System vers la raffinerie de Fairbanks.",
-     "quote": "The remaining crude oil is then shipped on the Trans-Alaska Pipeline System (TAPS) south to the Fairbanks refinery.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
+      "demande",
+      "offre",
       "flux"
      ],
      "numbers": [],
@@ -442,186 +103,35 @@
        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
        "domain": "eia.gov",
        "origin": "eia.gov",
-       "quote": "The remaining crude oil is then shipped on the Trans-Alaska Pipeline System (TAPS) south to the Fairbanks refinery.",
-       "match_score": 99.1304347826087
+       "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both peopl",
+       "match_score": 100.0
       }
      ],
      "status": "source_unique",
      "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-840-alaska",
-    "title": "La demande de carburéacteur est particulièrement forte en Alaska.",
-    "bullets": [
-     "La demande de carburéacteur est particulièrement forte en Alaska. [F1]",
-     "La demande de carburéacteur diesel est renforcée par la production pétrolière, l'extraction de ressources et le transport maritime en Alaska. [F2]",
-     "L'approvisionnement en carburants de transport en Alaska provient principalement des raffineries locales. [F3]",
-     "Le pétrole brut restant est transporté via le Trans‑Alaska Pipeline System vers la raffinerie de Fairbanks. [F4]"
-    ]
-   },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse indisponible : le modèle n'a pas répondu (quota atteint ou réponse invalide).",
-   "computed": [],
-   "control": {
-    "event_id": "E-840-alaska",
-    "passed": false,
-    "issues": [
-     "contrôle critique indisponible",
-     "réponse de l'analyste invalide"
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T00:58:30.799753Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-840-venezuela",
-    "commodity": "oil",
-    "title": "Des problèmes de qualité, incluant un excès d'eau et de sédiments, diminuent la…",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F17",
-     "F18",
-     "F19",
-     "F20"
-    ],
-    "modules": [
-     "demande",
-     "flux",
-     "offre",
-     "prix",
-     "raffinage",
-     "spreads"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
+    },
     {
-     "id": "F17",
-     "claim": "Des problèmes de qualité, incluant un excès d'eau et de sédiments, diminuent la demande des raffineurs américains pour le brut vénézuélien.",
-     "quote": "U.S. refiners are receiving Venezuelan crude cargoes with excess water and sediment, and the quality problems are cutting American demand",
-     "article_id": "Acea2922982",
+     "id": "F4",
+     "claim": "Crude oil from the North Slope is shipped via the Trans‑Alaska Pipeline to refineries in Fairbanks and Valdez.",
+     "quote": "The remaining crude oil is then shipped on the Trans‑Alaska Pipeline System (TAPS) south to the Fairbanks refinery, with the remainder flowing south to Valdez, where crude oil is processed by the Petro Star Valdez refinery or is loaded onto tankers destined for other West Coast refineries.",
+     "article_id": "A9e5086861d",
      "entities": [
-      "États-Unis",
-      "Venezuela"
+      "Alaska"
      ],
      "site_id": null,
      "country_iso": "840",
      "modules": [
-      "demande",
-      "raffinage"
+      "offre",
+      "flux"
      ],
      "numbers": [],
      "evidence": [
       {
-       "article_id": "Acea2922982",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Quality-Problems-Cut-US-Demand-for-Venezuelan-Oil.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "U.S. refiners are receiving Venezuelan crude cargoes with excess water and sediment, and the quality problems are cutting American demand",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F18",
-     "claim": "La décote du brut lourd Western Canadian Select par rapport au brut américain s'est réduite à 13,15 dollars le baril fin novembre.",
-     "quote": "Western Canadian Select, a similar heavy grade U.S. refiners receive by pipeline, firmed to a $13.15 a barrel discount to U.S. crude",
-     "article_id": "Acea2922982",
-     "entities": [
-      "Western Canadian Select"
-     ],
-     "site_id": null,
-     "country_iso": "124",
-     "modules": [
-      "spreads",
-      "prix"
-     ],
-     "numbers": [
-      "13.15"
-     ],
-     "evidence": [
-      {
-       "article_id": "Acea2922982",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Quality-Problems-Cut-US-Demand-for-Venezuelan-Oil.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Western Canadian Select, a similar heavy grade U.S. refiners receive by pipeline, firmed to a $13.15 a barrel discount to U.S. crude",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F19",
-     "claim": "Les exportations pétrolières du Venezuela ont reculé de 10 % en novembre à 969 000 barils par jour, marquant un troisième mois consécutif de baisse.",
-     "quote": "Venezuela's exports fell 10% in November to 969,000 b/d, a third straight monthly decline.",
-     "article_id": "Acea2922982",
-     "entities": [
-      "Venezuela"
-     ],
-     "site_id": null,
-     "country_iso": "862",
-     "modules": [
-      "flux",
-      "offre"
-     ],
-     "numbers": [
-      "10",
-      "969000",
-      "969"
-     ],
-     "evidence": [
-      {
-       "article_id": "Acea2922982",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Quality-Problems-Cut-US-Demand-for-Venezuelan-Oil.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Venezuela's exports fell 10% in November to 969,000 b/d, a third straight monthly decline.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F20",
-     "claim": "Le Venezuela a rapporté une production de 1,22 million de barils par jour à l'OPEP pour octobre et a abaissé son objectif de fin d'année à 1,3 million de barils par jour.",
-     "quote": "Venezuela reported output of 1.22 million b/d to OPEC for October. It has lowered its year-end target to 1.3 million b/d",
-     "article_id": "Acea2922982",
-     "entities": [
-      "Venezuela",
-      "OPEP"
-     ],
-     "site_id": null,
-     "country_iso": "862",
-     "modules": [
-      "offre"
-     ],
-     "numbers": [
-      "1.22",
-      "1.22e+06",
-      "1.3",
-      "1.3e+06"
-     ],
-     "evidence": [
-      {
-       "article_id": "Acea2922982",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Quality-Problems-Cut-US-Demand-for-Venezuelan-Oil.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Venezuela reported output of 1.22 million b/d to OPEC for October. It has lowered its year-end target to 1.3 million b/d",
+       "article_id": "A9e5086861d",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "The remaining crude oil is then shipped on the Trans‑Alaska Pipeline System (TAPS) south to the Fairbanks refinery, with the remainder flowing south to Valdez, where crude oil is processed by the Petr",
        "match_score": 100.0
       }
      ],
@@ -629,46 +139,77 @@
      "reject_reason": null
     }
    ],
-   "brief": true,
+   "brief": false,
    "summary": {
-    "event_id": "E-840-venezuela",
-    "title": "Des problèmes de qualité, incluant un excès d'eau et de sédiments, diminuent la…",
+    "event_id": "E-840-alaska",
+    "title": "Alaska : approvisionnement et demande de carburants",
     "bullets": [
-     "Des problèmes de qualité, incluant un excès d'eau et de sédiments, diminuent la demande des raffineurs américains pour le brut vénézuélien. [F17]",
-     "La décote du brut lourd Western Canadian Select par rapport au brut américain s'est réduite à 13,15 dollars le baril fin novembre. [F18]",
-     "Les exportations pétrolières du Venezuela ont reculé de 10 % en novembre à 969 000 barils par jour, marquant un troisième mois consécutif de baisse. [F19]",
-     "Le Venezuela a rapporté une production de 1,22 million de barils par jour à l'OPEP pour octobre et a abaissé son objectif de fin d'année à 1,3 million de barils par jour. [F20]"
+     "L'approvisionnement en carburants de transport en Alaska provient principalement de raffineries situées dans l'État, selon eia.gov [F1]",
+     "La demande de carburéacteur est élevée en Alaska en raison du besoin de déplacements aériens vers les communautés isolées, selon eia.gov [F2]",
+     "La demande de carburants distillés est soutenue par la production pétrolière, l'extraction de ressources et le transport maritime, selon eia.gov [F3]",
+     "Le pétrole brut du North Slope est transporté via le pipeline Trans‑Alaska vers les raffineries de Fairbanks et Valdez, selon eia.gov [F4]"
     ]
    },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse indisponible : le modèle n'a pas répondu (quota atteint ou réponse invalide).",
+   "analysis": {
+    "event_id": "E-840-alaska",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Hypothèse : La chaîne d'approvisionnement en carburants de transport en Alaska repose principalement sur les raffineries locales qui distribuent les produits via pipeline, rail, camion et navire maritime [F1]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Hypothèse : La demande de carburéacteur est élevée en raison du besoin de desservir les communautés isolées, tandis que la demande de distillats (diesel) est soutenue par la production pétrolière, l'extraction de ressources et le transport maritime [F2][F3]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Hypothèse : Ces dynamiques de demande sont structurelles et se maintiendront à moyen et long terme tant que les infrastructures de transport aérien et maritime restent essentielles en Alaska."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Hypothèse : En cas de perturbation, les stocks de produits raffinés locaux et la capacité de transport maritime pourraient compenser partiellement, mais les alternatives importées sont limitées par la géographie."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix & Risque",
+      "text": "Hypothèse : L'impact direct sur le Brent est limité, mais une hausse de la demande locale de distillats pourrait soutenir légèrement les spreads Brent‑WTI à terme (actuellement 8,61 $/b) [D4] et les cracks 3‑2‑1 (34,37 $/b) [D10]; les raffineurs et les compagnies aériennes opérant en Alaska sont les plus exposés, il faut surveiller le spread Brent‑WTI spot [D3] et le crack 3‑2‑1 [D10]."
+     }
+    ],
+    "impact_direction": "neutre",
+    "horizon": "moyen",
+    "confidence": 0.6
+   },
+   "analysis_withheld_reason": null,
    "computed": [],
    "control": {
-    "event_id": "E-840-venezuela",
-    "passed": false,
-    "issues": [
-     "contrôle critique indisponible",
-     "réponse de l'analyste invalide"
-    ],
+    "event_id": "E-840-alaska",
+    "passed": true,
+    "issues": [],
     "ungrounded_numbers": [],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-10T00:58:30.800175Z"
+    "checked_at": "2026-12-10T13:11:37.218650Z"
    }
   },
   {
    "event": {
     "id": "E-840-pacific-northwest",
     "commodity": "oil",
-    "title": "Les raffineries du PNW produisent plus d’essence, de carburant distillé et de kérosène…",
+    "title": "Capacités et exportations des raffineries du PNW",
     "date": "2026-12-07",
     "site_id": null,
     "country_iso": "840",
     "lat": null,
     "lon": null,
     "fact_ids": [
+     "F5",
      "F6",
-     "F7"
+     "F7",
+     "F8"
     ],
     "modules": [
      "demande",
@@ -679,20 +220,50 @@
    },
    "facts": [
     {
-     "id": "F6",
-     "claim": "Les raffineries du PNW produisent plus d’essence, de carburant distillé et de kérosène que la région ne consomme.",
-     "quote": "PNW refineries produce more gasoline, distillate fuel oil, and jet fuel than the region consumes",
+     "id": "F5",
+     "claim": "Les cinq raffineries du Pacifique Nord-Ouest ont une capacité de distillation atmosphérique totale d'environ 650 000 barils par jour.",
+     "quote": "Combined, their atmospheric distillation capacity totals around 650,000 barrels per calendar day",
      "article_id": "Aab2d462a25",
      "entities": [
       "Pacific Northwest",
-      "PNW",
-      "West Coast"
+      "Washington",
+      "Oregon"
      ],
      "site_id": null,
      "country_iso": "840",
      "modules": [
-      "offre",
-      "demande"
+      "offre"
+     ],
+     "numbers": [
+      "650000",
+      "650"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aab2d462a25",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Combined, their atmospheric distillation capacity totals around 650,000 barrels per calendar day",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F6",
+     "claim": "Les raffineries du PNW produisent plus de carburants que la région ne consomme.",
+     "quote": "PNW refineries produce more gasoline, distillate fuel oil, and jet fuel than the region consumes",
+     "article_id": "Aab2d462a25",
+     "entities": [
+      "Pacific Northwest"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "demande",
+      "offre"
      ],
      "numbers": [],
      "evidence": [
@@ -710,15 +281,44 @@
     },
     {
      "id": "F7",
-     "claim": "Le pipeline Olympic constitue l’épine dorsale de la chaîne d’approvisionnement en carburants de transport du PNW.",
-     "quote": "is the backbone of the Pacific Northwest’s transportation fuel supply chain",
+     "claim": "Le pipeline Olympic, de 400 miles, constitue la principale voie de transport des carburants du PNW vers le sud jusqu’à Portland.",
+     "quote": "The Olympic Pipeline, a 400-mile interstate pipeline system that runs from the Ferndale-Anacortes refinery cluster in northwestern Washington south to Portland, Oregon",
      "article_id": "Aab2d462a25",
      "entities": [
       "Olympic Pipeline",
-      "Puget Sound",
-      "Seattle",
-      "Tacoma",
-      "Portland"
+      "Washington",
+      "Oregon"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "flux"
+     ],
+     "numbers": [
+      "400"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aab2d462a25",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "The Olympic Pipeline, a 400-mile interstate pipeline system that runs from the Ferndale-Anacortes refinery cluster in northwestern Washington south to Portland, Oregon",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Les raffineries du PNW exportent du carburant vers d’autres pays, notamment le Canada et le Mexique.",
+     "quote": "and are exported to other countries",
+     "article_id": "Aab2d462a25",
+     "entities": [
+      "Pacific Northwest",
+      "Canada",
+      "Mexico"
      ],
      "site_id": null,
      "country_iso": "840",
@@ -732,7 +332,402 @@
        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
        "domain": "eia.gov",
        "origin": "eia.gov",
-       "quote": "is the backbone of the Pacific Northwest’s transportation fuel supply chain",
+       "quote": "and are exported to other countries",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-pacific-northwest",
+    "title": "Capacités et exportations des raffineries du PNW",
+    "bullets": [
+     "Les cinq raffineries du Pacifique Nord-Ouest disposent d'une capacité de distillation atmosphérique totale d'environ 650 000 barils par jour [F5]",
+     "Les raffineries du PNW produisent davantage de carburants que la région ne consomme [F6]",
+     "Le pipeline Olympic, long de 400 miles, constitue la principale voie de transport des carburants du PNW vers le sud jusqu’à Portland [F7]",
+     "Les raffineries du PNW exportent du carburant vers d’autres pays, notamment le Canada et le Mexique [F8]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-840-pacific-northwest",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Hypothèse : les cinq raffineries du Pacifique Nord‑Ouest, d’une capacité de distillation atmosphérique totale d’environ 650 000 b/j selon [F5], produisent plus de carburants que la région ne consomme ([F6]) et exportent une partie de leur production vers le Canada et le Mexique ([F8])."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Hypothèse : la capacité excédentaire représente potentiellement plusieurs dizaines de milliers de barils par jour, soit l’équivalent d’une partie des exportations nettes du PNW, dont le principal conduit de transport est le pipeline Olympic de 400 miles ([F7])."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Hypothèse : le surplus de production et les exportations pourraient se poursuivre à moyen terme, sous réserve du maintien en service du pipeline Olympic et de la capacité de raffinage."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Hypothèse : en cas d’interruption du pipeline, les excédents pourraient être stockés dans les stocks commerciaux de brut aux États‑Unis (424,6 Mb selon [D11]) ou redirigés vers d’autres terminaux de transport terrestre ou maritime."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix / Risque",
+      "text": "Hypothèse : le Brent spot à 101,36 $/b ([D1]) et l’écart Brent‑WTI de 17,15 $/b ([D3]) pourraient rester stables tant que l’offre nord‑américaine reste abondante, mais une contrainte du pipeline pourrait pousser le Brent à la hausse et réduire l’écart. Les acteurs exposés sont les raffineurs américains (taux d’utilisation 97,7 % selon [D17]) et les importateurs européens (prix du SP95‑E10 à 1,914 €/L selon [D21]). L’indicateur à surveiller est le spread Brent‑WTI spot ([D3]) ainsi que le spread calendaires Brent‑WTI (8,61 $/b à février 2027 selon [D4])."
+     }
+    ],
+    "impact_direction": "neutre",
+    "horizon": "moyen",
+    "confidence": 0.78
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "control": {
+    "event_id": "E-840-pacific-northwest",
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T13:13:57.514621Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-356-india",
+    "commodity": "oil",
+    "title": "Réduction des frais de transbordement à Kochi",
+    "date": "2026-12-10",
+    "site_id": null,
+    "country_iso": "356",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F9",
+     "F10",
+     "F11",
+     "F12"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "offre",
+     "raffinage"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F9",
+     "claim": "Le port de Kochi a réduit de 80 % les frais de transbordement STS pour attirer les opérations de transshipment.",
+     "quote": "Port Authority of Kochi in southwestern India slashed key port charges for ship-to-ship (STS) transshipment operations at its outer anchorage by 80%",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "Kochi",
+      "India"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "numbers": [
+      "80"
+     ],
+     "evidence": [
+      {
+       "article_id": "A723d7e31b3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Port Authority of Kochi in southwestern India slashed key port charges for ship-to-ship (STS) transshipment operations at its outer anchorage by 80%",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F10",
+     "claim": "Les transferts STS se déplacent vers l’Inde en raison de menaces croissantes dans le Golfe d’Oman.",
+     "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "India",
+      "Gulf of Oman"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "geopolitique",
+      "flux"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A723d7e31b3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "STS transfers have moved toward India as waters in the Gulf of Oman close to the Strait of Hormuz have become crowded and the security situation has deteriorated",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "Au moins cinq pétroliers ont été attaqués dans le Golfe d’Oman, dont trois près de Fujairah.",
+     "quote": "At least five tankers at anchorages in the Gulf of Oman have been attacked over the past week, including at least three vessels off Fujairah",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "Gulf of Oman",
+      "Fujairah"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "geopolitique",
+      "flux"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A723d7e31b3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "At least five tankers at anchorages in the Gulf of Oman have been attacked over the past week, including at least three vessels off Fujairah",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F12",
+     "claim": "Le port vise à attirer le transbordement de pétrole brut, de GNL et de LPG.",
+     "quote": "The massive discount on STS transfer fees and charges at Kochi is aimed at attracting additional traffic and transshipment of crude oil, LNG, and liquefied petroleum gas (LPG)",
+     "article_id": "A723d7e31b3",
+     "entities": [
+      "Kochi",
+      "India"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "offre",
+      "raffinage"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A723d7e31b3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/India-Seeks-to-Become-a-Safe-Haven-for-Gulf-Oil-Transfers.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The massive discount on STS transfer fees and charges at Kochi is aimed at attracting additional traffic and transshipment of crude oil, LNG, and liquefied petroleum gas (LPG)",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-356-india",
+    "title": "Réduction des frais de transbordement à Kochi",
+    "bullets": [
+     "Le port de Kochi aurait réduit de 80 % les frais de transbordement STS pour attirer les opérations de transshipment, selon oilprice.com [F9]",
+     "Les transferts STS se déplaceraient vers l’Inde en raison de menaces croissantes dans le Golfe d’Oman, selon oilprice.com [F10]",
+     "Au moins cinq pétroliers auraient été attaqués dans le Golfe d’Oman, dont trois près de Fujairah, selon oilprice.com [F11]",
+     "Le port viserait à attirer le transbordement de pétrole brut, de GNL et de LPG, selon oilprice.com [F12]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-356-india",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Hypothèse : Le port de Kochi a réduit de 80 % les frais de transbordement STS pour attirer les opérations de transshipment de brut, GNL et LPG [F9][F12]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Hypothèse : La réduction tarifaire vise à capter une partie du trafic STS qui se déplace vers l’Inde en raison des menaces croissantes dans le Golfe d’Oman, où au moins cinq pétroliers ont été attaqués, dont trois près de Fujairah [F10][F11]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Hypothèse : L’effet devrait se manifester à court terme, tant que la situation sécuritaire dans le Golfe persiste."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Hypothèse : Les opérateurs pourraient substituer les routes via le détroit d’Hormuz par le transbordement à Kochi, utilisant la capacité inutilisée du terminal indien."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix & Risque",
+      "text": "Hypothèse : La perception d’un risque accru dans le Golfe pourrait soutenir le Brent, qui se maintient à 101.36 $/b [D1], et élargir le spread Brent‑WTI à 17.15 $/b [D3]; les raffineurs exposés aux spreads et aux cracks (34.37 $/b) devront surveiller le spread Brent‑WTI spot [D3] et le crack 3‑2‑1 [D10]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.7
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "control": {
+    "event_id": "E-356-india",
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T13:15:17.475254Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-156-divers",
+    "commodity": "oil",
+    "title": "La demande mondiale de pétrole brut pourrait chuter de 8 % cette année en Chine.",
+    "date": "2026-12-10",
+    "site_id": null,
+    "country_iso": "156",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F13",
+     "F14",
+     "F15",
+     "F16"
+    ],
+    "modules": [
+     "demande",
+     "flux"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F13",
+     "claim": "La demande mondiale de pétrole brut pourrait chuter de 8 % cette année en Chine.",
+     "quote": "Crude oil demand in the world’s largest importer could drop by 8% this year",
+     "article_id": "A44950fa326",
+     "entities": [
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "demande"
+     ],
+     "numbers": [
+      "8"
+     ],
+     "evidence": [
+      {
+       "article_id": "A44950fa326",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Crude oil demand in the world’s largest importer could drop by 8% this year",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F14",
+     "claim": "La demande de pétrole brut en Chine pourrait atteindre 716 millions de tonnes cette année.",
+     "quote": "Demand for crude oil in the country could drop to 716 million tons this year",
+     "article_id": "A44950fa326",
+     "entities": [
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "demande"
+     ],
+     "numbers": [
+      "716",
+      "7.16e+08"
+     ],
+     "evidence": [
+      {
+       "article_id": "A44950fa326",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Demand for crude oil in the country could drop to 716 million tons this year",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F15",
+     "claim": "Les importations de pétrole brut en Chine ont atteint un pic de neuf mois en novembre.",
+     "quote": "The November crude import volumes hit a nine-month high",
+     "article_id": "A44950fa326",
+     "entities": [
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "flux"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A44950fa326",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The November crude import volumes hit a nine-month high",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F16",
+     "claim": "Les importations de pétrole brut en Chine ont chuté de 40 % en juin après la fermeture du détroit du Hormuz.",
+     "quote": "Yet this rebound in imports of crude followed an annual drop of 40% in June as prices surged following Iran’s closure of the Strait of Hormuz",
+     "article_id": "A44950fa326",
+     "entities": [
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "flux"
+     ],
+     "numbers": [
+      "40"
+     ],
+     "evidence": [
+      {
+       "article_id": "A44950fa326",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Faces-Its-Biggest-Oil-Demand-Slump-on-Record.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Yet this rebound in imports of crude followed an annual drop of 40% in June as prices surged following Iran’s closure of the Strait of Hormuz",
        "match_score": 100.0
       }
      ],
@@ -742,11 +737,13 @@
    ],
    "brief": true,
    "summary": {
-    "event_id": "E-840-pacific-northwest",
-    "title": "Les raffineries du PNW produisent plus d’essence, de carburant distillé et de kérosène…",
+    "event_id": "E-156-divers",
+    "title": "La demande mondiale de pétrole brut pourrait chuter de 8 % cette année en Chine.",
     "bullets": [
-     "Les raffineries du PNW produisent plus d’essence, de carburant distillé et de kérosène que la région ne consomme. [F6]",
-     "Le pipeline Olympic constitue l’épine dorsale de la chaîne d’approvisionnement en carburants de transport du PNW. [F7]"
+     "La demande mondiale de pétrole brut pourrait chuter de 8 % cette année en Chine. [F13]",
+     "La demande de pétrole brut en Chine pourrait atteindre 716 millions de tonnes cette année. [F14]",
+     "Les importations de pétrole brut en Chine ont atteint un pic de neuf mois en novembre. [F15]",
+     "Les importations de pétrole brut en Chine ont chuté de 40 % en juin après la fermeture du détroit du Hormuz. [F16]"
     ]
    },
    "analysis": null,
@@ -762,51 +759,139 @@
   },
   {
    "event": {
-    "id": "E-840-divers",
+    "id": "E-840-convent-refinery",
     "commodity": "oil",
-    "title": "Les stocks de distillats moyens aux États-Unis ont augmenté de 5,9 millions de barils,…",
-    "date": "2026-12-09",
+    "title": "Shell est en négociations pour acquérir une participation majoritaire à la raffinerie…",
+    "date": "2026-12-10",
     "site_id": null,
     "country_iso": "840",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F23"
+     "F17",
+     "F18",
+     "F19",
+     "F20"
     ],
     "modules": [
-     "raffinage",
-     "stocks"
+     "offre",
+     "raffinage"
     ],
     "status": "source_unique"
    },
    "facts": [
     {
-     "id": "F23",
-     "claim": "Les stocks de distillats moyens aux États-Unis ont augmenté de 5,9 millions de barils, se situant 5 % sous la moyenne quinquennale.",
-     "quote": "For middle distillates, inventories grew by 5.9 million barrels with production decreasing to an average of 5.5 million barrels daily.",
-     "article_id": "A4aeadd2fc6",
+     "id": "F17",
+     "claim": "Shell est en négociations pour acquérir une participation majoritaire à la raffinerie Convent en Louisiane afin de la relancer.",
+     "quote": "Shell is in talks with potential buyers of a majority stake in the Convent refinery in Louisiana with a view to restarting the idled site",
+     "article_id": "A613b2f9ff5",
      "entities": [
-      "États-Unis"
+      "Shell",
+      "Convent refinery"
      ],
      "site_id": null,
      "country_iso": "840",
      "modules": [
-      "stocks",
+      "offre",
+      "raffinage"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A613b2f9ff5",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Shell-Eyes-Revival-of-Idled-Louisiana-Oil-Refinery.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Shell is in talks with potential buyers of a majority stake in the Convent refinery in Louisiana with a view to restarting the idled site",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F18",
+     "claim": "La capacité de la raffinerie Convent est de 211 000 barils par jour.",
+     "quote": "The Convent refinery has a capacity of 211,000 barrels daily",
+     "article_id": "A613b2f9ff5",
+     "entities": [
+      "Convent refinery"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
       "raffinage"
      ],
      "numbers": [
-      "5.9",
-      "5.9e+06",
-      "5.5",
-      "5.5e+06"
+      "211000",
+      "211"
      ],
      "evidence": [
       {
-       "article_id": "A4aeadd2fc6",
-       "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Inventories-Climb-Again.html",
+       "article_id": "A613b2f9ff5",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Shell-Eyes-Revival-of-Idled-Louisiana-Oil-Refinery.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "For middle distillates, inventories grew by 5.9 million barrels with production decreasing to an average of 5.5 million barrels daily.",
+       "quote": "The Convent refinery has a capacity of 211,000 barrels daily",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F19",
+     "claim": "Le redémarrage de la raffinerie Convent pourrait coûter entre 1 000 000 000 et 1 500 000 000 dollars.",
+     "quote": "The restart of the Convent facility could cost between $1 billion and $1.5 billion",
+     "article_id": "A613b2f9ff5",
+     "entities": [
+      "Convent refinery"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage"
+     ],
+     "numbers": [
+      "1",
+      "1e+09",
+      "1.5",
+      "1.5e+09"
+     ],
+     "evidence": [
+      {
+       "article_id": "A613b2f9ff5",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Shell-Eyes-Revival-of-Idled-Louisiana-Oil-Refinery.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The restart of the Convent facility could cost between $1 billion and $1.5 billion",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F20",
+     "claim": "Au cours d’août, le taux d’utilisation global des raffineries américaines était de 98 %.",
+     "quote": "At the end of August, the total refinery utilization rate across the U.S. was 98%",
+     "article_id": "A613b2f9ff5",
+     "entities": [
+      "U.S. refiners"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [],
+     "numbers": [
+      "98"
+     ],
+     "evidence": [
+      {
+       "article_id": "A613b2f9ff5",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Shell-Eyes-Revival-of-Idled-Louisiana-Oil-Refinery.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "At the end of August, the total refinery utilization rate across the U.S. was 98%",
        "match_score": 100.0
       }
      ],
@@ -816,10 +901,470 @@
    ],
    "brief": true,
    "summary": {
-    "event_id": "E-840-divers",
-    "title": "Les stocks de distillats moyens aux États-Unis ont augmenté de 5,9 millions de barils,…",
+    "event_id": "E-840-convent-refinery",
+    "title": "Shell est en négociations pour acquérir une participation majoritaire à la raffinerie…",
     "bullets": [
-     "Les stocks de distillats moyens aux États-Unis ont augmenté de 5,9 millions de barils, se situant 5 % sous la moyenne quinquennale. [F23]"
+     "Shell est en négociations pour acquérir une participation majoritaire à la raffinerie Convent en Louisiane afin de la relancer. [F17]",
+     "La capacité de la raffinerie Convent est de 211 000 barils par jour. [F18]",
+     "Le redémarrage de la raffinerie Convent pourrait coûter entre 1 000 000 000 et 1 500 000 000 dollars. [F19]",
+     "Au cours d’août, le taux d’utilisation global des raffineries américaines était de 98 %. [F20]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-156-middle-east-conflict",
+    "commodity": "oil",
+    "title": "Les importations de pétrole brut de la Chine en novembre ont augmenté de 24 % par…",
+    "date": "2026-12-10",
+    "site_id": null,
+    "country_iso": "156",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F25",
+     "F26",
+     "F27",
+     "F28"
+    ],
+    "modules": [
+     "demande",
+     "geopolitique",
+     "offre",
+     "prix",
+     "raffinage",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F25",
+     "claim": "Les importations de pétrole brut de la Chine en novembre ont augmenté de 24 % par rapport à octobre, atteignant 50,31 millions de tonnes.",
+     "quote": "China imported in November the highest volumes of crude oil since the start of the Middle East conflict, which disrupted flows through the Strait of Hormuz. Lower oil prices at the time when the shipments for November were arranged, most probably in August, and the rebound in oil exports through the Strait of Hormuz since late summer pushed Chinese crude oil imports in November up by 24% from October to 50.31 million tons",
+     "article_id": "A4ee8710e3e",
+     "entities": [
+      "China",
+      "Middle East conflict",
+      "Strait of Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "offre",
+      "demande",
+      "prix"
+     ],
+     "numbers": [
+      "24",
+      "50.31",
+      "5.031e+07"
+     ],
+     "evidence": [
+      {
+       "article_id": "A4ee8710e3e",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "China imported in November the highest volumes of crude oil since the start of the Middle East conflict, which disrupted flows through the Strait of Hormuz. Lower oil prices at the time when the shipm",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F26",
+     "claim": "Les stocks de pétrole brut de la Chine ont rebondi à 1,146 milliards de barils en fin novembre, après une baisse à 1,119 milliards en octobre.",
+     "quote": "China’s estimated crude stocks hit a low of about 1.119 billion barrels in mid-October. They have since risen to 1.146 billion barrels in the week of 30 November, a gain of about 27 million barrels",
+     "article_id": "A4ee8710e3e",
+     "entities": [
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "stocks",
+      "offre"
+     ],
+     "numbers": [
+      "1.119",
+      "1.119e+09",
+      "1.146",
+      "1.146e+09",
+      "30",
+      "27",
+      "2.7e+07"
+     ],
+     "evidence": [
+      {
+       "article_id": "A4ee8710e3e",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "China’s estimated crude stocks hit a low of about 1.119 billion barrels in mid-October. They have since risen to 1.146 billion barrels in the week of 30 November, a gain of about 27 million barrels",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F27",
+     "claim": "Depuis le début de la crise au Moyen-Orient, la Chine est devenue l’acheteur de demande swing sur le marché mondial du pétrole.",
+     "quote": "China has become the swing demand buyer on the global oil market since the beginning of the Middle East crisis in February.",
+     "article_id": "A4ee8710e3e",
+     "entities": [
+      "China",
+      "Middle East crisis"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "demande",
+      "geopolitique"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A4ee8710e3e",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "China has become the swing demand buyer on the global oil market since the beginning of the Middle East crisis in February.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F28",
+     "claim": "Les taux de fonctionnement des raffineries chinoises ont augmenté, mais l’offre dépasse toujours la demande, entraînant un stock supplémentaire non visible par satellite.",
+     "quote": "Refinery runs rose, but supply still outpaces demand, suggesting that “a large part of the imports went into storage that satellites do not see, such as underground storage, so the visible stock build probably understates the real build,”",
+     "article_id": "A4ee8710e3e",
+     "entities": [
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "raffinage",
+      "stocks"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A4ee8710e3e",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Chinas-Crude-Buying-Spree-May-Be-Short-Lived.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Refinery runs rose, but supply still outpaces demand, suggesting that “a large part of the imports went into storage that satellites do not see, such as underground storage, so the visible stock build",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-156-middle-east-conflict",
+    "title": "Les importations de pétrole brut de la Chine en novembre ont augmenté de 24 % par…",
+    "bullets": [
+     "Les importations de pétrole brut de la Chine en novembre ont augmenté de 24 % par rapport à octobre, atteignant 50,31 millions de tonnes. [F25]",
+     "Les stocks de pétrole brut de la Chine ont rebondi à 1,146 milliards de barils en fin novembre, après une baisse à 1,119 milliards en octobre. [F26]",
+     "Depuis le début de la crise au Moyen-Orient, la Chine est devenue l’acheteur de demande swing sur le marché mondial du pétrole. [F27]",
+     "Les taux de fonctionnement des raffineries chinoises ont augmenté, mais l’offre dépasse toujours la demande, entraînant un stock supplémentaire non visible par satellite. [F28]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-iran",
+    "commodity": "oil",
+    "title": "Les États‑Unis cherchent l’aide des traders de matières premières pour augmenter…",
+    "date": "2026-12-09",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F29",
+     "F30",
+     "F31",
+     "F32"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "politique"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F29",
+     "claim": "Les États‑Unis cherchent l’aide des traders de matières premières pour augmenter l’écoulement du pétrole brut du Moyen‑Orient.",
+     "quote": "The United States is reportedly seeking help from commodity traders to boost the outflow of crude from the Middle East",
+     "article_id": "A02d8782422",
+     "entities": [
+      "United States"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "flux",
+      "politique"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A02d8782422",
+       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The United States is reportedly seeking help from commodity traders to boost the outflow of crude from the Middle East",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F30",
+     "claim": "Les attaques de tankers dans le détroit d’Hormuz continuent de perturber les exportations de pétrole iranien.",
+     "quote": "Iran has intensified its attacks on tankers traversing the Strait of Hormuz",
+     "article_id": "A02d8782422",
+     "entities": [
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A02d8782422",
+       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Iran has intensified its attacks on tankers traversing the Strait of Hormuz",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F31",
+     "claim": "Les flux de pétrole brut sortant d’Hormuz restent proches des niveaux pré‑guerre mais ne sont pas constants.",
+     "quote": "oil flows close to pre-war levels",
+     "article_id": "A02d8782422",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A02d8782422",
+       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "oil flows close to pre-war levels",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F32",
+     "claim": "Les tarifs de fret pour les pétroliers restent élevés et il y a une pénurie de navires à cause des transferts entre navires.",
+     "quote": "Freight rates for tankers are off their October highs but are still much higher than they were before the war began",
+     "article_id": "A02d8782422",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A02d8782422",
+       "url": "https://oilprice.com/Energy/Crude-Oil/US-Turns-to-Oil-Traders-to-Keep-Middle-East-Crude-Flowing.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Freight rates for tankers are off their October highs but are still much higher than they were before the war began",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-840-iran",
+    "title": "Les États‑Unis cherchent l’aide des traders de matières premières pour augmenter…",
+    "bullets": [
+     "Les États‑Unis cherchent l’aide des traders de matières premières pour augmenter l’écoulement du pétrole brut du Moyen‑Orient. [F29]",
+     "Les attaques de tankers dans le détroit d’Hormuz continuent de perturber les exportations de pétrole iranien. [F30]",
+     "Les flux de pétrole brut sortant d’Hormuz restent proches des niveaux pré‑guerre mais ne sont pas constants. [F31]",
+     "Les tarifs de fret pour les pétroliers restent élevés et il y a une pénurie de navires à cause des transferts entre navires. [F32]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-xx-west-texas-intermediate",
+    "commodity": "oil",
+    "title": "Les prix du pétrole brut ont chuté, avec Brent à 89,88 $ le baril et WTI à 82 $ le baril.",
+    "date": "2026-12-10",
+    "site_id": null,
+    "country_iso": null,
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F21",
+     "F22",
+     "F23"
+    ],
+    "modules": [
+     "offre",
+     "prix",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F21",
+     "claim": "Les prix du pétrole brut ont chuté, avec Brent à 89,88 $ le baril et WTI à 82 $ le baril.",
+     "quote": "Brent crude was trading at $89.88 per barrel, and West Texas Intermediate was changing hands for $82 per barrel",
+     "article_id": "A5cb68ba7ec",
+     "entities": [
+      "Brent",
+      "West Texas Intermediate"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "numbers": [
+      "89.88",
+      "82"
+     ],
+     "evidence": [
+      {
+       "article_id": "A5cb68ba7ec",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Glut-Fears-Overshadow-Middle-East-Tensions.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Brent crude was trading at $89.88 per barrel, and West Texas Intermediate was changing hands for $82 per barrel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F22",
+     "claim": "Les inquiétudes d'un excès de production (glut) continuent de peser sur les prix.",
+     "quote": "Expectations of an oil glut continue to weigh on prices",
+     "article_id": "A5cb68ba7ec",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5cb68ba7ec",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Glut-Fears-Overshadow-Middle-East-Tensions.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Expectations of an oil glut continue to weigh on prices",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F23",
+     "claim": "Les données d'inventaire restent faibles, ce qui limite la hausse des prix.",
+     "quote": "inventory data remains soft",
+     "article_id": "A5cb68ba7ec",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "stocks"
+     ],
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5cb68ba7ec",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Glut-Fears-Overshadow-Middle-East-Tensions.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "inventory data remains soft",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-xx-west-texas-intermediate",
+    "title": "Les prix du pétrole brut ont chuté, avec Brent à 89,88 $ le baril et WTI à 82 $ le baril.",
+    "bullets": [
+     "Les prix du pétrole brut ont chuté, avec Brent à 89,88 $ le baril et WTI à 82 $ le baril. [F21]",
+     "Les inquiétudes d'un excès de production (glut) continuent de peser sur les prix. [F22]",
+     "Les données d'inventaire restent faibles, ce qui limite la hausse des prix. [F23]"
     ]
    },
    "analysis": null,
@@ -883,7 +1428,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 82.21,
+   "value": 82.42,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -892,7 +1437,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 4.46,
+   "value": 4.49,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -901,7 +1446,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 90.03,
+   "value": 90.19,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -910,7 +1455,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 7.63,
+   "value": 7.82,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -918,8 +1463,8 @@
   },
   {
    "id": "D10",
-   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 9 décembre 2026",
-   "value": 34.93,
+   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
+   "value": 34.37,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1000,7 +1545,7 @@
   {
    "id": "D19",
    "label": "Prix moyen du Gazole en France (10 décembre 2026)",
-   "value": 2.026,
+   "value": 2.02,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1018,7 +1563,7 @@
   {
    "id": "D21",
    "label": "Prix moyen du SP95-E10 en France (10 décembre 2026)",
-   "value": 1.915,
+   "value": 1.914,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1036,7 +1581,7 @@
   {
    "id": "D23",
    "label": "Prix moyen du SP95 en France (10 décembre 2026)",
-   "value": 1.983,
+   "value": 1.982,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1054,7 +1599,7 @@
   {
    "id": "D25",
    "label": "Prix moyen du SP98 en France (10 décembre 2026)",
-   "value": 2.018,
+   "value": 2.017,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
