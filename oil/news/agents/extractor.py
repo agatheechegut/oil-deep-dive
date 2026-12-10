@@ -19,8 +19,12 @@ Règles strictes :
 - N'ajoute aucune information absente de l'article, aucun chiffre calculé.
 - `modules` = 1 à 3 clés parmi la liste fournie.
 - `country_iso` = code ISO numérique à 3 chiffres du pays concerné, sinon null.
+- `impact` = effet du fait sur le marché pétrolier dans les jours qui viennent :
+  3 = direct (attaque, panne ou fermeture, décision de l'OPEP+, sanction, surprise sur les stocks, mouvement de prix) ;
+  2 = notable (flux commerciaux, données publiées, contrat, acquisition d'un actif) ;
+  1 = faible ; 0 = contexte ou article explicatif sans nouvelle.
 - Si l'article ne concerne pas le marché pétrolier : {"facts": []}.
-Format : {"facts":[{"claim":str,"quote":str,"entities":[str],"modules":[str],"country_iso":str|null}]}"""
+Format : {"facts":[{"claim":str,"quote":str,"entities":[str],"modules":[str],"country_iso":str|null,"impact":int}]}"""
 
 
 class _RawFact(BaseModel):
@@ -29,6 +33,7 @@ class _RawFact(BaseModel):
     entities: list[str] = []
     modules: list[str] = []
     country_iso: str | None = None
+    impact: int = 1
 
 
 class _Out(BaseModel):
@@ -47,5 +52,6 @@ def extract(llm: LLM, article: Article, modules: dict[str, str], start_idx: int)
         mods = [m for m in rf.modules if m in modules][:3]
         facts.append(Fact(id=f"F{start_idx + i}", claim=rf.claim, quote=rf.quote, article_id=article.id,
                           entities=rf.entities, modules=mods, country_iso=rf.country_iso,
+                          impact=max(0, min(3, rf.impact)),
                           numbers=[f"{n:g}" for n in extract_numbers(rf.quote)]))
     return facts
