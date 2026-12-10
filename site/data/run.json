@@ -1,0 +1,59 @@
+{
+ "updated": "2026-12-09T23:54:25+00:00",
+ "mode": "live",
+ "sources_en_erreur": 1,
+ "news": {
+  "updated": "2026-12-09T23:54:25+00:00",
+  "offline": false,
+  "trace": [
+   {
+    "agent": "collecteur",
+    "out": 12
+   },
+   {
+    "agent": "extracteur",
+    "out": 60
+   },
+   {
+    "agent": "verificateur",
+    "confirmes": 1,
+    "source_unique": 56,
+    "rejetes": 3
+   },
+   {
+    "agent": "resumeur+analyste",
+    "evenements": 9,
+    "analyses": 5,
+    "breves": 4
+   },
+   {
+    "agent": "controleur",
+    "analyses_validees": 0
+   }
+  ],
+  "llm_calls": {
+   "groq": 48,
+   "gemini": 7
+  },
+  "rejected": [
+   {
+    "id": "F29",
+    "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Inventories-Climb-Again.html",
+    "claim": "L’offre totale de produits, indicateur de la demande de pétrole aux États‑Unis, a atteint en moyenne 20,7 millions de barils par jour, +1,4 % sur un an.",
+    "reason": "chiffres absents de la citation : [1.4]"
+   },
+   {
+    "id": "F35",
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Group-Plans-68-Billion-Expansion-in-Africa.html",
+    "claim": "More than two‑thirds of the $68 billion investment will be allocated to oil refining projects",
+    "reason": "chiffres absents de la citation : [68.0]"
+   },
+   {
+    "id": "F45",
+    "url": "https://www.rigzone.com/news/what_would_an_oil_market_without_opec_mean-09-dec-2026-185272-article/?rss=true",
+    "claim": "L'absence de capacité excédentaire d'OPEC aurait entraîné une perte de 185 milliards de dollars du PIB mondial en 2011.",
+    "reason": "citation introuvable dans la source (score 66)"
+   }
+  ]
+ }
+}
