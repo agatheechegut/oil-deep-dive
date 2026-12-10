@@ -79,8 +79,9 @@ PRESETS = {
         "key_env": "GROQ_API_KEY",
         "models": {"default": "openai/gpt-oss-120b", "extractor": "openai/gpt-oss-20b",
                    "verifier": "qwen/qwen3.8-27b"},
-        # gpt-oss raisonne avant de répondre : ces tokens comptent dans le quota. Effort bas.
-        "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "low"},
+        # gpt-oss raisonne avant de répondre : ces tokens comptent dans le quota. Effort bas pour
+        # l'extraction ; moyen pour le résumé, l'analyse et le contrôle, où le raisonnement compte.
+        "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "medium", "max_tokens": 3500},
                   "openai/gpt-oss-20b": {"reasoning_effort": "low"}},
         "min_interval": 20.0,
     },
