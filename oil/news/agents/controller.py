@@ -8,9 +8,12 @@ En cas d'échec : une révision est demandée à l'agent fautif, puis l'élémen
 """
 from __future__ import annotations
 
-from pydantic import BaseModel
+import re
 
-from ..checks import numbers_grounded, refs_in, unknown_refs
+from pydantic import BaseModel
+from rapidfuzz import fuzz
+
+from ..checks import looks_english, normalize, numbers_grounded, refs_in, sentences, unknown_refs
 from ..llm import LLM, ask
 from ..models import Analysis, ControlReport, Fact, Status, Summary
 
@@ -33,7 +36,7 @@ Classe ce que tu relèves en deux listes.
 "remarques" : tout le reste (précision possible, nuance utile, formulation). Elles ne bloquent pas la publication.
 Une précision possible, une nuance ou une formulation améliorable est une remarque. Ne relève ni le style
 ni la longueur, ni l'écriture des nombres.
-Écris chaque point en une phrase qui cite le passage visé.
+Écris chaque point en français, en une phrase qui cite entre « » le passage visé, recopié mot pour mot.
 Format : {"erreurs": [str], "remarques": [str]}  (listes vides si rien à signaler)"""
 
 
@@ -59,7 +62,9 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
         rep.unknown_refs += unknown_refs(t, known_refs)
         rep.unknown_refs += [r for r in rejected if f"[{r}]" in t]
     if summary and any(not b.rstrip().endswith("]") for b in summary.bullets):
-        rep.issues.append("une puce du résumé n'est pas sourcée")
+        rep.issues.append(UNSOURCED)
+    if analysis and looks_english(" ".join(s.text for s in analysis.sections)):
+        rep.issues.append(ENGLISH)
 
     fl = "\n".join(f"[{f.id}] ({f.status.value}) {f.claim}" for f in facts if f.status != Status.REJECTED)
     body = "\n".join(texts)
@@ -68,7 +73,7 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
     critic = ask(llm, "controller", SYSTEM,
                  f"KEY: {event_id}\nFaits :\n{fl}\n\nDonnées et calculs :\n{dl}\n\nTexte à contrôler :\n{body}", _Critic)
     if critic is None:
-        rep.issues.append("contrôle critique indisponible")
+        rep.issues.append(UNAVAILABLE)
     else:
         rep.issues += critic.erreurs + critic.issues
         rep.notes += critic.remarques
@@ -78,6 +83,77 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
     rep.passed = not (rep.ungrounded_numbers or rep.unknown_refs or rep.issues)
     rep.needs_human_review = True  # toujours : c'est ton nom sur l'analyse
     return rep
+
+
+UNSOURCED = "une puce du résumé n'est pas sourcée"
+ENGLISH = "analyse rédigée en anglais : elle doit être en français"
+UNAVAILABLE = "contrôle critique indisponible"
+_QUOTED = re.compile(r"«\s*(.+?)\s*»|“(.+?)”|\"(.+?)\"")
+_REQUIRED = {"quoi"}
+
+
+def _clean(s: str) -> str:
+    return normalize(re.sub(r"\[[FDC]\d+\]", " ", s))
+
+
+def prune(rep: ControlReport, summary: Summary | None, analysis: Analysis | None,
+          allowed_numbers: set[float], known_refs: set[str]) -> bool:
+    """Retire les phrases fautives plutôt que toute l'analyse.
+
+    Une erreur du relecteur doit citer son passage entre « » : la phrase qui le contient est retirée.
+    Les phrases avec un chiffre sans source, une référence inconnue ou un calcul refusé sont retirées par code.
+    L'analyse n'est publiée que si toutes les erreurs ont été localisées, et s'il en reste l'essentiel.
+    Une erreur introuvable, un texte en anglais ou un contrôle indisponible : l'analyse reste retirée."""
+    if not analysis or not summary:
+        return False
+    removed, unresolved = [], []
+
+    def drop(pred) -> bool:
+        hit = False
+        for sec in analysis.sections:
+            keep = []
+            for s in sentences(sec.text):
+                if pred(s):
+                    removed.append(s)
+                    hit = True
+                else:
+                    keep.append(s)
+            sec.text = " ".join(keep)
+        kept_b = [b for b in summary.bullets if not pred(b)]
+        if len(kept_b) != len(summary.bullets):
+            removed.extend(b for b in summary.bullets if pred(b))
+            summary.bullets, hit = kept_b, True
+        return hit
+
+    for issue in rep.issues:
+        if issue == UNSOURCED:
+            summary.bullets = [b for b in summary.bullets if b.rstrip().endswith("]")]
+            continue
+        if issue in (ENGLISH, UNAVAILABLE):
+            unresolved.append(issue)
+            continue
+        if re.match(r"C\d+ rejeté", issue):          # calcul refusé : sa phrase garde un {Cx} non remplacé
+            continue
+        quotes = [g for m in _QUOTED.finditer(issue) for g in m.groups() if g and len(g.strip()) >= 15]
+        found = False
+        for q in quotes:
+            cq = _clean(q)
+            found |= drop(lambda s, cq=cq: len(_clean(s)) > 0 and fuzz.partial_ratio(cq, _clean(s)) >= 90)
+        if not found:
+            unresolved.append(issue)
+    drop(lambda s: "{C" in s)
+    drop(lambda s: bool(numbers_grounded(s, allowed_numbers) or unknown_refs(s, known_refs)))
+    analysis.sections = [s for s in analysis.sections if s.text.strip()]
+    keys = {s.key for s in analysis.sections}
+    if unresolved or not _REQUIRED <= keys or len(analysis.sections) < 3 or not summary.bullets:
+        rep.issues = unresolved or rep.issues
+        rep.passed = False
+        return False
+    rep.notes = [f"corrigé : {i}" for i in rep.issues] + rep.notes
+    rep.issues, rep.ungrounded_numbers, rep.unknown_refs = [], [], []
+    rep.pruned = removed
+    rep.passed = True
+    return True
 
 
 def feedback_text(rep: ControlReport) -> str:
