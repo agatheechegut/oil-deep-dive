@@ -43,3 +43,19 @@ def test_french_decimals_and_scaled_numbers():
     assert numbers_grounded("soit 1 400 000 b/j", {1.4, 1.4e6}) == []
     assert numbers_grounded("une baisse de 2,5 millions de barils", {2.5}) == []
     assert numbers_grounded("une perte de 900 000 b/j", allowed) == [900000.0]
+
+
+def test_scale_word_follows_the_quote():
+    from oil.news.checks import fix_scale_words
+    q = "China's apparent oil demand fell to 716 million tons, and capacity will drop to 920 million tons a year"
+    c = "La demande chinoise est tombée à 716 milliards de tonnes ; la capacité baissera à 920 milliards de tonnes par an."
+    assert fix_scale_words(c, q) == ("La demande chinoise est tombée à 716 millions de tonnes ; "
+                                     "la capacité baissera à 920 millions de tonnes par an.")
+    assert fix_scale_words("1,4 milliard de barils", "1.4 billion barrels") == "1,4 milliard de barils"
+    assert fix_scale_words("716 Mt", "716 million tons") == "716 Mt"
+
+
+def test_published_text_uses_french_decimals():
+    from oil.news.checks import fr_decimals
+    assert fr_decimals("Brent − WTI à 17.15 $/b [D3], Brent à 101.36.") == "Brent − WTI à 17,15 $/b [D3], Brent à 101,36."
+    assert fr_decimals("crack 3-2-1, version 1.2.3, déjà 17,15") == "crack 3-2-1, version 1.2.3, déjà 17,15"
