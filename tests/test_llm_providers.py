@@ -154,3 +154,25 @@ def test_daily_quota_on_one_model_keeps_the_others(monkeypatch):
     llm = FallbackLLM([p])
     assert ask(llm, "verifier", "s", "u", Out).ok and "qwen" in p.dead_models and not p.exhausted
     assert ask(llm, "extractor", "s", "u", Out).ok
+
+
+def test_request_too_large_shrinks_the_answer_budget(monkeypatch):
+    slept = []
+    monkeypatch.setattr(L.time, "sleep", lambda s: slept.append(s))
+    budgets = []
+    def h(r):
+        b = json.loads(r.content); budgets.append(b["max_tokens"])
+        if b["max_tokens"] > 3000:
+            return httpx.Response(429, headers={"retry-after": "2"}, text=(
+                "Request too large for model `qwen` in organization `org_secret123` service tier `on_demand` "
+                "on tokens per minute (TPM): Limit 6000, Requested 6900, please reduce your message size"))
+        return answer('{"ok": true}')
+    client = httpx.Client(transport=httpx.MockTransport(h))
+    p = OpenAICompatLLM("groq", "https://groq.test/v1/chat/completions", "k", {"default": "qwen"}, min_interval=0,
+                        client=client, extra={"qwen": {"max_tokens": 4000}})
+    assert p.complete_json("x", "s", "u") == '{"ok": true}'
+    assert budgets == [4000, 2800] and not slept                 # réduit tout de suite, sans attendre
+
+
+def test_account_id_never_reaches_the_public_log():
+    assert "org_secret" not in L._scrub("Rate limit in organization `org_secret123` service tier")
