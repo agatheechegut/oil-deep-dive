@@ -48,6 +48,34 @@ def test_ice_csv_keeps_futures_only_rows():
     assert [(r["date"], r["oi"]) for r in out["brent"]] == [("2026-11-03", 100)]
 
 
+def test_ice_retries_when_served_html(monkeypatch):
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+
+    class R:
+        def __init__(self, text, ct):
+            self.text, self.status_code, self.headers = text, 200, {"content-type": ct}
+
+    class Client:
+        def __init__(self):
+            self.n = 0
+
+        def get(self, url):
+            self.n += 1
+            if self.n == 1:
+                return R("<html>Access denied</html>", "text/html; charset=utf-8")
+            return R("Market_and_Exchange_Names,As_of_Date_Form_MM/DD/YYYY\n", "text/csv")
+
+    text, why = cot._get_csv(Client(), "u")
+    assert text and text.startswith("Market_and_Exchange_Names")
+
+    class Blocked(Client):
+        def get(self, url):
+            return R("<html>Access denied</html>", "text/html")
+    text, why = cot._get_csv(Blocked(), "u")
+    assert text is None and why == "HTTP 200, text/html"
+
+
 # --- calculs -------------------------------------------------------------------------------
 def test_positions_net_and_percentile():
     rows = [{"date": f"2026-0{i}-01", "oi": 1000, "mm_long": 100 + 10 * i, "mm_short": 50,
