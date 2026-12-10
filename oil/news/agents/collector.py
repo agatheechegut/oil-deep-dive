@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -84,6 +85,25 @@ def gdelt_candidates(ncfg: dict, days: int) -> list[dict]:
     return out
 
 
+_STOP = {"oil", "crude", "prices", "price", "brent", "says", "said", "after", "amid", "with", "from", "will",
+         "that", "this", "their", "over", "into", "more", "than", "as", "about", "could", "would", "market",
+         "markets", "barrel", "barrels", "week", "year", "new"}
+
+
+def _words(title: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) >= 4 and w not in _STOP}
+
+
+def by_coverage(cands: list[dict], groups: dict) -> list[dict]:
+    """Les histoires reprises par plusieurs médias passent en premier : elles comptent pour le marché,
+    et une seconde origine pourra confirmer leurs faits. À égalité, l'ordre d'origine (le plus récent) reste."""
+    words = [_words(c["title"]) for c in cands]
+    origins = [origin_of(c["link"], groups) for c in cands]
+    cover = [sum(1 for j in range(len(cands)) if j != i and origins[j] != origins[i] and len(words[i] & words[j]) >= 2)
+             for i in range(len(cands))]
+    return [cands[i] for i in sorted(range(len(cands)), key=lambda i: -cover[i])]
+
+
 def collect(cfg: dict, cache_dir: Path, days: int = 4, limit: int = 60) -> list[Article]:
     import feedparser
 
@@ -106,7 +126,7 @@ def collect(cfg: dict, cache_dir: Path, days: int = 4, limit: int = 60) -> list[
                             title=title, published=pub, feed=feed_name))
         return "retenu"
 
-    for c in gdelt_candidates(cfg, days):   # la requête GDELT cible déjà le pétrole
+    for c in by_coverage(gdelt_candidates(cfg, days), groups):   # la requête GDELT cible déjà le pétrole
         if len(seen) >= max(1, limit // 2):
             break
         consider(c["title"], "", c["link"], c["published"], "GDELT", require_kw=False)
