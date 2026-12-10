@@ -292,7 +292,8 @@ function eventHtml(e, dps) {
     <h3>${esc(e.event.title)}</h3>
     <ul class="bul">${e.summary.bullets.map(b => `<li>${withRefs(b, facts, dps, comp)}</li>`).join('')}</ul>
     ${a ? `<div class="ana"><div class="meta" style="margin-bottom:6px">Analyse : impact ${esc(a.impact_direction)}, ${esc(a.horizon)}, confiance ${nf(a.confidence * 100, 0)} %</div>
-      ${a.sections.map(s => `<h4>${esc(s.title)}</h4><p>${withRefs(s.text, facts, dps, comp)}</p>`).join('')}</div>`
+      ${a.sections.map(s => `<h4>${esc(s.title)}</h4><p>${withRefs(s.text, facts, dps, comp)}</p>`).join('')}
+      ${e.control?.pruned?.length ? `<div class="stamp">${e.control.pruned.length} phrase(s) retirée(s) au contrôle : ${esc(e.control.pruned.join(' / '))}</div>` : ''}</div>`
       : e.analysis_withheld_reason ? `<div class="withheld">${esc(e.analysis_withheld_reason)}</div>` : ''}
     <details class="data"><summary>Faits et sources (${e.facts.length})</summary><ul class="facts">${e.facts.map(f => `<li>${chip(f.status)} <b>${f.id}</b> ${esc(f.claim)}<br>${f.evidence.map(ev => `<q>${esc(ev.quote)}</q> <a href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.domain)}</a>`).join('<br>')}</li>`).join('')}</ul></details></div>`;
 }
