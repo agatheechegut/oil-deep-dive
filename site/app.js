@@ -47,7 +47,7 @@ function bindSeg(root, name, cb) {
 const RANGES = [['6', '6 mois'], ['12', '1 an'], ['36', '3 ans']];
 
 /* ---------- navigation ---------- */
-const VIEWS = ['apercu', 'prix', 'spreads', 'qualites', 'stocks', 'pompe', 'calendrier', 'news', 'methode'];
+const VIEWS = ['apercu', 'prix', 'spreads', 'qualites', 'offre', 'flux', 'stocks', 'pompe', 'positions', 'outils', 'calendrier', 'news', 'methode'];
 const rendered = new Set();
 function route() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'apercu';
@@ -213,8 +213,9 @@ const RENDER = {
   pompe(root) {
     const F = M.pump.fuels, keys = Object.keys(F);
     const COL = {brut: '--s1', aval: '--s2', accise: '--s3', tva: '--s4'};
-    root.innerHTML = `<div class="head"><h1>Du baril au litre</h1><p class="lede">Le prix à la pompe se décompose en quatre blocs. La TVA et l'accise sont fixées par la loi ; le brut se convertit à partir du Brent ; le reste, par différence, rémunère le raffinage, la logistique, la distribution et les biocarburants.</p></div>
-      ${keys.length ? `<div class="card"><div class="bar">${seg('fuel', keys.map(k => [k, F[k].label]), 'gazole')}</div><div id="pump"></div>
+    root.innerHTML = `<div class="head"><h1>Du puits à la pompe</h1><p class="lede">Entre le puits et le réservoir, le pétrole passe par six maillons : production, transport, stockage, marchés, raffinage, distribution. Chacun ajoute un coût ou prend une marge. En bout de chaîne, le prix à la pompe se décompose en quatre blocs : le brut, le raffinage et la distribution, l'accise, la TVA.</p></div>
+      <div id="chain"></div>
+      ${keys.length ? `<div class="card" style="margin-top:16px"><h2>Du baril au litre</h2><div class="sub">La TVA et l'accise sont fixées par la loi ; le brut se convertit à partir du Brent ; le reste, par différence, rémunère le raffinage, la logistique, la distribution et les biocarburants.</div><div class="bar">${seg('fuel', keys.map(k => [k, F[k].label]), 'gazole')}</div><div id="pump"></div>
         <div class="src">Prix moyen des stations : <a href="${SOURCE_URL.carburants}" target="_blank" rel="noopener">flux officiel des prix des carburants</a> (${dayFr(M.pump.date)}). Brent : ${M.pump.brent ? `${fr(M.pump.brent[1])} $/b au ${dayFr(M.pump.brent[0])}` : '—'}. Euro-dollar : ${M.pump.eurusd ? fr(M.pump.eurusd[1], 4) : '—'}. Accise en vigueur depuis le ${dayFr(M.pump.accise_since)} : ${M.pump.tax_sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join(', ')}.</div>
         <div class="src">Le bloc « raffinage, logistique, distribution » est calculé par différence avec le Brent du jour : les stations achètent leur carburant plusieurs jours avant, donc ce bloc absorbe aussi les décalages de prix.${M.dgec?.url ? ` Dernière note de la DGEC : <a href="${esc(M.dgec.url)}" target="_blank" rel="noopener">${dayFr(M.dgec.date)}</a>.` : ''}</div></div>`
       : '<div class="empty">Prix à la pompe indisponibles pour l\'instant.</div>'}`;
@@ -227,6 +228,7 @@ const RENDER = {
         <tr><td></td><td><b>Prix à la pompe</b></td><td class="r"><b>${fr(f.ttc, 3)}</b></td><td class="r">100 %</td><td></td></tr></tbody></table>`;
     };
     if (keys.length) { draw(keys.includes('gazole') ? 'gazole' : keys[0]); bindSeg(root, 'fuel', draw); }
+    V1V.chaine($('#chain'));
   },
 
   calendrier(root) {
@@ -258,11 +260,14 @@ const RENDER = {
           <li>Chaque fait d'une news porte une citation mot pour mot, retrouvée par le code dans la page.</li>
           <li>« Confirmé » exige deux origines indépendantes : une dépêche reprise par trois sites compte pour une.</li>
           <li>Un chiffre de l'analyse doit exister dans un fait ou dans les données ; les calculs sont exécutés par le code.</li>
-          <li>Le résumé est publié avant l'analyse. Une analyse qui échoue au contrôle est retirée.</li></ul></div>
+          <li>Le résumé est publié avant l'analyse. Une analyse qui échoue au contrôle est retirée.</li>
+          <li>Les outils ne calculent qu'à partir des prix du jour et d'hypothèses affichées : une valeur sans source gratuite est marquée « hypothèse ».</li></ul></div>
         <div class="card"><h2>Limites</h2><ul class="hl">
           <li>Platts, Argus, Kpler, Vortexa et Baltic Exchange sont payants : pas de prix physiques évalués, pas de suivi des navires, pas d'indices de fret.</li>
           <li>Yahoo Finance est une source non officielle ; l'EIA fait foi quand les deux divergent.</li>
           <li>Les cracks sur premiers mois et la décomposition du prix à la pompe par différence sont des approximations, signalées là où elles servent.</li>
+          <li>Le bilan offre-demande vient du Short-Term Energy Outlook de l'EIA : les mois récents sont des estimations révisées chaque mois, les suivants des prévisions. JODI et le rapport mensuel de l'OPEP ne publient pas de fichier gratuit exploitable.</li>
+          <li>Les positions (Commitments of Traders) décrivent le mardi précédent ; l'ICE publie ses fichiers avec quelques semaines de retard.</li>
           <li>Les agents peuvent se tromper : chaque analyse reste « à relire ».</li></ul></div>
       </div>
       <div class="card" style="margin-top:16px"><h2>Données citables par les agents</h2><div class="sub">Les agents ne peuvent citer que ces chiffres et les faits vérifiés.</div>
@@ -270,6 +275,9 @@ const RENDER = {
         <tbody>${M.datapoints.map(d => `<tr><td>${esc(d.id)}</td><td>${esc(d.label)}</td><td class="r">${nf(d.value, 2)} ${esc(d.unit)}</td><td><a href="${esc(d.source_url)}" target="_blank" rel="noopener">${esc(d.source_label)}</a>${d.formula ? ` (${esc(d.formula)})` : ''}</td></tr>`).join('')}</tbody></table></div>`;
   },
 };
+
+const V1V = V1.make({tile, src, seg, bindSeg, fr, signed, dayFr, monthFr, lastOf, sinceMonths, RANGES, $, getM: () => M, getN: () => N});
+Object.assign(RENDER, {offre: V1V.offre, flux: V1V.flux, positions: V1V.positions, outils: V1V.outils});
 
 /* ---------- news ---------- */
 const STATUS = {confirme: '✓ Confirmé', source_unique: '◐ Source unique', rejete: '✕ Rejeté', ok: '✓ À jour', partiel: '◐ Partiel', erreur: '✕ Erreur', test: '◐ Données de test'};

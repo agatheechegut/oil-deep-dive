@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
 .spacer{flex:1}
-@media(max-width:700px){.topin{gap:8px}.tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap}}
+@media(max-width:700px){.topin{gap:8px}.tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap;flex:0 0 auto}}
 .theme{border:1px solid var(--line);background:none;border-radius:8px;min-height:36px;padding:0 10px;color:var(--muted)}
 
 .banner{background:var(--accent-bg);color:var(--ink);border-bottom:1px solid var(--line)}
@@ -61,7 +61,7 @@ main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .tile .lab{font-size:13px;color:var(--muted)}
-.tile .val{font:700 26px/1.1 Archivo,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile .val{font:700 26px/1.1 Archivo,sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
 .tile .val.word{font-size:clamp(15px,4.3vw,20px)}
 .tile .val small{font:500 13px Inter,sans-serif;color:var(--muted);margin-left:3px}
 .tile .delta{font-size:13px;margin-top:4px;color:var(--muted)}
@@ -135,3 +135,36 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .cal .d{font-weight:600}
 .cal .exp .n{color:var(--accent);font-weight:600}
 @media(max-width:600px){.cal li{grid-template-columns:1fr}}
+
+/* V1 : barres horizontales classées */
+.hbars{display:grid;gap:6px}
+.hb{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.hb .hl{line-height:1.25}
+.hb .hs{font-size:12px;font-weight:400;color:var(--muted)}
+.hb .ht{height:12px;background:var(--bg);border-radius:4px;overflow:hidden}
+.hb .ht span{display:block;height:100%;border-radius:0 4px 4px 0}
+.hb .hv{text-align:right;font-weight:600;min-width:84px}
+.hb .hv small{font-weight:400;color:var(--muted)}
+.legend .sw.hatch{background-image:repeating-linear-gradient(45deg,transparent 0 3px,var(--panel) 3px 5px)}
+
+/* V1 : chaîne de valeur */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:st}
+@media(max-width:900px){.flow{grid-template-columns:1fr}}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);position:relative}
+.stage .sn{position:absolute;top:10px;right:12px;font:700 13px Archivo,sans-serif;color:var(--muted)}
+.stage h3{margin-bottom:4px}
+.stage p{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.stage ul{list-style:none;margin:0 0 8px;padding:0}
+.stage li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:5px 0;border-top:1px solid var(--line);font-size:13.5px}
+.stage li b small{font-weight:400;color:var(--muted)}
+.stage li em{grid-column:1/-1;font-style:normal;font-size:12px;color:var(--muted)}
+.stage a{font-size:13px}
+
+/* V1 : formulaires des outils */
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px;margin:8px 0 14px}
+.form > span{display:contents}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:38px;width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:0}
+.hyp{display:inline-block;font-size:11px;padding:0 6px;border-radius:999px;border:1px solid currentColor;color:var(--warn);margin-left:4px}
+@media(max-width:600px){.hb{grid-template-columns:1fr auto;row-gap:4px}.hb .ht{grid-column:1/-1;grid-row:2}}
