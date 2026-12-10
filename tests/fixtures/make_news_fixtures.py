@@ -82,7 +82,7 @@ def main():
         {"key": "ampleur", "title": "Ampleur", "text": "Le terminal expédie environ 450 000 b/j [F2], soit {C1} % de sa capacité déclarée [F3] [C1] ; ces deux chiffres viennent d'une seule source chacun."},
         {"key": "duree", "title": "Durée", "text": "Hypothèse : un arrêt de quelques semaines, faute d'information confirmée sur les réparations [F1]."},
         {"key": "substitution", "title": "Substitution", "text": "Hypothèse : les raffineurs asiatiques chercheront d'autres bruts moyens soufrés [F2]."},
-        {"key": "prix_risque", "title": "Prix et risque", "text": "Hypothèse : un arrêt prolongé soutiendrait les bruts moyens soufrés. Indicateurs à suivre : la structure de la courbe du Brent [D7] et le crack 3-2-1 [D8]."}]})
+        {"key": "prix_risque", "title": "Prix et risque", "text": "Hypothèse : un arrêt prolongé soutiendrait les bruts moyens soufrés. Indicateurs à suivre : la structure de la courbe du Brent [D9] et le crack 3-2-1 [D10]."}]})
     write("controller", EVENT, {"issues": []})
     print("fixtures news écrites dans", OUT)
 

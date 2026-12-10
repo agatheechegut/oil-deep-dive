@@ -84,3 +84,12 @@ def test_easter_and_holidays():
 def test_upcoming_converts_new_york_time_to_paris():
     ev = [e for e in calendar.upcoming(date(2026, 12, 7), days=7) if "EIA" in e["name"]]
     assert ev and "16 h 30 à Paris" in ev[0]["time"]
+
+
+def test_brent_wti_same_delivery_month():
+    b = [{"symbol": "BZG27.NYM", "month": "2027-02", "price": 90.0, "date": "2026-12-09"},
+         {"symbol": "BZH27.NYM", "month": "2027-03", "price": 88.0, "date": "2026-12-09"}]
+    w = [{"symbol": "CLF27.NYM", "month": "2027-01", "price": 83.0, "date": "2026-12-09"},
+         {"symbol": "CLG27.NYM", "month": "2027-02", "price": 82.5, "date": "2026-12-09"}]
+    sm = spreads.same_month(b, w)
+    assert (sm["month"], sm["spread"]) == ("2027-02", 7.5)      # février contre février, pas premier mois contre premier mois

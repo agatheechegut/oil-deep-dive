@@ -34,3 +34,12 @@ def test_safe_eval_only_sourced_operands():
         safe_eval("130 / 23000 * 100", {23000.0})        # 130 non sourcé
     with pytest.raises(ValueError):
         safe_eval("__import__('os')", set())
+
+def test_french_decimals_and_scaled_numbers():
+    allowed = {424.6, 3.6, 1.4}
+    assert numbers_grounded("stocks à 424,6 Mb, soit 3,6 Mb sous la moyenne", allowed) == []
+    assert numbers_grounded("stocks à 424,555 Mb", {424.555}) == []           # virgule décimale à la française
+    assert numbers_grounded("exports of 424,555 barrels", {424555.0}) == []    # séparateur de milliers anglais
+    assert numbers_grounded("soit 1 400 000 b/j", {1.4, 1.4e6}) == []
+    assert numbers_grounded("une baisse de 2,5 millions de barils", {2.5}) == []
+    assert numbers_grounded("une perte de 900 000 b/j", allowed) == [900000.0]

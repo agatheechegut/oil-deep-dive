@@ -76,6 +76,16 @@ def _brief(ev: Event, efacts) -> Summary:
     return Summary(event_id=ev.id, title=title, bullets=[f"{f.claim} [{f.id}]" for f in efacts[:5]])
 
 
+def _lead_facts(efacts, n: int = 8):
+    order = {Status.CONFIRMED: 0, Status.SINGLE: 1}
+    return sorted(efacts, key=lambda f: order.get(f.status, 2))[:n]
+
+
+def _data_lines(data, computed) -> list[str]:
+    return ([f"[{d.id}] {d.label} = {d.value:g} {d.unit}" for d in data] +
+            [f"[{c.id}] {c.label} = {c.value:g} {c.unit} (formule : {c.formula})" for c in computed])
+
+
 def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articles: int = 12,
         max_calls: int | None = None, max_events: int = 5, out: Path | None = None) -> dict:
     cfg = config()
@@ -140,19 +150,20 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
 
         # 4. Résumeur → 5. Analyste → 6. Contrôleur (une révision au plus)
         n_analysed += 1
-        summ = summarizer.summarize(llm, ev, efacts)
-        ana, computed, calc_err = analyst.analyse(llm, ev, efacts, data, allowed)
+        lf = _lead_facts(efacts)            # les faits les plus solides : prompts plus courts
+        summ = summarizer.summarize(llm, ev, lf)
+        ana, computed, calc_err = analyst.analyse(llm, ev, lf, data, allowed)
         allowed |= {c.value for c in computed}
         known |= {c.id for c in computed}
-        rep = controller.control(llm, ev.id, summ, ana, efacts, allowed, known)
+        rep = controller.control(llm, ev.id, summ, ana, lf, allowed, known, _data_lines(data, computed))
         rep.issues += calc_err
         if not rep.passed:
             fb = controller.feedback_text(rep)
-            summ = summarizer.summarize(llm, ev, efacts, feedback=fb) or summ
-            ana, computed, calc_err = analyst.analyse(llm, ev, efacts, data, allowed, feedback=fb)
+            summ = summarizer.summarize(llm, ev, lf, feedback=fb) or summ
+            ana, computed, calc_err = analyst.analyse(llm, ev, lf, data, allowed, feedback=fb)
             allowed |= {c.value for c in computed}
             known |= {c.id for c in computed}
-            rep = controller.control(llm, ev.id, summ, ana, efacts, allowed, known)
+            rep = controller.control(llm, ev.id, summ, ana, lf, allowed, known, _data_lines(data, computed))
             rep.issues += calc_err
         brief = summ is None
         if brief:
@@ -179,5 +190,6 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
     else:   # un run vide n'efface jamais les news déjà publiées
         trace.append({"agent": "publication", "note": "aucun nouvel événement : news précédentes conservées"})
     return {"updated": now, "offline": offline, "trace": trace, "llm_calls": getattr(llm, "used", {}),
+            "llm_incidents": getattr(llm, "log", []),
             "rejected": [{"id": f.id, "url": articles[f.article_id].url, "claim": f.claim, "reason": f.reject_reason}
                          for f in facts if f.status == Status.REJECTED]}
