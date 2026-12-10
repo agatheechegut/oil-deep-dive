@@ -33,16 +33,24 @@ Classe ce que tu relèves en deux listes.
   par l'événement ;
 - conclusion de prix qui contredit le raisonnement (par exemple « neutre » face à une menace sur l'offre) ;
 - « substitution » qui n'est pas une alternative au flux touché.
+Question SUBSTITUTION, à trancher à part : la section « substitution » propose-t-elle comme alternative
+quelque chose que les faits décrivent comme perturbé, menacé ou évité, ou qui n'est pas une alternative au
+flux touché ? Si oui : "substitution_ok": false, recopie mot pour mot la phrase fautive dans
+"substitution_passage" et explique en une phrase dans "substitution_raison".
 "remarques" : tout le reste (précision possible, nuance utile, formulation). Elles ne bloquent pas la publication.
 Une précision possible, une nuance ou une formulation améliorable est une remarque. Ne relève ni le style
 ni la longueur, ni l'écriture des nombres.
 Écris chaque point en français, en une phrase qui cite entre « » le passage visé, recopié mot pour mot.
-Format : {"erreurs": [str], "remarques": [str]}  (listes vides si rien à signaler)"""
+Format : {"erreurs": [str], "remarques": [str], "substitution_ok": bool, "substitution_passage": str,
+"substitution_raison": str}  (listes vides si rien à signaler)"""
 
 
 class _Critic(BaseModel):
     erreurs: list[str] = []
     remarques: list[str] = []
+    substitution_ok: bool = True
+    substitution_passage: str = ""
+    substitution_raison: str = ""
     issues: list[str] = []          # ancien format, accepté
 
 
@@ -66,8 +74,13 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
     if analysis and looks_english(" ".join(s.text for s in analysis.sections)):
         rep.issues.append(ENGLISH)
 
+    if analysis:
+        rep.issues += [f"{SUBST_PREFIX}« {s} » : ni fait, ni donnée, ni hypothèse annoncée"
+                       for s in unsupported_substitution(analysis)]
     fl = "\n".join(f"[{f.id}] ({f.status.value}) {f.claim}" for f in facts if f.status != Status.REJECTED)
     body = "\n".join(texts)
+    if analysis and analysis.flux_touche:
+        body = f"Flux touché selon l'analyste : {analysis.flux_touche}\n{body}"
     cited = refs_in(body)
     dl = "\n".join(l for l in (data_lines or []) if l[1:l.index("]")] in cited) or "(aucune)"
     critic = ask(llm, "controller", SYSTEM,
@@ -77,12 +90,34 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
     else:
         rep.issues += critic.erreurs + critic.issues
         rep.notes += critic.remarques
+        if not critic.substitution_ok:
+            q = critic.substitution_passage.strip()
+            rep.issues.append(f"{SUBST_PREFIX}« {q} » : {critic.substitution_raison}" if q
+                              else f"{SUBST_PREFIX}{critic.substitution_raison or 'alternative non valable'}")
 
     rep.ungrounded_numbers = list(dict.fromkeys(rep.ungrounded_numbers))
     rep.unknown_refs = list(dict.fromkeys(rep.unknown_refs))
     rep.passed = not (rep.ungrounded_numbers or rep.unknown_refs or rep.issues)
     rep.needs_human_review = True  # toujours : c'est ton nom sur l'analyse
     return rep
+
+
+SUBST_PREFIX = "substitution invalide : "
+NO_SUBSTITUTE = "Les faits disponibles n'établissent pas d'alternative au flux touché."
+_HYPOTHETICAL = re.compile(r"hypoth[eè]se|pourr(?:ait|aient)|devr(?:ait|aient)|ser(?:ait|aient)|"
+                           r"permettr(?:ait|aient)|compenser(?:ait|aient)|\bsi\b|ne pr[ée]cisent pas|aucun", re.I)
+
+
+def unsupported_substitution(analysis: Analysis) -> list[str]:
+    """Phrases de la section substitution qui affirment une alternative sans fait, sans donnée et sans
+    la présenter comme une hypothèse : c'est là que le modèle invente le plus volontiers."""
+    out = []
+    for sec in analysis.sections:
+        if sec.key != "substitution":
+            continue
+        out += [s for s in sentences(sec.text) if not refs_in(s) and not _HYPOTHETICAL.search(s)
+                and s.strip() != NO_SUBSTITUTE]
+    return out
 
 
 UNSOURCED = "une puce du résumé n'est pas sourcée"
@@ -125,7 +160,11 @@ def prune(rep: ControlReport, summary: Summary | None, analysis: Analysis | None
             summary.bullets, hit = kept_b, True
         return hit
 
+    bad_substitution = False
     for issue in rep.issues:
+        if issue.startswith(SUBST_PREFIX):
+            bad_substitution = True
+            continue
         if issue == UNSOURCED:
             summary.bullets = [b for b in summary.bullets if b.rstrip().endswith("]")]
             continue
@@ -141,6 +180,11 @@ def prune(rep: ControlReport, summary: Summary | None, analysis: Analysis | None
             found |= drop(lambda s, cq=cq: len(_clean(s)) > 0 and fuzz.partial_ratio(cq, _clean(s)) >= 90)
         if not found:
             unresolved.append(issue)
+    if bad_substitution:   # toute la section : une phrase gardée reposerait sur la même prémisse
+        for sec in analysis.sections:
+            if sec.key == "substitution":
+                removed.extend(sentences(sec.text))
+                sec.text = NO_SUBSTITUTE
     drop(lambda s: "{C" in s)
     drop(lambda s: bool(numbers_grounded(s, allowed_numbers) or unknown_refs(s, known_refs)))
     analysis.sections = [s for s in analysis.sections if s.text.strip()]
