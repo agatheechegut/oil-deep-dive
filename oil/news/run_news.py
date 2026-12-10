@@ -72,10 +72,16 @@ def _carry_over(news_path: Path, published: list[dict], today: date) -> list[dic
     except (OSError, ValueError):
         return []
     analysed_now = {p["event"]["id"] for p in published if p.get("analysis")}
+    subjects_now = {k for p in published for f in p.get("facts", [])
+                    for k in (_norm_entity(e) for e in f.get("entities", [])) if len(k) > 3 and k not in _GENERIC_N}
     out = []
     for e in prev.get("events", []):
         d = e.get("event", {}).get("date")
         if not e.get("analysis") or not d or e["event"]["id"] in analysed_now:
+            continue
+        subjects = {k for f in e.get("facts", []) for k in (_norm_entity(x) for x in f.get("entities", []))
+                    if len(k) > 3 and k not in _GENERIC_N}
+        if subjects & subjects_now:      # même sujet que des news du jour : pas de doublon
             continue
         try:
             if (today - date.fromisoformat(d)).days > CARRY_DAYS:
@@ -92,9 +98,33 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:40] or "divers"
 
 
+def _ascii(text: str) -> str:
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower().replace("\u2019", "'")
+
+
+# « Strait of Hormuz », « détroit d'Ormuz » et « Hormuz » désignent le même lieu : on garde le nom propre.
+_ENT_PREFIX = re.compile(r"^(?:the |le |la |les |l'|strait of |straits of |gulf of |port of |bay of |"
+                         r"detroit d'|detroit de |detroit du |golfe d'|golfe de |golfe du |port de |port d'|baie de )+")
+_ENT_SUFFIX = re.compile(r" (?:port|anchorage|strait|region|area|zone)$")
+_ENT_ALIAS = {"ormuz": "hormuz", "hormoz": "hormuz", "fujaira": "fujairah", "emirats arabes unis": "uae",
+              "united arab emirates": "uae", "etats-unis": "us", "united states": "us"}
+_GENERIC_N = {_ascii(g) for g in _GENERIC}
+
+
+def _norm_entity(e: str) -> str:
+    t = re.sub(r"\s+", " ", _ascii(e)).strip(" .,'\"")
+    t = _ENT_SUFFIX.sub("", _ENT_PREFIX.sub("", t))
+    return _ENT_ALIAS.get(t, t)
+
+
+def _keys(f) -> set[str]:
+    """Entités spécifiques d'un fait, normalisées (les entités générales et les pays ne relient pas)."""
+    return {n for n in (_norm_entity(e) for e in f.entities) if len(n) > 3 and n not in _GENERIC_N}
+
+
 def _cluster(facts) -> list[Event]:
-    """Regroupe les faits en événements : même article, ou même entité spécifique
-    (société, terminal, champ, pipeline). Les entités générales ne relient pas."""
+    """Regroupe les faits en événements : même article, ou même entité spécifique normalisée
+    (lieu, société, terminal, champ, pipeline). Les entités générales ne relient pas."""
     fs = [f for f in facts if f.status != Status.REJECTED]
     parent = list(range(len(fs)))
 
@@ -106,7 +136,7 @@ def _cluster(facts) -> list[Event]:
 
     first_by = {}
     for i, f in enumerate(fs):
-        keys = [f"a:{f.article_id}"] + [f"e:{e.lower()}" for e in f.entities if len(e) > 3 and e.lower() not in _GENERIC]
+        keys = [f"a:{f.article_id}"] + [f"e:{k}" for k in sorted(_keys(f))]
         for k in keys:
             if k in first_by:
                 parent[find(i)] = find(first_by[k])
@@ -117,7 +147,7 @@ def _cluster(facts) -> list[Event]:
         groups[find(i)].append(f)
     events = []
     for g in groups.values():
-        ents = [e for f in g for e in f.entities if e.lower() not in _GENERIC and len(e) > 3]
+        ents = [k for f in g for k in sorted(_keys(f))]
         main = max(ents, key=ents.count) if ents else "divers"
         country = next((f.country_iso for f in g if f.country_iso), None)
         mods = sorted({m for f in g for m in f.modules})
