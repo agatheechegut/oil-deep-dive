@@ -47,15 +47,35 @@ def eia(rows, units):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    days7 = list(business_days(TODAY - timedelta(days=7 * 365), TODAY - timedelta(days=2)))
     days = list(business_days(TODAY - timedelta(days=3 * 365), TODAY - timedelta(days=2)))
-    brent = walk(len(days), 74.0, 0.016, mean=82.0, pull=0.02)
-    gap = walk(len(days), 4.5, 0.03, floor=2.0, mean=4.5, pull=0.05)
-    wti = [b - g for b, g in zip(brent, gap)]
+    brent7 = walk(len(days7), 64.0, 0.016, mean=78.0, pull=0.02)
+    gap7 = walk(len(days7), 4.5, 0.03, floor=2.0, mean=4.5, pull=0.05)
+    wti7 = [b - g for b, g in zip(brent7, gap7)]
+    brent, wti = brent7[-len(days):], wti7[-len(days):]
     rows = []
-    for i, (d, b, w) in enumerate(zip(days, brent, wti)):
+    for i, (d, b, w) in enumerate(zip(days7, brent7, wti7)):
+        if d == date(2020, 4, 20):
+            w = -36.98                                    # le jour où le WTI spot est passé sous zéro
         rows.append((d.isoformat(), "RBRTE", round(b, 2) if i % 97 else str(round(b, 2))))
         rows.append((d.isoformat(), "RWTC", round(w, 2) if i != 5 else None))
     (OUT / "eia_spot.json").write_text(json.dumps(eia(rows, "$/BBL")), encoding="utf-8")
+    fut20 = []
+    for d, w in zip(days7, wti7):
+        if date(2019, 12, 1) <= d <= date(2024, 4, 30):
+            for k in range(1, 5):
+                fut20.append((d.isoformat(), f"RCLC{k}", round((w if d != date(2020, 4, 20) else -37.63) + 0.9 * (k - 1), 2)))
+    (OUT / "eia_fut_2020.json").write_text(json.dumps(eia(fut20, "$/BBL")), encoding="utf-8")
+    months21 = [f"{y}-{mo:02d}" for y in range(2005, 2027) for mo in range(1, 13) if f"{y}-{mo:02d}" <= "2026-11"]
+    lvl = walk(len(months21), 55.0, 0.07, mean=75, pull=0.05)
+    pl = []
+    for i, (mth, b) in enumerate(zip(months21, lvl)):
+        season = math.sin(2 * math.pi * (int(mth[5:]) - 2) / 12)
+        pl += [(mth, "RBRTE", round(b, 2)), (mth, "RWTC", round(b - 4, 2)),
+               (mth, "EER_EPMRU_PF4_Y35NY_DPG", round((b + 18 + 7 * season) / 42, 4)),
+               (mth, "EER_EPD2DXL0_PF4_Y35NY_DPG", round((b + 28 - 5 * season) / 42, 4)),
+               (mth, "EER_EPJK_PF4_RGC_DPG", round((b + 22) / 42, 4))]
+    (OUT / "eia_prices_long.json").write_text(json.dumps(eia(pl, "$")), encoding="utf-8")
 
     fut = []
     for d, w in zip(days, wti):
@@ -114,7 +134,22 @@ def main():
           "^GSPC": walk(len(days), 5800.0, 0.01, drift=0.0003, floor=1000),
           "GC=F": walk(len(days), 2600.0, 0.009, drift=0.0003, floor=500),
           "HG=F": walk(len(days), 4.3, 0.013, floor=1),
-          "^IRX": walk(len(days), 4.3, 0.01, floor=0.1, mean=4.2, pull=0.05)}
+          "^IRX": walk(len(days), 4.3, 0.01, floor=0.1, mean=4.2, pull=0.05),
+          "TTF=F": walk(len(days), 35.0, 0.03, floor=8, mean=40, pull=0.03)}
+    # Les actions suivent en partie le Brent (bêta), le reste est propre à chaque entreprise
+    br = [math.log(b1 / b0) for b0, b1 in zip(brent, brent[1:])]
+    eqs = {"XOM": (110, 0.5), "CVX": (150, 0.5), "SHEL": (70, 0.45), "TTE": (60, 0.45), "BP": (35, 0.5), "EQNR": (25, 0.55),
+           "2222.SR": (28, 0.2), "PBR": (14, 0.6), "OXY": (55, 0.9), "VLO": (140, 0.2), "MPC": (160, 0.2), "PSX": (130, 0.2),
+           "FRO": (22, 0.3), "DHT": (11, 0.25), "STNG": (55, 0.3), "SLB": (45, 0.6)}
+    with open(OUT / "yahoo_equities.csv", "w", newline="", encoding="utf-8") as f:
+        wr = csv.writer(f)
+        wr.writerow(["date", *eqs])
+        lv = {k: v[0] for k, v in eqs.items()}
+        for i, d in enumerate(days):
+            if i:
+                for k, (_, b) in eqs.items():
+                    lv[k] *= math.exp(b * br[i - 1] + rng.gauss(0, 0.012))
+            wr.writerow([d.isoformat(), *(round(lv[k], 2) for k in eqs)])
     with open(OUT / "yahoo_markets.csv", "w", newline="", encoding="utf-8") as f:
         wr = csv.writer(f)
         wr.writerow(["date", *mk])
@@ -139,7 +174,7 @@ def main():
     base = {"PAPR_WORLD": 104.0, "PATC_WORLD": 104.6, "PAPR_OPEC": 32.0, "PAPR_NONOPEC": 72.0, "PAPR_OPECPLUS": 48.0,
             "COPR_OPECPLUS": 40.0, "COPR_OPEC": 27.0, "COPC_OPEC": 30.0, "COPS_OPEC": 2.5,
             "COPR_SA": 9.2, "COPR_RS": 9.3, "COPR_IZ": 4.2, "COPR_IR": 3.3, "COPR_KU": 2.5, "COPR_KZ": 1.8,
-            "COPR_AG": 0.95, "COPR_LY": 1.2, "COPR_NI": 1.5, "COPR_VE": 0.9, "COPR_MX": 1.6, "COPR_MU": 0.8,
+            "COPR_AG": 0.95, "COPR_MY": 0.38, "COPR_LY": 1.2, "COPR_NI": 1.5, "COPR_VE": 0.9, "COPR_MX": 1.6, "COPR_MU": 0.8,
             "PAPR_US": 21.5, "PAPR_SA": 10.5, "PAPR_RS": 10.6, "PAPR_CA": 6.0, "PAPR_CH": 5.3, "PAPR_IZ": 4.4,
             "PAPR_TC": 4.0, "PAPR_BR": 4.0, "PAPR_IR": 4.6, "PAPR_KU": 2.7, "PAPR_KZ": 2.1, "PAPR_NO": 2.1,
             "PAPR_GY": 0.8, "PATC_OECD": 46.0, "PATC_NON_OECD": 58.5, "PATC_US": 20.6, "PATC_CH": 16.8,
@@ -197,6 +232,63 @@ def main():
             for t, (oi, ml, ms, pl, ps, sl, ss) in zip(tuesdays[:-3], positions(*args)):   # l'ICE publie avec retard
                 wr.writerow([name, t.strftime("%y%m%d"), f"{t.month}/{t.day:02d}/{t.year}", oi, pl, ps, sl, ss, 0, ml, ms, 30000, oi])
             wr.writerow([name.replace("Futures -", "Futures and Options -"), "260101", "01/06/2026", 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+
+    # --- V2 : importations, Comtrade, SOFR, bulletin pétrolier ---------------------------------------
+    origins = [("CTY_CA", "Canada", "HSO", 4000 * 30), ("CTY_MX", "Mexico", "HSO", 450 * 30), ("CTY_SA", "Saudi Arabia", "MED", 280 * 30),
+               ("CTY_IQ", "Iraq", "MED", 200 * 30), ("CTY_BR", "Brazil", "LSW", 210 * 30), ("CTY_CO", "Colombia", "HSO", 230 * 30),
+               ("CTY_GY", "Guyana", "LSW", 120 * 30), ("CTY_EC", "Ecuador", "HSO", 150 * 30)]
+    imp = []
+    for y in (2024, 2025, 2026):
+        for mo in range(1, 13):
+            if f"{y}-{mo:02d}" > "2026-09" or f"{y}-{mo:02d}" < "2024-10":
+                continue
+            for oid, name, g, kb in origins:
+                imp.append({"period": f"{y}-{mo:02d}", "originId": oid, "originName": name, "originType": "CTY",
+                            "destinationType": "US", "gradeId": g, "gradeName": {"HSO": "Heavy Sour", "MED": "Medium", "LSW": "Light Sweet"}[g],
+                            "quantity": str(round(kb * (1 + rng.gauss(0, 0.08)))), "quantity-units": "thousand barrels"})
+    (OUT / "eia_imports.json").write_text(json.dumps({"response": {"total": len(imp), "data": imp}}), encoding="utf-8")
+    partners = {643: ("Russian Federation", "RUS"), 682: ("Saudi Arabia", "SAU"), 458: ("Malaysia", "MYS"), 368: ("Iraq", "IRQ"),
+                512: ("Oman", "OMN"), 76: ("Brazil", "BRA"), 784: ("United Arab Emirates", "ARE"), 842: ("USA", "USA")}
+    def rep(year, shares, total_mt):
+        return {"count": len(shares), "data": [{"refYear": year, "period": str(year), "partnerCode": 0, "netWgt": total_mt * 1e9,
+                                                 "primaryValue": total_mt * 5.5e8, "motCode": 0, "customsCode": "C00", "partner2Code": 0}] +
+                [{"refYear": year, "period": str(year), "partnerCode": c, "netWgt": total_mt * s * 1e9, "primaryValue": total_mt * s * 5.5e8,
+                  "motCode": 0, "customsCode": "C00", "partner2Code": 0} for c, s in shares.items()]}
+    ct = {"partners": {"results": [{"PartnerCode": c, "PartnerDesc": n, "PartnerCodeIsoAlpha3": iso} for c, (n, iso) in partners.items()]},
+          "reporters": {"156": rep(2025, {643: 0.19, 682: 0.14, 458: 0.12, 368: 0.11, 512: 0.07, 76: 0.07}, 579),
+                        "699": rep(2025, {643: 0.35, 368: 0.2, 682: 0.14, 784: 0.09, 842: 0.04}, 263),
+                        "392": rep(2025, {784: 0.42, 682: 0.39, 842: 0.05}, 115)}}
+    (OUT / "comtrade.json").write_text(json.dumps(ct), encoding="utf-8")
+    sofr = [{"effectiveDate": d.isoformat(), "type": "SOFR", "percentRate": round(3.9 + 0.3 * math.sin(i / 40), 2)}
+            for i, d in enumerate(days[-260:])]
+    (OUT / "sofr.json").write_text(json.dumps({"refRates": list(reversed(sofr))}), encoding="utf-8")
+    from openpyxl import Workbook
+    wb = Workbook()
+    wb.active.title = "Prices with taxes"
+    ws = wb.create_sheet("Prices wo taxes")
+    ws.append(["Consumer prices net of duties and taxes", "CTR", "EU_price_wo_tax_euro95", "EU_price_wo_tax_diesel",
+               "CTR", "DE_price_wo_tax_euro95", "DE_price_wo_tax_diesel", "CTR", "FR_price_wo_tax_euro95",
+               "FR_price_wo_tax_diesel"])
+    ws.append([None, None, "Euro-super 95", "Gas oil automobile"])
+    ws.append(["Date", None, "1000 l", "1000 l"])
+    fxd = dict(zip([d.isoformat() for d in days], fx))
+    bd = dict(zip([d.isoformat() for d in days], brent))
+    monday = TODAY - timedelta(days=TODAY.weekday())
+    weeks_b = []
+    while monday >= TODAY - timedelta(days=3 * 365):
+        weeks_b.append(monday)
+        monday -= timedelta(days=7)
+    for w in weeks_b:                      # du plus récent au plus ancien, comme le fichier de la Commission
+        ks = [k for k in bd if (w - timedelta(days=7)).isoformat() < k <= w.isoformat()]
+        be = sum(bd[k] / fxd[k] / 158.987 for k in ks) / len(ks) if ks else None
+        if be is None:
+            continue
+        serial = (w - date(1899, 12, 30)).days
+        ws.append([serial, "EU_", round((be + 0.30) * 1000, 2), round((be + 0.42) * 1000, 2), "DE_",
+                   round((be + 0.33) * 1000, 2), round((be + 0.45) * 1000, 2), "FR_", round((be + 0.31) * 1000, 2),
+                   round((be + 0.40 + rng.gauss(0, 0.01)) * 1000, 2)])
+    ws.append([None, "The prices communicated by the Member States are the prices most frequently charged."])
+    wb.save(OUT / "oil_bulletin.xlsx")
 
     (OUT / "carburants.json").write_text(json.dumps({"total_count": 1, "results": [
         {"gazole": 1.792, "n_gazole": 9104, "e10": 1.758, "n_e10": 7512, "sp95": 1.811, "n_sp95": 4321,
