@@ -2,8 +2,8 @@
 
 Contrôles par code : chaque chiffre existe dans une source autorisée ; chaque référence
 [Fx]/[Dx]/[Cx] existe ; aucun fait rejeté n'est cité.
-Contrôle LLM (critique) : affirmation non soutenue, extrapolation, ton non neutre,
-confusion établi / hypothèse.
+Contrôle LLM (critique, sur une autre famille de modèle que l'analyste) : seules les
+« erreurs » (texte faux ou trompeur) bloquent ; les « remarques » sont gardées sans bloquer.
 En cas d'échec : une révision est demandée à l'agent fautif, puis l'élément est retiré.
 """
 from __future__ import annotations
@@ -14,25 +14,31 @@ from ..checks import numbers_grounded, refs_in, unknown_refs
 from ..llm import LLM, ask
 from ..models import Analysis, ControlReport, Fact, Status, Summary
 
-SYSTEM = """Tu es l'agent CONTRÔLEUR, relecteur exigeant d'un desk de recherche.
+SYSTEM = """Tu es l'agent CONTRÔLEUR, relecteur d'un desk de recherche matières premières.
 On te donne des faits vérifiés [Fx], des données de marché [Dx] calculées par code, des calculs [Cx],
-un résumé et une analyse. Les chiffres ont déjà été vérifiés par code : ne les recalcule pas.
+un résumé et une analyse. Les chiffres et les références ont déjà été vérifiés par code : ne les recalcule pas.
 Le site affiche à côté de chaque fait son statut (« confirmé » ou « source unique ») : un fait en
 source unique cité normalement n'est PAS un problème.
-Signale uniquement les VRAIS problèmes :
-- affirmation non soutenue par les faits ou données cités ;
-- prévision ou effet probable présenté comme certain, sans « hypothèse » ni conditionnel ;
-- fait en source unique explicitement présenté comme confirmé ou certain ;
-- erreur de raisonnement de marché : brut et produits raffinés confondus (des produits stockés comme du brut,
-  par exemple), sens d'un spread ou d'un crack inversé, effet sur le Brent sans commune mesure avec les volumes,
-  donnée [Dx] présentée comme causée par l'événement ;
-- conclusion de prix qui ne découle pas du raisonnement.
-Ne signale pas le style, la longueur, ni un fait établi écrit à l'indicatif avec sa référence.
-Format : {"issues": [str]}  (liste vide si tout est correct)"""
+
+Classe ce que tu relèves en deux listes.
+"erreurs" : uniquement ce qui rend le texte FAUX ou TROMPEUR pour un lecteur. Exemples :
+- affirmation qu'aucun fait ni donnée cité ne soutient ;
+- prévision présentée comme certaine (sans « hypothèse », « pourrait », conditionnel) ;
+- fait en source unique présenté explicitement comme confirmé ;
+- erreur de raisonnement de marché : brut et produits raffinés confondus, sens d'un spread ou d'un crack
+  inversé, effet sur le Brent sans commune mesure avec les volumes, donnée [Dx] présentée comme causée
+  par l'événement ;
+- conclusion de prix qui contredit le raisonnement.
+"remarques" : tout le reste (précision possible, nuance utile, formulation). Elles ne bloquent pas la publication.
+En cas de doute, c'est une remarque. Ne relève ni le style ni la longueur.
+Écris chaque point en une phrase qui cite le passage visé.
+Format : {"erreurs": [str], "remarques": [str]}  (listes vides si rien à signaler)"""
 
 
 class _Critic(BaseModel):
-    issues: list[str]
+    erreurs: list[str] = []
+    remarques: list[str] = []
+    issues: list[str] = []          # ancien format, accepté
 
 
 def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis | None,
@@ -62,7 +68,8 @@ def control(llm: LLM, event_id: str, summary: Summary | None, analysis: Analysis
     if critic is None:
         rep.issues.append("contrôle critique indisponible")
     else:
-        rep.issues += critic.issues
+        rep.issues += critic.erreurs + critic.issues
+        rep.notes += critic.remarques
 
     rep.ungrounded_numbers = list(dict.fromkeys(rep.ungrounded_numbers))
     rep.unknown_refs = list(dict.fromkeys(rep.unknown_refs))

@@ -33,6 +33,7 @@ class LLM(Protocol):
 
 
 def _extract_json(raw: str) -> str:
+    raw = re.sub(r"<think>.*?</think>", "", raw, flags=re.S)     # raisonnement affiché par certains modèles
     m = re.search(r"```(?:json)?\s*(.*?)```", raw, re.S)
     return (m.group(1) if m else raw).strip()
 
@@ -72,17 +73,20 @@ PRESETS = {
     # Groq, offre gratuite (sans carte). Limites vérifiées le 10 déc. 2026, PAR MODÈLE :
     # 1 000 requêtes/jour, 8 000 tokens/minute, 200 000 tokens/jour → un modèle par
     # famille d'agents pour cumuler trois quotas, et des appels espacés.
-    # Le vérificateur tourne sur une autre famille de modèle (Qwen) que l'extracteur
-    # (gpt-oss) : il ne valide pas les erreurs de son propre modèle.
+    # Le vérificateur et le contrôleur tournent sur une autre famille de modèle (Qwen) que
+    # l'extracteur et l'analyste (gpt-oss) : ils ne valident pas les erreurs de leur propre modèle.
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
         "key_env": "GROQ_API_KEY",
         "models": {"default": "openai/gpt-oss-120b", "extractor": "openai/gpt-oss-20b",
-                   "verifier": "qwen/qwen3.8-27b"},
-        # gpt-oss raisonne avant de répondre : ces tokens comptent dans le quota. Effort bas pour
-        # l'extraction ; moyen pour le résumé, l'analyse et le contrôle, où le raisonnement compte.
+                   "summarizer": "openai/gpt-oss-20b", "verifier": "qwen/qwen3.8-27b",
+                   "controller": "qwen/qwen3.8-27b"},
+        # Ces modèles raisonnent avant de répondre : ces tokens comptent dans le quota. Effort bas pour
+        # l'extraction et le résumé ; moyen pour l'analyse et la relecture, où le raisonnement compte.
+        # (Qwen ne raisonne pas du tout à l'effort « default » sur Groq : on le fixe.)
         "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "medium", "max_tokens": 3500},
-                  "openai/gpt-oss-20b": {"reasoning_effort": "low"}},
+                  "openai/gpt-oss-20b": {"reasoning_effort": "low"},
+                  "qwen/qwen3.8-27b": {"reasoning_effort": "medium", "max_tokens": 4000}},
         "min_interval": 20.0,
     },
     # Google AI Studio, offre gratuite. Secours si Groq atteint son quota.

@@ -145,3 +145,50 @@ def test_quota_starved_run_keeps_previous_analyses(monkeypatch, tmp_path):
     log = run_news.run(market.build(offline=True)["datapoints"], offline=False, out=tmp_path)
     assert json.loads((tmp_path / "news.json").read_text(encoding="utf-8")) == previous
     assert any("quota épuisé" in t.get("note", "") for t in log["trace"])
+
+
+class _CriticLLM:
+    """Faux modèle : renvoie la critique donnée au contrôleur."""
+    def __init__(self, answer):
+        self.answer = answer
+
+    def complete_json(self, agent, system, user):
+        return json.dumps(self.answer)
+
+
+def _ctl(answer):
+    f = Fact(id="F1", claim="x", quote="exports of 450,000 barrels per day", article_id="A1", status=Status.CONFIRMED)
+    ana = Analysis(event_id="E", impact_direction="haussier", horizon="court terme", confidence=0.5,
+                   sections=[AnalysisSection(key="ampleur", title="t", text="Perte de 450 000 b/j [F1]")])
+    return control(_CriticLLM(answer), "E", Summary(event_id="E", bullets=["a [F1]"]), ana, [f], {450000.0}, {"F1"})
+
+
+def test_controller_remarks_do_not_block_but_errors_do():
+    ok = _ctl({"erreurs": [], "remarques": ["préciser l'horizon"]})
+    assert ok.passed and ok.notes == ["préciser l'horizon"]
+    ko = _ctl({"erreurs": ["« stocks de brut » : il s'agit de produits raffinés"], "remarques": []})
+    assert not ko.passed and ko.issues
+    assert _ctl({"issues": []}).passed                                   # ancien format accepté
+
+
+def test_collector_alternates_feeds_and_skips_unreadable_pages(monkeypatch, tmp_path):
+    from datetime import datetime, timezone
+    import feedparser
+    import oil.news.agents.collector as C
+
+    now = datetime.now(timezone.utc).timetuple()
+    topics = ["Saudi output cut", "Libya port strike", "Hormuz tanker attack", "Shale rig count", "Refinery outage Texas",
+              "China import quotas"]
+    def feed(prefix, n):
+        return type("P", (), {"entries": [feedparser.FeedParserDict(
+            title=f"Crude: {topics[i]} ({prefix})", summary="", link=f"https://{prefix}.com/{i}", published_parsed=now)
+            for i in range(n)], "status": 200, "bozo": 0})()
+    feeds = {"https://a.com/rss": feed("a", 6), "https://b.com/rss": feed("b", 6)}
+    monkeypatch.setattr(feedparser, "parse", lambda url, agent=None: feeds[url])
+    monkeypatch.setattr(C, "gdelt_candidates", lambda cfg, days: [])
+    monkeypatch.setattr(C, "fetch_text", lambda url, cache: "" if url.endswith("/0") else "texte " * 100)
+    cfg = {"keywords": ["crude"], "feeds": [{"name": "A", "url": "https://a.com/rss"},
+                                             {"name": "B", "url": "https://b.com/rss"}]}
+    arts = C.collect(cfg, tmp_path, days=3, limit=4)
+    assert [a.url for a in arts] == ["https://a.com/1", "https://b.com/1", "https://a.com/2", "https://b.com/2"]
+    assert all(a.text for a in arts)

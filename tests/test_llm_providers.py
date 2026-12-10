@@ -122,3 +122,7 @@ def test_exhausted_provider_is_logged_once(monkeypatch):
     for _ in range(3):
         ask(llm, "extractor", "s", "u", Out)
     assert any("quota atteint" in x and "tokens per day" in x for x in llm.log)
+
+
+def test_reasoning_shown_in_content_is_ignored():
+    assert json.loads(L._extract_json('<think>je réfléchis {"x": 1}</think>\n{"ok": true}')) == {"ok": True}

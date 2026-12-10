@@ -22,7 +22,7 @@ Règle de base : **les chiffres viennent du code, jamais d'un modèle de langage
 
 ```bash
 pip install -r requirements.txt
-pytest -q                                # 53 tests : calculs, connecteurs, garde-fous des agents
+pytest -q                                # 56 tests : calculs, connecteurs, garde-fous des agents
 python -m oil.run --offline --to-site    # aperçu avec des données de test fictives (bandeau sur le site)
 cd site && python -m http.server 8000    # ouvre http://localhost:8000
 ```
@@ -71,6 +71,8 @@ tests/                   tests ; les données de test fictives sont générées 
 - « Confirmé » exige deux origines indépendantes. Une dépêche reprise par plusieurs sites compte pour une (`syndication_groups` dans la configuration).
 - L'analyste ne peut citer que les faits vérifiés et les données calculées par le code. Ses calculs sont des formules exécutées par `safe_eval`, qui refuse tout nombre non sourcé.
 - Le contrôleur vérifie que chaque chiffre du texte existe dans une source ; sinon l'analyse est retirée et le résumé reste.
+- Le contrôleur relit aussi le raisonnement, sur une autre famille de modèle que l'analyste (Qwen contre gpt-oss) : une erreur (texte faux ou trompeur) bloque l'analyse, une simple remarque non.
+- Le collecteur lit les flux RSS à tour de rôle et écarte tout de suite les pages illisibles ou payantes : les articles viennent de plusieurs médias, ce qui permet de confirmer un fait par une seconde origine.
 - Un passage où toutes les sources échouent n'efface pas les données déjà publiées ; un passage sans news n'efface pas les news publiées.
 - Priorité d'analyse : l'extracteur note l'effet de chaque fait sur le marché (0 à 3) ; les événements sont classés par effet, modules, confirmations et fraîcheur, et un article de contexte reste une brève. Les histoires reprises par plusieurs médias sont lues en premier.
 - Si le quota est épuisé et qu'aucune analyse n'a pu être faite, les analyses déjà publiées restent en ligne.
