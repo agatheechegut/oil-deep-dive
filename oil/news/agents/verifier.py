@@ -23,7 +23,8 @@ Si oui, `quote` = extrait COPIÉ MOT POUR MOT de cet article qui le prouve (5 à
 Si l'article ne fait que l'évoquer vaguement, supports=false. S'il la contredit, contradicts=true.
 Format : {"results": [{"fact_id": str, "supports": bool, "quote": str|null, "contradicts": bool}]}"""
 
-BATCH = 8   # affirmations examinées par appel
+BATCH = 8        # affirmations examinées par appel
+MAX_CALLS = 6    # appels de corroboration par passage (quotas gratuits)
 
 
 class _One(BaseModel):
@@ -56,36 +57,46 @@ def _code_checks(f: Fact, src: Article) -> bool:
     return True
 
 
-def verify(llm: LLM, facts: list[Fact], articles: dict[str, Article]) -> list[Fact]:
+def verify(llm: LLM, facts: list[Fact], articles: dict[str, Article], max_calls: int = MAX_CALLS) -> list[Fact]:
     # 1. contrôles par code
     alive = [f for f in facts if _code_checks(f, articles[f.article_id])]
     by_id = {f.id: f for f in alive}
 
-    # 2. corroboration : un appel par article candidat (et par lot de BATCH faits)
+    # 2. corroboration : un appel par article candidat et par lot de BATCH faits ;
+    #    les articles qui peuvent confirmer le plus de faits passent en premier.
+    tasks = []
     for cand in articles.values():
         todo = [f for f in alive
                 if articles[f.article_id].origin != cand.origin
                 and all(ev.origin != cand.origin for ev in f.evidence)
                 and _shares_entity(f, cand)]
-        for i in range(0, len(todo), BATCH):
-            chunk = todo[i:i + BATCH]
-            lines = "\n".join(f"[{f.id}] {f.claim}" for f in chunk)
-            user = (f"KEY: VERIF__{cand.id}__{i // BATCH}\nAffirmations :\n{lines}\n\n"
-                    f"Article ({cand.url}) :\n{cand.text[:4000]}")
-            res = ask(llm, "verifier", SYSTEM, user, _Batch)
-            if not res:
-                continue
-            for r in res.results:
-                f = by_id.get(r.fact_id)
-                if f is None or f not in chunk:
-                    continue   # le modèle a cité un fait qu'on ne lui avait pas soumis : ignoré
-                if r.contradicts:
-                    f.reject_reason = f"contredit par {cand.domain} - à arbitrer"
-                if r.supports and r.quote:
-                    ok, s = quote_found(r.quote, cand.text)
-                    if ok:   # le vérificateur lui-même est vérifié par code
-                        f.evidence.append(Evidence(article_id=cand.id, url=cand.url, domain=cand.domain,
-                                                   origin=cand.origin, quote=r.quote[:200], match_score=s))
+        tasks += [(cand, i, todo[i:i + BATCH]) for i in range(0, len(todo), BATCH)]
+    tasks.sort(key=lambda t: -len(t[2]))
+    calls = 0
+    for cand, i, chunk in tasks:
+        chunk = [f for f in chunk if len({ev.origin for ev in f.evidence}) < 2]   # déjà confirmé : inutile
+        if not chunk:
+            continue
+        if calls >= max_calls:
+            break
+        calls += 1
+        lines = "\n".join(f"[{f.id}] {f.claim}" for f in chunk)
+        user = (f"KEY: VERIF__{cand.id}__{i // BATCH}\nAffirmations :\n{lines}\n\n"
+                f"Article ({cand.url}) :\n{cand.text[:4000]}")
+        res = ask(llm, "verifier", SYSTEM, user, _Batch)
+        if not res:
+            continue
+        for r in res.results:
+            f = by_id.get(r.fact_id)
+            if f is None or f not in chunk:
+                continue   # le modèle a cité un fait qu'on ne lui avait pas soumis : ignoré
+            if r.contradicts:
+                f.reject_reason = f"contredit par {cand.domain} - à arbitrer"
+            if r.supports and r.quote:
+                ok, s = quote_found(r.quote, cand.text)
+                if ok:   # le vérificateur lui-même est vérifié par code
+                    f.evidence.append(Evidence(article_id=cand.id, url=cand.url, domain=cand.domain,
+                                               origin=cand.origin, quote=r.quote[:200], match_score=s))
 
     for f in alive:
         f.status = Status.CONFIRMED if len({ev.origin for ev in f.evidence}) >= 2 else Status.SINGLE

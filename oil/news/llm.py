@@ -69,14 +69,19 @@ def _note(llm, msg: str) -> None:
 # --- Fournisseurs compatibles OpenAI (GitHub Models, Groq, Gemini) -------------------------
 
 PRESETS = {
-    # Groq, offre gratuite (sans carte). Limites vérifiées le 8 déc. 2026 :
-    # ~1 000 requêtes/jour et 8 000 tokens/minute par modèle → appels espacés.
+    # Groq, offre gratuite (sans carte). Limites vérifiées le 10 déc. 2026, PAR MODÈLE :
+    # 1 000 requêtes/jour, 8 000 tokens/minute, 200 000 tokens/jour → un modèle par
+    # famille d'agents pour cumuler trois quotas, et des appels espacés.
     # Le vérificateur tourne sur une autre famille de modèle (Qwen) que l'extracteur
     # (gpt-oss) : il ne valide pas les erreurs de son propre modèle.
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
         "key_env": "GROQ_API_KEY",
-        "models": {"default": "openai/gpt-oss-120b", "verifier": "qwen/qwen3.8-27b"},
+        "models": {"default": "openai/gpt-oss-120b", "extractor": "openai/gpt-oss-20b",
+                   "verifier": "qwen/qwen3.8-27b"},
+        # gpt-oss raisonne avant de répondre : ces tokens comptent dans le quota. Effort bas.
+        "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "low"},
+                  "openai/gpt-oss-20b": {"reasoning_effort": "low"}},
         "min_interval": 20.0,
     },
     # Google AI Studio, offre gratuite. Secours si Groq atteint son quota.
@@ -92,9 +97,10 @@ PRESETS = {
 
 class OpenAICompatLLM:
     def __init__(self, name: str, url: str, api_key: str, models: dict[str, str],
-                 min_interval: float = 3.0, max_calls: int | None = None, client=None):
+                 min_interval: float = 3.0, max_calls: int | None = None, client=None,
+                 extra: dict[str, dict] | None = None):
         import httpx
-        self.name, self.url, self.models = name, url, models
+        self.name, self.url, self.models, self.extra = name, url, models, extra or {}
         self.min_interval, self.max_calls = min_interval, max_calls
         self.client = client or httpx.Client(
             timeout=90, follow_redirects=True,
@@ -111,11 +117,13 @@ class OpenAICompatLLM:
         if self.exhausted or (self.max_calls and self.calls >= self.max_calls):
             self.exhausted = True
             raise LLMUnavailable(f"{self.name} : quota du run atteint")
+        model = self.model_for(agent)
         body = {
-            "model": self.model_for(agent), "temperature": 0, "max_tokens": 4000,
+            "model": model, "temperature": 0, "max_tokens": 2500,
             "messages": [{"role": "system", "content": system + "\nRéponds uniquement avec un objet JSON, sans texte autour."},
                          {"role": "user", "content": user}],
             "response_format": {"type": "json_object"},
+            **self.extra.get(model, {}),
         }
         for attempt in range(5):
             wait = self.min_interval - (time.monotonic() - self._last)
@@ -134,12 +142,16 @@ class OpenAICompatLLM:
                 retry = float(r.headers.get("retry-after", "0") or 0)
                 if retry > 300 or attempt == 4:     # quota journalier : on passe au suivant
                     self.exhausted = True
-                    raise LLMUnavailable(f"{self.name} : quota atteint (429)")
+                    raise LLMUnavailable(f"{self.name} ({body['model']}) : quota atteint (429, "
+                                         f"retry-after {retry:g} s) {r.text[:160]}")
                 time.sleep(max(retry, 15 * (attempt + 1)))   # quota par minute : on attend
                 continue
             if (r.status_code == 400 and "response_format" in body
                     and ("response_format" in r.text or "json_validate_failed" in r.text)):
                 body.pop("response_format")        # modèle sans mode JSON : la consigne suffit
+                continue
+            if r.status_code == 400 and "reasoning_effort" in body and "reasoning" in r.text:
+                body.pop("reasoning_effort")       # paramètre refusé par ce modèle : on s'en passe
                 continue
             if r.status_code >= 500:
                 time.sleep(5 * (attempt + 1))
@@ -204,6 +216,8 @@ class FallbackLLM:
                 return out
             except LLMUnavailable as e:
                 errors.append(str(e))
+                if getattr(p, "exhausted", False):     # la première fois qu'un fournisseur lâche
+                    _note(self, f"{agent} : {e}")
         raise LLMUnavailable(" ; ".join(errors) or "tous les fournisseurs sont épuisés")
 
 
@@ -223,7 +237,8 @@ def make_llm(max_calls: int | None = None) -> FallbackLLM:
         if not key or not cfg["models"]["default"]:
             print(f"[llm] {name} ignoré : {cfg['key_env']} absent" + (""))
             continue
-        providers.append(OpenAICompatLLM(name, cfg["url"], key, cfg["models"], cfg["min_interval"], max_calls))
+        providers.append(OpenAICompatLLM(name, cfg["url"], key, cfg["models"], cfg["min_interval"], max_calls,
+                                         extra=cfg.get("extra")))
     print("[llm] fournisseurs actifs :", [p.name for p in providers])
     return FallbackLLM(providers)
 
