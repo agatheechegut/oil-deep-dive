@@ -282,3 +282,42 @@ def test_low_impact_event_is_a_brief():
         mp.undo()
     e = json.loads((OUT / "news.json").read_text(encoding="utf-8"))["events"][0]
     assert e["brief"] and e["analysis"] is None and "effet limité" in e["analysis_withheld_reason"]
+
+
+def _ana_for_prune():
+    secs = [AnalysisSection(key="quoi", title="Quoi", text="Des pétroliers évitent Fujairah [F1]. Six navires attendent [F1]."),
+            AnalysisSection(key="ampleur", title="Ampleur", text="Les stocks mondiaux de brut sont de 424,6 Mb [D1]. "
+                            "Le volume en jeu n'est pas chiffré [F1]."),
+            AnalysisSection(key="duree", title="Durée", text="Hypothèse : quelques semaines [F1]."),
+            AnalysisSection(key="prix_risque", title="Prix", text="Prime de risque possible sur le Brent [D1]. Soit 12,6 % de plus.")]
+    return (Summary(event_id="E", bullets=["Des pétroliers évitent Fujairah [F1]"]),
+            Analysis(event_id="E", impact_direction="haussier", horizon="court terme", confidence=0.5, sections=secs))
+
+
+def test_flagged_sentence_is_removed_not_the_whole_analysis():
+    from oil.news.agents import controller
+    from oil.news.models import ControlReport
+    summ, ana = _ana_for_prune()
+    rep = ControlReport(event_id="E", passed=False, issues=[
+        "« Les stocks mondiaux de brut sont de 424,6 Mb » : ce sont les stocks commerciaux américains, pas mondiaux."],
+        ungrounded_numbers=["12.6"])
+    assert controller.prune(rep, summ, ana, {424.6}, {"F1", "D1"})
+    text = " ".join(s.text for s in ana.sections)
+    assert "mondiaux" not in text and "12,6" not in text and "Prime de risque possible" in text
+    assert rep.passed and len(rep.pruned) == 2 and rep.notes[0].startswith("corrigé")
+
+
+def test_unlocatable_or_english_error_keeps_the_analysis_withheld():
+    from oil.news.agents import controller
+    from oil.news.models import ControlReport
+    summ, ana = _ana_for_prune()
+    rep = ControlReport(event_id="E", passed=False, issues=["le raisonnement est faux dans l'ensemble"])
+    assert not controller.prune(rep, summ, ana, {424.6}, {"F1", "D1"}) and not rep.passed
+    rep = ControlReport(event_id="E", passed=False, issues=[controller.ENGLISH])
+    assert not controller.prune(rep, *_ana_for_prune(), {424.6}, {"F1", "D1"})
+
+
+def test_english_text_is_detected():
+    from oil.news.checks import looks_english
+    assert looks_english("Six tankers idling near Fujairah and Sohar avoid transfers outside the Strait of Hormuz.")
+    assert not looks_english("Des pétroliers évitent la zone de Fujairah et attendent dans le golfe d'Oman.")

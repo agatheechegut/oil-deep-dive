@@ -167,6 +167,16 @@ def _lead_facts(efacts, n: int = 8):
     return sorted(efacts, key=lambda f: order.get(f.status, 2))[:n]
 
 
+def _try_prune(summ, ana, rep, allowed, known):
+    """Essaie de retirer les phrases fautives sur une copie : en cas d'échec, rien n'est modifié."""
+    if not (summ and ana):
+        return summ, ana, rep
+    s, a, r = summ.model_copy(deep=True), ana.model_copy(deep=True), rep.model_copy(deep=True)
+    if controller.prune(r, s, a, allowed, known):
+        return s, a, r
+    return summ, ana, rep
+
+
 def _normalize(summ, ana, known: set[str]) -> None:
     """Références entre crochets et virgule décimale, avant le contrôle et la publication."""
     if summ:
@@ -266,6 +276,8 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
         rep = controller.control(llm, ev.id, summ, ana, lf, allowed, known, _data_lines(data, computed))
         rep.issues += calc_err
         if not rep.passed:
+            summ, ana, rep = _try_prune(summ, ana, rep, allowed, known)   # phrases fautives retirées
+        if not rep.passed:
             fb = controller.feedback_text(rep)
             summ = summarizer.summarize(llm, ev, lf, feedback=fb) or summ
             ana, computed, calc_err = analyst.analyse(llm, ev, lf, data, allowed, feedback=fb, previous=ana)
@@ -274,6 +286,8 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
             _normalize(summ, ana, known)
             rep = controller.control(llm, ev.id, summ, ana, lf, allowed, known, _data_lines(data, computed))
             rep.issues += calc_err
+            if not rep.passed:
+                summ, ana, rep = _try_prune(summ, ana, rep, allowed, known)
         brief = summ is None
         if brief:
             summ = _brief(ev, efacts)

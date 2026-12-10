@@ -91,12 +91,12 @@ PRESETS = {
         "models": {"default": "openai/gpt-oss-120b", "extractor": "openai/gpt-oss-20b",
                    "summarizer": "openai/gpt-oss-20b", "verifier": "qwen/qwen3.8-27b",
                    "controller": "qwen/qwen3.8-27b"},
-        # Ces modèles raisonnent avant de répondre : ces tokens comptent dans le quota. Effort bas pour
-        # l'extraction, le résumé et la relecture ; moyen pour l'analyse, où le raisonnement compte.
-        # (Qwen ne raisonne pas du tout à l'effort « default » sur Groq : on le fixe.)
-        "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "medium", "max_tokens": 3500},
+        # gpt-oss raisonne avant de répondre : ces tokens comptent dans le quota. Effort bas pour l'extraction
+        # et le résumé ; moyen pour l'analyse. Qwen répond sans raisonner (« none ») : ses réponses courtes
+        # tiennent dans sa limite par minute, et un raisonnement trop long lui faisait rendre une réponse vide.
+        "extra": {"openai/gpt-oss-120b": {"reasoning_effort": "medium", "max_tokens": 4000},
                   "openai/gpt-oss-20b": {"reasoning_effort": "low"},
-                  "qwen/qwen3.8-27b": {"reasoning_effort": "low", "max_tokens": 3000}},
+                  "qwen/qwen3.8-27b": {"reasoning_effort": "none", "max_tokens": 1500}},
         # Si Qwen est surchargé ou au quota du jour, sa tâche passe à gpt-oss-120b, puis l'inverse.
         "fallback": {"qwen/qwen3.8-27b": "openai/gpt-oss-120b", "openai/gpt-oss-120b": "qwen/qwen3.8-27b",
                      "openai/gpt-oss-20b": "openai/gpt-oss-120b"},
@@ -181,7 +181,7 @@ class OpenAICompatLLM:
                 # On réduit le budget de réponse d'autant, sinon on passe au modèle de secours.
                 m = _TOO_LARGE.search(r.text)
                 cut = (int(m.group(2)) - int(m.group(1)) + 300) if m else int(body["max_tokens"] * 0.4)
-                if body["max_tokens"] - cut >= 1000 and attempt < 4:
+                if body["max_tokens"] - cut >= 600 and attempt < 4:
                     print(f"[llm] {model} : requête trop grosse, réponse plafonnée à {body['max_tokens'] - cut} tokens")
                     body["max_tokens"] -= cut
                     continue

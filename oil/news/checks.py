@@ -167,6 +167,27 @@ def numbers_grounded(text: str, allowed: set[float], rel_tol: float = 0.005,
     return bad
 
 
+_EN_WORDS = {"the", "and", "of", "to", "is", "are", "was", "were", "have", "has", "with", "near", "from", "that",
+             "which", "for", "their", "this", "been", "will", "would", "could", "its", "into", "over"}
+_FR_WORDS = {"le", "la", "les", "des", "du", "de", "et", "est", "sont", "dans", "pour", "avec", "qui", "que", "une",
+             "un", "au", "aux", "sur", "par", "ont", "été", "cette", "ces", "leur", "se"}
+
+
+def looks_english(text: str) -> bool:
+    """Texte rédigé en anglais (le site est en français) : plus de mots-outils anglais que français."""
+    words = re.findall(r"[a-zàâçéèêëîïôûùüÿœ']+", text.lower())
+    en = sum(w in _EN_WORDS for w in words)
+    fr = sum(w in _FR_WORDS for w in words)
+    return en >= 3 and en > fr
+
+
+_SENT_SPLIT = re.compile(r"(?<=[.!?;])\s+(?=\S)")
+
+
+def sentences(text: str) -> list[str]:
+    return [s for s in _SENT_SPLIT.split(text.strip()) if s.strip()]
+
+
 def refs_in(text: str) -> set[str]:
     return set(_REF_RE.findall(text))
 
