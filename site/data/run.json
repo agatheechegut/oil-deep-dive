@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:05:06+00:00",
+ "updated": "2026-12-10T14:33:30+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
@@ -71,5 +71,6 @@
    "controller : aucun fournisseur disponible (groq : pas de réponse après 5 essais ; gemini : pas de réponse après 5 essais)"
   ],
   "rejected": []
- }
+ },
+ "news_skipped": "passage déclenché par une modification du code"
 }
