@@ -1,53 +1,44 @@
 {
- "updated": "2026-12-10T15:03:33+00:00",
+ "updated": "2026-12-10T15:35:32+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-784-fujairah",
+    "id": "E-784-oman",
     "commodity": "oil",
-    "title": "Tensions et retards dans le Golfe d'Oman",
+    "title": "Pétroliers arrêtés hors détroit d'Hormuz",
     "date": "2026-12-10",
     "site_id": null,
     "country_iso": "784",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F14",
-     "F15",
-     "F16",
-     "F17",
-     "F22",
-     "F23",
-     "F24",
-     "F25"
+     "F25",
+     "F26",
+     "F27"
     ],
     "modules": [
-     "demande",
      "flux",
      "geopolitique",
-     "offre",
-     "prix"
+     "offre"
     ],
     "status": "confirme"
    },
    "facts": [
     {
-     "id": "F14",
-     "claim": "Six tankers idling near Fujairah and Sohar avoid ship‑to‑ship transfers outside the Strait of Hormuz.",
+     "id": "F25",
+     "claim": "Les pétroliers se retrouvent à l'arrêt en mer, évitant les transferts STS hors du détroit d'Hormuz.",
      "quote": "Six tankers en route to Fujairah offshore the UAE and Sohar offshore Oman are now idling either in the Gulf of Oman or further off in the Arabian Sea",
      "article_id": "Af7def510b6",
      "entities": [
-      "Fujairah",
-      "Sohar",
-      "Gulf of Oman",
-      "Arabian Sea"
+      "Oman",
+      "UAE",
+      "Hormuz"
      ],
      "site_id": null,
      "country_iso": "784",
      "modules": [
-      "flux",
-      "geopolitique"
+      "flux"
      ],
      "impact": 3,
      "numbers": [],
@@ -73,15 +64,16 @@
      "reject_reason": null
     },
     {
-     "id": "F15",
-     "claim": "At least five tankers have been attacked in the Gulf of Oman since December 4.",
+     "id": "F26",
+     "claim": "Les attaques de pétroliers hors du détroit d'Hormuz depuis le 4 décembre ont accru la prudence des propriétaires de navires.",
      "quote": "At least five tankers have been attacked in the Gulf of Oman since December 4, according to incidents reported to the UK Maritime Trade Operations (UKMTO)",
      "article_id": "Af7def510b6",
      "entities": [
-      "Gulf of Oman"
+      "Oman",
+      "UKMTO"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "784",
      "modules": [
       "geopolitique"
      ],
@@ -97,24 +89,32 @@
        "origin": "oilprice",
        "quote": "At least five tankers have been attacked in the Gulf of Oman since December 4, according to incidents reported to the UK Maritime Trade Operations (UKMTO)",
        "match_score": 100.0
+      },
+      {
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "an uptick in attacks on ships may be rattling owners and disrupting the shuttle trade",
+       "match_score": 100.0
       }
      ],
-     "status": "source_unique",
+     "status": "confirme",
      "reject_reason": null
     },
     {
-     "id": "F16",
-     "claim": "Shuttle shipments via Fujairah have raised Middle Eastern crude exports to nearly pre‑war levels on some days.",
-     "quote": "Middle Eastern producers have materially raised their crude oil exports since August, bringing volumes to nearly pre‑war levels on some days",
+     "id": "F27",
+     "claim": "Les transferts STS dans le Golfe d'Oman ont permis aux producteurs du Moyen-Orient d'augmenter leurs exportations de pétrole brut depuis août.",
+     "quote": "Middle Eastern producers have materially raised their crude oil exports since August, bringing volumes to nearly pre-war levels on some days",
      "article_id": "Af7def510b6",
      "entities": [
-      "Fujairah"
+      "Oman",
+      "UAE"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "784",
      "modules": [
-      "offre",
-      "demande"
+      "offre"
      ],
      "impact": 2,
      "numbers": [],
@@ -124,46 +124,132 @@
        "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "Middle Eastern producers have materially raised their crude oil exports since August, bringing volumes to nearly pre‑war levels on some days",
+       "quote": "Middle Eastern producers have materially raised their crude oil exports since August, bringing volumes to nearly pre-war levels on some days",
        "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F17",
-     "claim": "The heightened risk to shuttle shipments could lower Middle East oil exports and push oil prices higher.",
-     "quote": "The heightened risk to the shuttle shipments in the Gulf could push Middle East oil exports lower and oil prices higher",
-     "article_id": "Af7def510b6",
-     "entities": [
-      "Middle East",
-      "oil prices"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre",
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
+      },
       {
-       "article_id": "Af7def510b6",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "The heightened risk to the shuttle shipments in the Gulf could push Middle East oil exports lower and oil prices higher",
+       "article_id": "A446c771a77",
+       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The Middle East shuttle trade has enabled a recovery in energy exports from the Persian Gulf",
        "match_score": 100.0
       }
      ],
-     "status": "source_unique",
-     "reject_reason": "contredit par thehindubusinessline.com - à arbitrer"
+     "status": "confirme",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-784-oman",
+    "title": "Pétroliers arrêtés hors détroit d'Hormuz",
+    "bullets": [
+     "Les pétroliers se retrouvent à l'arrêt en mer, évitant les transferts STS hors du détroit d'Hormuz. [F25]",
+     "Les attaques de pétroliers hors du détroit d'Hormuz depuis le 4 décembre ont accru la prudence des propriétaires de navires. [F26]",
+     "Les transferts STS dans le Golfe d'Oman ont permis aux producteurs du Moyen-Orient d'augmenter leurs exportations de pétrole brut depuis août. [F27]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-784-oman",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Six pétroliers sont à l'arrêt en mer, évitant les transferts STS hors du détroit d'Hormuz [F25]. Au moins cinq pétroliers ont été attaqués dans le golfe d'Oman depuis le 4 décembre, ce qui a accru la prudence des armateurs [F26]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "L’événement concerne six tankers, soit une fraction négligeable du parc mondial de transport maritime de brut, et ne représente qu’une petite partie des exportations quotidiennes de brut du Moyen-Orient."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les exportations peuvent être maintenues via les transferts STS déjà en place dans le golfe d'Oman, qui offrent une capacité de contournement du détroit d'Hormuz, et les stocks de brut disponibles dans les terminaux régionaux peuvent compenser temporairement la réduction du flux maritime."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix / Risque",
+      "text": "Le risque d’interruption du transport maritime tend à élargir l’écart Brent‑WTI, indicateur à surveiller [D3]. Une hausse du crack 3‑2‑1 signale également une tension sur les produits raffinés [D10]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.85
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 8 décembre 2026",
+     "value": 17.15,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
     },
     {
-     "id": "F22",
-     "claim": "Les pétroliers se tiennent à l'écart des zones de transbordement près de l'Hormuz.",
+     "id": "D10",
+     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
+     "value": 34.98,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
+    }
+   ],
+   "control": {
+    "event_id": "E-784-oman",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : L'affirmation « atteignant presque les niveaux pré-guerre » n'est soutenue par aucun fait ni donnée cité, le fait [F27] mentionnant uniquement une augmentation des exportations depuis août sans référence à un niveau pré-guerre.",
+     "corrigé : La phrase « Les rapports indiquent que les tankers sont actuellement en attente ; aucune date de reprise n’est précisée, ce qui laisse supposer une interruption de courte durée tant que les menaces persistent » présente une prévision (« interruption de courte durée ») comme une certitude déduite, alors que les faits ne fournissent aucune information sur la durée de l'arrêt, rendant cette conclusion trompeuse.",
+     "Le passage « Les rapports indiquent que les tankers sont actuellement en attente » utilise le terme « rapports » qui n'apparaît dans aucune source fournie, ce qui pourrait induire en erreur sur la provenance de l'information si les faits [F25] et [F26] sont les seules sources disponibles."
+    ],
+    "pruned": [
+     "Les transferts STS dans le golfe d'Oman ont permis aux producteurs du Moyen-Orient d’augmenter leurs exportations de brut depuis août, atteignant presque les niveaux pré-guerre [F27].",
+     "Les rapports indiquent que les tankers sont actuellement en attente ;",
+     "aucune date de reprise n’est précisée, ce qui laisse supposer une interruption de courte durée tant que les menaces persistent."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T15:42:23.392977Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-784-strait-of-hormuz",
+    "commodity": "oil",
+    "title": "Incidents et retards dans le détroit d’Hormuz",
+    "date": "2026-12-10",
+    "site_id": null,
+    "country_iso": "784",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F13",
+     "F15",
+     "F16",
+     "F21",
+     "F22",
+     "F23",
+     "F24"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "politique"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F13",
+     "claim": "Les pétroliers planifiant de charger de l’huile juste à l’extérieur du détroit d’Hormuz restent éloignés de la zone.",
      "quote": "More tankers planning to pick up oil just outside the Strait of Hormuz are staying away from the area",
      "article_id": "A446c771a77",
      "entities": [
@@ -186,11 +272,11 @@
        "match_score": 100.0
       },
       {
-       "article_id": "Af7def510b6",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "appear to be idling at sea and not in a rush to approach the key areas offshore Oman and the UAE",
+       "article_id": "Ad5bffe40d0",
+       "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "a lot of the alleged fleets are staying off the coast of Oman",
        "match_score": 100.0
       }
      ],
@@ -198,45 +284,8 @@
      "reject_reason": null
     },
     {
-     "id": "F23",
-     "claim": "Au moins six navires se trouvent en attente dans le Golfe d'Oman et la mer d'Arabie.",
-     "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
-     "article_id": "A446c771a77",
-     "entities": [
-      "Fujairah",
-      "Sohar"
-     ],
-     "site_id": null,
-     "country_iso": "512",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A446c771a77",
-       "url": "https://gcaptain.com/more-oil-tankers-appear-reluctant-to-pick-up-cargoes-near-hormuz/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "At least six vessels that were heading toward the ship-to-ship transfer hubs of Fujairah and Sohar are now idling in the Gulf of Oman and the Arabian Sea",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Af7def510b6",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Owners-Grow-Increasingly-Wary-of-Transfers-Outside-Hormuz.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Six tankers en route to Fujairah offshore the UAE and Sohar offshore Oman are now idling either in the Gulf of Oman or further off in the Arabian Sea",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F24",
-     "claim": "Les attaques récentes sur des navires à Fujairah ont réduit le nombre de pétroliers dans l'ancrage de Fujairah de plus de 40.",
+     "id": "F15",
+     "claim": "Les attaques récentes d’Iran sur des navires près de Fujairah ont réduit de plus de 40 le nombre de pétroliers ancrés à Fujairah entre le 3 et le 6 décembre.",
      "quote": "The number of vessels in the Fujairah anchorage fell by more than 40 from Dec. 3 to Dec. 6",
      "article_id": "A446c771a77",
      "entities": [
@@ -267,8 +316,8 @@
      "reject_reason": null
     },
     {
-     "id": "F25",
-     "claim": "Les retards de chargement entraîneront des livraisons tardives et des temps d'attente plus longs pour les pétroliers de transbordement.",
+     "id": "F16",
+     "claim": "Les retards provoqués par ces attaques entraîneront des livraisons tardives et des temps d’attente plus longs pour les pétroliers de transbordement.",
      "quote": "The delays will not only lead to late deliveries, but also result in longer waiting times for shuttle tankers",
      "article_id": "A446c771a77",
      "entities": [],
@@ -277,7 +326,7 @@
      "modules": [
       "flux"
      ],
-     "impact": 2,
+     "impact": 3,
      "numbers": [],
      "evidence": [
       {
@@ -291,177 +340,124 @@
      ],
      "status": "source_unique",
      "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-784-fujairah",
-    "title": "Tensions et retards dans le Golfe d'Oman",
-    "bullets": [
-     "Six pétroliers se tiennent à l'écart des zones de transbordement près de l'Hormuz, évitant les transferts ship‑to‑ship en dehors du détroit, selon oilprice.com [F14] [F22]",
-     "Au moins six navires attendent dans le Golfe d'Oman et la mer d'Arabie, selon gcaptain.com [F23]",
-     "Au moins cinq pétroliers ont été attaqués dans le Golfe d'Oman depuis le 4 décembre, selon oilprice.com [F15]",
-     "Les expéditions de navettes via Fujairah ont augmenté les exportations de brut moyen‑oriental à près des niveaux pré‑guerre certains jours, selon oilprice.com [F16]",
-     "Les attaques récentes à Fujairah ont réduit le nombre de pétroliers en ancrage de plus de 40, et les retards de chargement entraîneront des livraisons tardives et des temps d'attente plus longs pour les pétroliers de transbordement, selon gcaptain.com [F24] [F25]"
-    ]
-   },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - The statement \"Global commercial crude stocks in the United States amount to 424,6 Mb\" incorrectly presents U.S. commercial crude stocks as global stocks.",
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
     },
     {
-     "id": "D11",
-     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 4 décembre 2026",
-     "value": 424.6,
-     "unit": "Mb",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCESTUS1)",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-784-fujairah",
-    "passed": false,
-    "issues": [
-     "The statement \"Global commercial crude stocks in the United States amount to 424,6 Mb\" incorrectly presents U.S. commercial crude stocks as global stocks."
-    ],
-    "notes": [
-     "The phrase \"Six tankers en route to Fujairah and Sohar are idling\" slightly reinterprets the fact that the tankers are idling near those ports, not necessarily en route.",
-     "The repeated sentences about the anchorage losing more than 40 vessels are redundant and could be streamlined.",
-     "The comment that the U.S. stock level \"provides a buffer for supply disruptions\" is an interpretation not directly supported by the data, though not false."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T15:13:33.912148Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-356-divers",
-    "commodity": "oil",
-    "title": "Impact du prix du pétrole sur l'économie indienne",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "356",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1",
-     "F2",
-     "F3"
-    ],
-    "modules": [
-     "demande",
-     "geopolitique",
-     "prix"
-    ],
-    "status": "confirme"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "India, le troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut, ce qui augmente les pressions fiscales, l’inflation et pèse sur le roupie.",
-     "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
-     "article_id": "A3a20143dd9",
+     "id": "F21",
+     "claim": "Un pétrolier LNG a pris feu après avoir été frappé dans le détroit d'Hormuz.",
+     "quote": "An outbound liquefied natural gas tanker caught fire after being struck in the Strait of Hormuz by an \"unknown projectile'",
+     "article_id": "Ad5bffe40d0",
      "entities": [
-      "India"
+      "LNG tanker",
+      "Strait of Hormuz"
      ],
      "site_id": null,
-     "country_iso": "356",
+     "country_iso": null,
      "modules": [
-      "geopolitique",
-      "demande"
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad5bffe40d0",
+       "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "An outbound liquefied natural gas tanker caught fire after being struck in the Strait of Hormuz by an \"unknown projectile'",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F22",
+     "claim": "Les États‑Unis ont désactivé un pétrolier commercial dans le golfe d’Oman pour tentative de franchissement du blocus.",
+     "quote": "U.S. military disabling a commercial tanker in the Gulf of Oman on Sunday for trying to breach its blockade",
+     "article_id": "Ad5bffe40d0",
+     "entities": [
+      "U.S. military",
+      "Gulf of Oman",
+      "commercial tanker"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad5bffe40d0",
+       "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "U.S. military disabling a commercial tanker in the Gulf of Oman on Sunday for trying to breach its blockade",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F23",
+     "claim": "Le secrétaire du Trésor américain a déclaré que le régime iranien perdrait tous ses revenus pétroliers d’ici la fin du mois.",
+     "quote": "U.S. Treasury Secretary Scott Bessent said that the Iranian regime would lose \"ALL oil income by the end of the month.\"",
+     "article_id": "Ad5bffe40d0",
+     "entities": [
+      "U.S. Treasury",
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "politique",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad5bffe40d0",
+       "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "U.S. Treasury Secretary Scott Bessent said that the Iranian regime would lose \"ALL oil income by the end of the month.\"",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F24",
+     "claim": "Les transferts de pétrole entre navires ont doublé de durée, passant de 10 à 23‑24 jours.",
+     "quote": "ship-to-ship oil transfers, which used to take up to 10 days before the Iran war, can now take 23 to 24 days",
+     "article_id": "Ad5bffe40d0",
+     "entities": [
+      "ship-to-ship oil transfers",
+      "Iran war"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "flux"
      ],
      "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices, which widen fiscal pressures, stoke inflation and weigh on the rupee.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F2",
-     "claim": "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique.",
-     "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
-     "article_id": "A3a20143dd9",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
      "numbers": [
-      "90"
+      "10",
+      "23",
+      "24"
      ],
      "evidence": [
       {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade.",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "Brent struggled to hold below $90 a barrel and edged higher in Asian trade",
-       "match_score": 98.64864864864865
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F3",
-     "claim": "La guerre entre les États-Unis et l’Iran, débutée en février, a entraîné une hausse des prix du pétrole.",
-     "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
-     "article_id": "A3a20143dd9",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique",
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices and inflated debt burdens.",
+       "article_id": "Ad5bffe40d0",
+       "url": "https://www.cnbc.com/2026/12/08/trump-iran-war-hormuz-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "ship-to-ship oil transfers, which used to take up to 10 days before the Iran war, can now take 23 to 24 days",
        "match_score": 100.0
       }
      ],
@@ -471,27 +467,54 @@
    ],
    "brief": false,
    "summary": {
-    "event_id": "E-356-divers",
-    "title": "Impact du prix du pétrole sur l'économie indienne",
+    "event_id": "E-784-strait-of-hormuz",
+    "title": "Incidents et retards dans le détroit d’Hormuz",
     "bullets": [
-     "L'Inde, troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut, ce qui augmente les pressions fiscales, l’inflation et pèse sur le roupie. [F1]",
-     "Le prix du Brent a eu du mal à rester en dessous de 90 dollars le baril et a légèrement augmenté dans le commerce asiatique. [F2]",
-     "Selon economictimes.indiatimes.com, la guerre entre les États-Unis et l’Iran, débutée en février, a entraîné une hausse des prix du pétrole. [F3]"
+     "Les pétroliers planifiant de charger de l’huile juste à l’extérieur du détroit d’Hormuz restent éloignés de la zone. [F13]",
+     "Selon gcaptain.com, les attaques récentes d’Iran sur des navires près de Fujairah ont réduit de plus de 40 le nombre de pétroliers ancrés à Fujairah entre le 3 et le 6 décembre. [F15]",
+     "Les retards provoqués par ces attaques entraîneront des livraisons tardives et des temps d’attente plus longs pour les pétroliers de transbordement. [F16]",
+     "Un pétrolier LNG a pris feu après avoir été frappé dans le détroit d'Hormuz. [F21]",
+     "Les États‑Unis ont désactivé un pétrolier commercial dans le golfe d’Oman pour tentative de franchissement du blocus. [F22]",
+     "Le secrétaire du Trésor américain a déclaré que le régime iranien perdrait tous ses revenus pétroliers d’ici la fin du mois. [F23]",
+     "Les transferts de pétrole entre navires ont doublé de durée, passant de 10 à 23‑24 jours. [F24]"
     ]
    },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - Chiffres sans source : 3.6\n- Le texte indique que le conflit US‑Iran a commencé en février 2026 [F3], alors que le fait source_unique ne précise que le mois de février sans indiquer l’année, ajoutant ainsi une information non corroborée.",
+   "analysis": {
+    "event_id": "E-784-strait-of-hormuz",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Les pétroliers planifiant de charger de l'huile juste à l'extérieur du détroit d'Hormuz restent éloignés de la zone [F13]. Selon gcaptain.com, les attaques récentes d'Iran sur des navires près de Fujairah ont réduit de plus de 40 le nombre de pétroliers ancrés à Fujairah entre le 3 et le 6 décembre [F15]. Selon cnbc.com, un pétrolier LNG a pris feu après avoir été frappé dans le détroit d'Hormuz [F21] et les États-Unis ont désactivé un pétrolier commercial dans le golfe d'Oman [F22]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Le nombre de navires ancrés à Fujairah a chuté de plus de 40 unités [F15]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Les faits indiquent que les retards entraîneront des livraisons tardives et des temps d'attente plus longs [F16]. Hypothèse : la tension persiste tant que les opérations militaires et les blocus restent actifs, sans date de fin précisée dans les faits."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les stocks commerciaux de brut aux États-Unis s'élèvent à 424,6 Mb [D11] et la réserve stratégique (SPR) à 267,1 Mb [D15], offrant une capacité de tampon. La production américaine de 14,21 Mb/j [D18] peut potentiellement compenser une partie des flux perturbés si les exportations sont maintenues."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix et risque",
+      "text": "Le Brent spot est en backwardation de 10,61 $/b par rapport au premier mois à terme [D5], indiquant une pénurie immédiate. L'indicateur à surveiller est l'écart Brent − WTI [D3]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court terme",
+    "confidence": 0.85
+   },
+   "analysis_withheld_reason": null,
    "computed": [],
    "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 8 décembre 2026",
-     "value": 101.36,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
     {
      "id": "D3",
      "label": "Écart Brent − WTI spot au 8 décembre 2026",
@@ -500,6 +523,15 @@
      "source_url": "https://www.eia.gov/opendata/",
      "source_label": "EIA, calcul",
      "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D5",
+     "label": "Brent spot moins Brent premier mois à terme, au 8 décembre 2026",
+     "value": 10.61,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA et Yahoo Finance, calcul",
+     "formula": "RBRTE − BZ=F"
     },
     {
      "id": "D11",
@@ -511,192 +543,405 @@
      "formula": null
     },
     {
-     "id": "D12",
-     "label": "Stocks commerciaux de brut, États-Unis (hors SPR) : écart à la moyenne 5 ans",
-     "value": -3.6,
+     "id": "D15",
+     "label": "Réserve stratégique américaine (SPR), semaine au 4 décembre 2026",
+     "value": 267.1,
      "unit": "Mb",
      "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "stock − moyenne des 5 années précédentes, même semaine"
-    }
-   ],
-   "control": {
-    "event_id": "E-356-divers",
-    "passed": false,
-    "issues": [
-     "Le texte indique que le conflit US‑Iran a commencé en février 2026 [F3], alors que le fait source_unique ne précise que le mois de février sans indiquer l’année, ajoutant ainsi une information non corroborée."
-    ],
-    "notes": [
-     "La répétition du même paragraphe plusieurs fois alourdit le texte sans apporter d’information supplémentaire.",
-     "L’expression « pèse sur le roupie » devrait être « pèse sur la roupie » pour respecter l’accord grammatical.",
-     "Affirmer que les stocks élevés offrent une capacité d’exportation supplémentaire vers l’Asie est une interprétation qui mérite une nuance : des stocks élevés ne garantissent pas automatiquement une capacité d’exportation supplémentaire sans considérer les contraintes logistiques et contractuelles.",
-     "Le terme « canal de transmission » pourrait être précisé comme « mécanisme de transmission du prix du Brent vers les marchés asiatiques » pour plus de clarté."
-    ],
-    "ungrounded_numbers": [
-     "3.6"
-    ],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T15:16:53.668932Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-840-divers",
-    "commodity": "oil",
-    "title": "Hausse des prix du pétrole due à la guerre US-Iran",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F6"
-    ],
-    "modules": [
-     "geopolitique"
-    ],
-    "status": "confirme"
-   },
-   "facts": [
+     "source_label": "EIA (WCSSTUS1)",
+     "formula": null
+    },
     {
-     "id": "F6",
-     "claim": "La guerre entre les États‑Unis et l’Iran, débutée en février, a fait monter les prix du pétrole.",
-     "quote": "the US-Iran war, which began in February, lifted oil prices",
-     "article_id": "Ac6beee79ee",
-     "entities": [
-      "United States",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "the US-Iran war, which began in February, lifted oil prices",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "the US-Iran war, which began in February, lifted oil prices",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
+     "id": "D18",
+     "label": "Production de brut des États-Unis, semaine au 4 décembre 2026",
+     "value": 14.21,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCRFPUS2)",
+     "formula": null
     }
    ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-840-divers",
-    "title": "Hausse des prix du pétrole due à la guerre US-Iran",
-    "bullets": [
-     "La guerre entre les États‑Unis et l’Iran, débutée en février, a fait monter les prix du pétrole. [F6]"
-    ]
-   },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse indisponible : le modèle n'a pas répondu (quota atteint ou réponse invalide).",
-   "computed": [],
-   "data_snapshot": [],
    "control": {
-    "event_id": "E-840-divers",
+    "event_id": "E-784-strait-of-hormuz",
     "passed": true,
-    "issues": [
-     "réponse de l'analyste invalide"
+    "issues": [],
+    "notes": [
+     "corrigé : L'affirmation « signalant une tension sur l'offre hors États-Unis » est trompeuse car l'écart Brent-WTI de 17,15 $/b [D3] est historiquement élevé et s'explique principalement par la surproduction américaine et les coûts de transport, non par une tension spécifique de l'offre mondiale hors US, ce que les faits [Fx] ne soutiennent pas.",
+     "corrigé : C1 rejeté : opérande non sourcé : 23.5",
+     "La phrase « offrant une capacité de tampon » est une interprétation analytique qui ne figure pas dans les faits [Fx] ni dans les données [Dx], bien que cohérente avec les chiffres."
     ],
-    "notes": [],
+    "pruned": [
+     "L'écart Brent − WTI spot s'établit à 17,15 $/b [D3], signalant une tension sur l'offre hors États-Unis.",
+     "Selon cnbc.com, la durée des transferts de pétrole entre navires est passée de 10 à 23-24 jours, soit une augmentation de {C1} jours [F24]."
+    ],
     "ungrounded_numbers": [],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-10T15:20:07.799276Z"
+    "checked_at": "2026-12-10T15:43:48.759149Z"
    }
   },
   {
    "event": {
-    "id": "E-840-rupee",
+    "id": "E-643-novorossiysk",
     "commodity": "oil",
-    "title": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
-    "date": "2026-12-09",
+    "title": "Exportations de pétrole à Novorossiysk en novembre",
+    "date": "2026-12-10",
     "site_id": null,
-    "country_iso": "840",
+    "country_iso": "643",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F8",
-     "F9"
+     "F6",
+     "F7",
+     "F8"
     ],
     "modules": [
      "flux",
-     "prix"
+     "geopolitique",
+     "offre",
+     "raffinage"
     ],
     "status": "source_unique"
    },
    "facts": [
     {
-     "id": "F8",
-     "claim": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
-     "quote": "softening of crude oil prices amid rising global supplies is supporting the rupee",
-     "article_id": "A2f11ca7da4",
+     "id": "F6",
+     "claim": "Les exportations combinées de l’Urals, du Siberian Light et du KEBCO depuis le port de Novorossiysk ont progressé de 17 % en novembre, totalisant 666 000 bpd.",
+     "quote": "The combined exports of the Urals, Siberian Light, and Kazakh grade KEBCO from the port of Novorossiysk on the Black Sea also jumped in November, by 17% from October, to reach 666,000 bpd",
+     "article_id": "A90b5b621c0",
      "entities": [
-      "crude oil"
+      "Russia",
+      "Novorossiysk",
+      "Urals",
+      "Siberian Light",
+      "KEBCO"
      ],
      "site_id": null,
-     "country_iso": "840",
+     "country_iso": "643",
      "modules": [
-      "prix"
+      "offre",
+      "flux"
      ],
-     "impact": 2,
-     "numbers": [],
+     "impact": 3,
+     "numbers": [
+      "17",
+      "666000",
+      "666"
+     ],
      "evidence": [
       {
-       "article_id": "A2f11ca7da4",
-       "url": "https://www.thehindubusinessline.com/markets/forex/rupee-rises-3-paise-to-9261-against-us-dollar-in-early-trade/article71794142.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "softening of crude oil prices amid rising global supplies is supporting the rupee",
+       "article_id": "A90b5b621c0",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Baltic-Crude-Oil-Exports-Rise-73-as-Refining-Slumps.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The combined exports of the Urals, Siberian Light, and Kazakh grade KEBCO from the port of Novorossiysk on the Black Sea also jumped in November, by 17% from October, to reach 666,000 bpd",
        "match_score": 100.0
       }
      ],
      "status": "source_unique",
-     "reject_reason": "contredit par oilprice.com - à arbitrer"
+     "reject_reason": null
     },
     {
-     "id": "F9",
-     "claim": "Le rupee a gagné 3 paise contre le dollar américain.",
-     "quote": "The rupee appreciated 3 paise to 92.61 against the US dollar",
-     "article_id": "A2f11ca7da4",
+     "id": "F7",
+     "claim": "Les exportations de la qualité ESPO depuis le port de Kozmino ont diminué de 4 % en novembre, atteignant environ 952 000 bpd.",
+     "quote": "the exports of the ESPO grade from the Kozmino port in Russia’s Far East declined by 4% to about 952,000 bpd",
+     "article_id": "A90b5b621c0",
      "entities": [
-      "rupee",
-      "US dollar"
+      "Russia",
+      "Kozmino",
+      "ESPO"
      ],
      "site_id": null,
-     "country_iso": "356",
+     "country_iso": "643",
      "modules": [
+      "offre",
       "flux"
      ],
-     "impact": 1,
+     "impact": 3,
      "numbers": [
-      "3",
-      "92.61"
+      "4",
+      "952000",
+      "952"
      ],
      "evidence": [
       {
-       "article_id": "A2f11ca7da4",
-       "url": "https://www.thehindubusinessline.com/markets/forex/rupee-rises-3-paise-to-9261-against-us-dollar-in-early-trade/article71794142.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "The rupee appreciated 3 paise to 92.61 against the US dollar",
+       "article_id": "A90b5b621c0",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Baltic-Crude-Oil-Exports-Rise-73-as-Refining-Slumps.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "the exports of the ESPO grade from the Kozmino port in Russia’s Far East declined by 4% to about 952,000 bpd",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Les attaques de drones ukrainiens ont endommagé plusieurs raffineries russes, réduisant les taux de raffinage domestiques.",
+     "quote": "refineries damaged by Ukrainian drone attacks limit domestic refining rates",
+     "article_id": "A90b5b621c0",
+     "entities": [
+      "Russia",
+      "Ukrainian drones",
+      "refineries"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "geopolitique",
+      "raffinage"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A90b5b621c0",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-Baltic-Crude-Oil-Exports-Rise-73-as-Refining-Slumps.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "refineries damaged by Ukrainian drone attacks limit domestic refining rates",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-643-novorossiysk",
+    "title": "Exportations de pétrole à Novorossiysk en novembre",
+    "bullets": [
+     "Les exportations combinées de l’Urals, du Siberian Light et du KEBCO depuis le port de Novorossiysk ont progressé de 17 % en novembre, totalisant 666 000 bpd, selon oilprice.com. [F6]",
+     "Les exportations de la qualité ESPO depuis le port de Kozmino ont diminué de 4 % en novembre, atteignant environ 952 000 bpd, selon oilprice.com. [F7]",
+     "Les attaques de drones ukrainiens ont endommagé plusieurs raffineries russes, réduisant les taux de raffinage domestiques, selon oilprice.com. [F8]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-643-novorossiysk",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Les exportations combinées d'Urals, Siberian Light et KEBCO depuis Novorossiysk ont progressé de 17 % en novembre pour atteindre 666 000 bpd, selon oilprice.com [F6]. Parallèlement, les exportations d'ESPO depuis Kozmino ont reculé de 4 % à environ 952 000 bpd, selon oilprice.com [F7]. Des attaques de drones ukrainiens ont endommagé plusieurs raffineries russes, limitant les taux de raffinage domestiques, selon oilprice.com [F8]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Les exportations d'ESPO de Kozmino représentent environ 952 000 bpd, un volume supérieur à celui de Novorossiysk. Ces flux sont marginaux par rapport à la production américaine de 14,21 Mb/j [D18]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Les faits rapportent des variations mensuelles pour novembre, sans indication de durée pour les dommages aux raffineries. Hypothèse : l'impact sur les raffinages pourrait persister tant que les réparations ne sont pas achevées, mais aucune date n'est fournie dans les faits."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "La hausse des exportations de Novorossiysk compense partiellement la baisse d'ESPO, mais les volumes restent limités. Aucune autre route ou capacité inutilisée n'est mentionnée dans les faits."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix et risque",
+      "text": "La tension sur les raffineries russes pèse sur les cracks, avec un crack 3-2-1 à 34,98 $/b [D10]. Surveiller l'évolution des cracks et des stocks de produits."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court terme",
+    "confidence": 0.7
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D10",
+     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
+     "value": 34.98,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
+    },
+    {
+     "id": "D18",
+     "label": "Production de brut des États-Unis, semaine au 4 décembre 2026",
+     "value": 14.21,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCRFPUS2)",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-643-novorossiysk",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : L'affirmation « L'écart Brent-WTI spot est de 17,15 $/b [D3], signalant une tension sur l'offre hors États-Unis » est trompeuse car un écart Brent-WTI positif ne signale pas mécaniquement une tension sur l'offre hors États-Unis, mais reflète généralement la structure de marché et la demande relative, sans lien direct démontré avec les faits cités sur les raffineries russes.",
+     "corrigé : L'affirmation « Le Brent spot est en backwardation de 10,61 $/b [D5], indiquant une demande immédiate forte » est incorrecte car une prime du spot sur le premier mois à terme (backwardation) indique typiquement une tension sur l'offre à court terme ou une demande immédiate, mais le texte présente cela comme une conclusion certaine alors que les faits ne fournissent aucune donnée sur la demande immédiate, seulement sur les exportations et les raffineries.",
+     "corrigé : C1 rejeté : opérande non sourcé : 30",
+     "Le passage « Les exportations combinées d'Urals, Siberian Light et KEBCO depuis Novorossiysk ont progressé de 17 % en novembre pour atteindre 666 000 bpd, selon oilprice.com [F6]. Parallèlement, les exportations d'ESPO depuis Kozmino ont reculé de 4 % à environ 952 000 bpd, selon oilprice.com [F7]. Des attaques de drones ukrainiens ont endommagé plusieurs raffineries russes, limitant les taux de raffinage domestiques, selon oilprice.com [F8]. » répète exactement les mêmes informations que les trois premiers paragraphes, ce qui est redondant mais pas une erreur factuelle.",
+     "Le passage « Le volume mensuel des exportations de Novorossiysk s'élève à {C1} Mb, soit une hausse significative par rapport au mois précédent. » contient une variable non résolue {C1}, ce qui rend le texte incomplet, mais ce n'est pas une erreur factuelle en soi."
+    ],
+    "pruned": [
+     "L'écart Brent-WTI spot est de 17,15 $/b [D3], signalant une tension sur l'offre hors États-Unis.",
+     "Le Brent spot est en backwardation de 10,61 $/b [D5], indiquant une demande immédiate forte.",
+     "Le volume mensuel des exportations de Novorossiysk s'élève à {C1} Mb, soit une hausse significative par rapport au mois précédent.",
+     "Les stocks commerciaux américains sont légèrement inférieurs à la moyenne de 5 ans (-3,6 Mb) [D12], offrant une marge de substitution limitée."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-10T15:44:41.431249Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-houston",
+    "commodity": "oil",
+    "title": "Valero Energy Corp a acquis un site de raffinage à Houston pour 320,5 millions de dollars.",
+    "date": "2026-12-09",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F28",
+     "F29",
+     "F30",
+     "F31"
+    ],
+    "modules": [
+     "raffinage",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F28",
+     "claim": "Valero Energy Corp a acquis un site de raffinage à Houston pour 320,5 millions de dollars.",
+     "quote": "Valero Energy Corp has consummated the acquisition of a former refining site on the Houston Ship Channel in Texas from LyondellBasell Industries NV for $320.5 million.",
+     "article_id": "A0f6b84a328",
+     "entities": [
+      "Valero Energy Corp",
+      "LyondellBasell Industries NV",
+      "Houston"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage"
+     ],
+     "impact": 2,
+     "numbers": [
+      "320.5",
+      "3.205e+08"
+     ],
+     "evidence": [
+      {
+       "article_id": "A0f6b84a328",
+       "url": "https://www.rigzone.com/news/valero_completes_houston_refinery_acquisition_targets_2027_restart-09-dec-2026-185275-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Valero Energy Corp has consummated the acquisition of a former refining site on the Houston Ship Channel in Texas from LyondellBasell Industries NV for $320.5 million.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F29",
+     "claim": "La capacité de traitement de la raffinerie sera de 165 000 barils par jour lorsqu’elle sera relancée en 2027.",
+     "quote": "Valero expects to add 165,000 barrels per day (bpd) of light sweet crude processing capacity when it restarts the facility by yearend 2027",
+     "article_id": "A0f6b84a328",
+     "entities": [
+      "Valero",
+      "Houston"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage"
+     ],
+     "impact": 2,
+     "numbers": [
+      "165000",
+      "165",
+      "2027"
+     ],
+     "evidence": [
+      {
+       "article_id": "A0f6b84a328",
+       "url": "https://www.rigzone.com/news/valero_completes_houston_refinery_acquisition_targets_2027_restart-09-dec-2026-185275-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Valero expects to add 165,000 barrels per day (bpd) of light sweet crude processing capacity when it restarts the facility by yearend 2027",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F30",
+     "claim": "La transaction comprend 13,5 millions de barils de capacité de stockage, des quais maritimes, des installations de chargement ferroviaire et des racks routiers.",
+     "quote": "The acquisition includes 13.5 million barrels of storage capacity, marine docks, rail loading facilities and truck racks",
+     "article_id": "A0f6b84a328",
+     "entities": [
+      "Valero",
+      "LyondellBasell"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "stocks"
+     ],
+     "impact": 2,
+     "numbers": [
+      "13.5",
+      "1.35e+07"
+     ],
+     "evidence": [
+      {
+       "article_id": "A0f6b84a328",
+       "url": "https://www.rigzone.com/news/valero_completes_houston_refinery_acquisition_targets_2027_restart-09-dec-2026-185275-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "The acquisition includes 13.5 million barrels of storage capacity, marine docks, rail loading facilities and truck racks",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F31",
+     "claim": "La raffinerie a cessé ses opérations en février 2025 après que LyondellBasell a annoncé son retrait du raffinage en 2022.",
+     "quote": "The facility ultimately ceased operations in February 2025, according to LyondellBasell.",
+     "article_id": "A0f6b84a328",
+     "entities": [
+      "LyondellBasell",
+      "Houston"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage"
+     ],
+     "impact": 1,
+     "numbers": [
+      "2025"
+     ],
+     "evidence": [
+      {
+       "article_id": "A0f6b84a328",
+       "url": "https://www.rigzone.com/news/valero_completes_houston_refinery_acquisition_targets_2027_restart-09-dec-2026-185275-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "The facility ultimately ceased operations in February 2025, according to LyondellBasell.",
        "match_score": 100.0
       }
      ],
@@ -706,11 +951,110 @@
    ],
    "brief": true,
    "summary": {
-    "event_id": "E-840-rupee",
-    "title": "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee.",
+    "event_id": "E-840-houston",
+    "title": "Valero Energy Corp a acquis un site de raffinage à Houston pour 320,5 millions de dollars.",
     "bullets": [
-     "Les prix du pétrole brut ont baissé, soutenant la hausse du rupee. [F8]",
-     "Le rupee a gagné 3 paise contre le dollar américain. [F9]"
+     "Valero Energy Corp a acquis un site de raffinage à Houston pour 320,5 millions de dollars. [F28]",
+     "La capacité de traitement de la raffinerie sera de 165 000 barils par jour lorsqu’elle sera relancée en 2027. [F29]",
+     "La transaction comprend 13,5 millions de barils de capacité de stockage, des quais maritimes, des installations de chargement ferroviaire et des racks routiers. [F30]",
+     "La raffinerie a cessé ses opérations en février 2025 après que LyondellBasell a annoncé son retrait du raffinage en 2022. [F31]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-xx-divers",
+    "commodity": "oil",
+    "title": "DHT a acquis les contrats de construction de dix VLCCs auprès de Quantum Crude Tankers.",
+    "date": "2026-12-09",
+    "site_id": null,
+    "country_iso": null,
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F17",
+     "F20"
+    ],
+    "modules": [
+     "flux"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F17",
+     "claim": "DHT a acquis les contrats de construction de dix VLCCs auprès de Quantum Crude Tankers.",
+     "quote": "DHT has acquired ten companies, each holding contracts to build a very large crude carrier (VLCC), from Quantum Crude Tankers (QCT)",
+     "article_id": "A784d2160d2",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A784d2160d2",
+       "url": "https://www.offshore-technology.com/news/dht-acquires-contracts-ten-new-vlccs-qct/",
+       "domain": "offshore-technology.com",
+       "origin": "offshore-technology.com",
+       "quote": "DHT has acquired ten companies, each holding contracts to build a very large crude carrier (VLCC), from Quantum Crude Tankers (QCT)",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F20",
+     "claim": "L’acquisition augmentera la flotte VLCC de DHT d’environ 40 % et réduira l’âge moyen de la flotte de 2018 à 2021.",
+     "quote": "This acquisition marks a significant increase in DHT’s VLCC fleet, raising the vessel count by about 40%. The company indicated that the addition of these tankers would shift the average age of its fleet from 2018 to 2021.",
+     "article_id": "A784d2160d2",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [
+      "40",
+      "2018",
+      "2021"
+     ],
+     "evidence": [
+      {
+       "article_id": "A784d2160d2",
+       "url": "https://www.offshore-technology.com/news/dht-acquires-contracts-ten-new-vlccs-qct/",
+       "domain": "offshore-technology.com",
+       "origin": "offshore-technology.com",
+       "quote": "This acquisition marks a significant increase in DHT’s VLCC fleet, raising the vessel count by about 40%. The company indicated that the addition of these tankers would shift the average age of its fl",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-xx-divers",
+    "title": "DHT a acquis les contrats de construction de dix VLCCs auprès de Quantum Crude Tankers.",
+    "bullets": [
+     "DHT a acquis les contrats de construction de dix VLCCs auprès de Quantum Crude Tankers. [F17]",
+     "L’acquisition augmentera la flotte VLCC de DHT d’environ 40 % et réduira l’âge moyen de la flotte de 2018 à 2021. [F20]"
     ]
    },
    "analysis": null,
@@ -735,10 +1079,10 @@
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F10",
-     "F11",
-     "F12",
-     "F13"
+     "F1",
+     "F2",
+     "F3",
+     "F4"
     ],
     "modules": [
      "demande",
@@ -749,7 +1093,7 @@
    },
    "facts": [
     {
-     "id": "F10",
+     "id": "F1",
      "claim": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État.",
      "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
      "article_id": "A9e5086861d",
@@ -778,7 +1122,7 @@
      "reject_reason": null
     },
     {
-     "id": "F11",
+     "id": "F2",
      "claim": "La demande de carburant jet est particulièrement forte en Alaska en raison de la nécessité des voyages aériens pour relier les communautés éloignées.",
      "quote": "Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities.",
      "article_id": "A9e5086861d",
@@ -806,7 +1150,7 @@
      "reject_reason": null
     },
     {
-     "id": "F12",
+     "id": "F3",
      "claim": "La demande de carburant distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime.",
      "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both people and goods throughout the state.",
      "article_id": "A9e5086861d",
@@ -835,7 +1179,7 @@
      "reject_reason": null
     },
     {
-     "id": "F13",
+     "id": "F4",
      "claim": "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage sur le North Slope.",
      "quote": "The North Slope contains some of the largest conventional oil fields in North America. Production from the North Slope gathers into Prudhoe Bay on the northern coast of Alaska where two refineries manufacture diesel fuel used directly in field operations.",
      "article_id": "A9e5086861d",
@@ -871,10 +1215,10 @@
     "event_id": "E-840-alaska",
     "title": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés…",
     "bullets": [
-     "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État. [F10]",
-     "La demande de carburant jet est particulièrement forte en Alaska en raison de la nécessité des voyages aériens pour relier les communautés éloignées. [F11]",
-     "La demande de carburant distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime. [F12]",
-     "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage sur le North Slope. [F13]"
+     "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État. [F1]",
+     "La demande de carburant jet est particulièrement forte en Alaska en raison de la nécessité des voyages aériens pour relier les communautés éloignées. [F2]",
+     "La demande de carburant distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime. [F3]",
+     "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage sur le North Slope. [F4]"
     ]
    },
    "analysis": null,
@@ -899,10 +1243,10 @@
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F18",
-     "F19",
-     "F20",
-     "F21"
+     "F9",
+     "F10",
+     "F11",
+     "F12"
     ],
     "modules": [
      "demande",
@@ -912,7 +1256,7 @@
    },
    "facts": [
     {
-     "id": "F18",
+     "id": "F9",
      "claim": "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année, atteignant 716 millions de tonnes, un record de baisse.",
      "quote": "Oil consumption in the world's top crude buyer is forecast to fall about 8 percent this year to 716 million tons",
      "article_id": "Abc3083c9f6",
@@ -944,7 +1288,7 @@
      "reject_reason": null
     },
     {
-     "id": "F19",
+     "id": "F10",
      "claim": "La consommation de carburant routier en Chine devrait chuter de 9,5 % cette année, tandis que la consommation de diesel devrait diminuer de 12 %.",
      "quote": "consumption of gasoline is expected to slump 9.5 percent this year and diesel by 12 percent",
      "article_id": "Abc3083c9f6",
@@ -975,7 +1319,7 @@
      "reject_reason": null
     },
     {
-     "id": "F20",
+     "id": "F11",
      "claim": "La capacité de raffinage en Chine devrait diminuer à 920 millions de tonnes par an en 2027, contre 937 millions de tonnes en 2026.",
      "quote": "Refining capacity is also expected to fall to 920 million tons a year, from 937 million tons in 2026",
      "article_id": "Abc3083c9f6",
@@ -1009,9 +1353,9 @@
      "reject_reason": null
     },
     {
-     "id": "F21",
-     "claim": "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente de l’histoire hors pandémie.",
-     "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent, the slowest growth on record excluding the pandemic",
+     "id": "F12",
+     "claim": "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente enregistrée depuis la pandémie.",
+     "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent",
      "article_id": "Abc3083c9f6",
      "entities": [
       "China"
@@ -1031,7 +1375,7 @@
        "url": "https://www.rigzone.com/news/wire/china_oil_demand_at_record_low_following_iran_war_sinopec_says-10-dec-2026-185278-article/?rss=true",
        "domain": "rigzone.com",
        "origin": "rigzone.com",
-       "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent, the slowest growth on record excluding the pandemic",
+       "quote": "Chinese jet fuel usage is forecast to increase this year, but only by 1.4 percent",
        "match_score": 100.0
       }
      ],
@@ -1044,10 +1388,10 @@
     "event_id": "E-156-divers",
     "title": "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année,…",
     "bullets": [
-     "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année, atteignant 716 millions de tonnes, un record de baisse. [F18]",
-     "La consommation de carburant routier en Chine devrait chuter de 9,5 % cette année, tandis que la consommation de diesel devrait diminuer de 12 %. [F19]",
-     "La capacité de raffinage en Chine devrait diminuer à 920 millions de tonnes par an en 2027, contre 937 millions de tonnes en 2026. [F20]",
-     "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente de l’histoire hors pandémie. [F21]"
+     "La demande mondiale de pétrole en Chine devrait diminuer d'environ 8 % cette année, atteignant 716 millions de tonnes, un record de baisse. [F9]",
+     "La consommation de carburant routier en Chine devrait chuter de 9,5 % cette année, tandis que la consommation de diesel devrait diminuer de 12 %. [F10]",
+     "La capacité de raffinage en Chine devrait diminuer à 920 millions de tonnes par an en 2027, contre 937 millions de tonnes en 2026. [F11]",
+     "La consommation de carburant pour l’aviation chinoise devrait augmenter de 1,4 % cette année, la croissance la plus lente enregistrée depuis la pandémie. [F12]"
     ]
    },
    "analysis": null,
@@ -1093,7 +1437,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 8.56,
+   "value": 8.61,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1111,7 +1455,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 82.99,
+   "value": 82.14,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1120,7 +1464,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 4.62,
+   "value": 4.36,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1129,7 +1473,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 90.7,
+   "value": 89.98,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1138,7 +1482,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 8.33,
+   "value": 7.61,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1147,7 +1491,7 @@
   {
    "id": "D10",
    "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
-   "value": 34.81,
+   "value": 34.98,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1228,7 +1572,7 @@
   {
    "id": "D19",
    "label": "Prix moyen du Gazole en France (10 décembre 2026)",
-   "value": 2.02,
+   "value": 2.019,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1237,7 +1581,7 @@
   {
    "id": "D20",
    "label": "Part des taxes dans le prix du Gazole",
-   "value": 46.7,
+   "value": 46.8,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1264,7 +1608,7 @@
   {
    "id": "D23",
    "label": "Prix moyen du SP95 en France (10 décembre 2026)",
-   "value": 1.982,
+   "value": 1.981,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
