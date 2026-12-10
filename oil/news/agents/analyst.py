@@ -26,13 +26,15 @@ Règles d'écriture :
   aux prévisions et aux effets probables (durée, substitution, prix), jamais à un fait.
 - Un fait en source unique s'écrit « selon <média> » ; ne le dis jamais confirmé.
 - Chaque chiffre vient d'un fait ou d'une donnée et porte sa référence ; recopie-le tel quel (virgule décimale).
+  Aucun autre chiffre : ni ordre de grandeur connu, ni pourcentage calculé de tête.
+- Les références s'écrivent toujours entre crochets : [F2], [D3].
 - Pour un calcul, déclare-le dans `calculations` (formule avec des chiffres des faits ou des données)
   et écris {Cx} dans le texte : il sera exécuté par code. N'écris jamais le résultat toi-même.
 Règles de raisonnement, vérifiées par le desk :
 - Brut et produits raffinés sont deux marchés. Essence, diesel et kérosène ne vont pas dans les stocks de brut.
   Un problème de raffinerie pèse d'abord sur les cracks et le prix des produits, et réduit la demande de brut.
-- Proportion : un événement local de quelques dizaines de milliers de barils par jour n'a pas d'effet
-  mesurable sur le Brent (marché mondial d'environ 100 millions de b/j). Dis-le au lieu d'inventer un effet.
+- Proportion : un événement local de quelques dizaines de milliers de barils par jour est négligeable à l'échelle
+  du marché mondial. Dis-le au lieu d'inventer un effet.
 - Sens des indicateurs : Brent − WTI s'élargit quand l'offre hors États-Unis se tend ou quand les exportations
   américaines sont contraintes ; une backwardation plus forte signale une tension immédiate ; des cracks
   en hausse signalent des produits rares par rapport au brut.
@@ -61,13 +63,20 @@ class _Out(Analysis):
 
 
 def analyse(llm: LLM, event: Event, facts: list[Fact], data: list[DataPoint],
-            allowed: set[float], feedback: str = "") -> tuple[Analysis | None, list[DataPoint], list[str]]:
+            allowed: set[float], feedback: str = "",
+            previous: Analysis | None = None) -> tuple[Analysis | None, list[DataPoint], list[str]]:
     flines = [f"[{f.id}] ({f.status.value}, {f.evidence[0].domain if f.evidence else '?'}) {f.claim} — « {f.quote} »"
               for f in facts]
     dlines = [f"[{d.id}] {d.label} = {d.value:g} {d.unit}" for d in data]
     user = (f"KEY: {event.id}\nÉvénement : {event.title}\n\nFaits :\n" + "\n".join(flines) +
             "\n\nDonnées :\n" + "\n".join(dlines))
-    if feedback:
+    if feedback and previous:
+        # Révision ciblée : réécrire tout l'avis ferait apparaître de nouvelles erreurs.
+        prev = "\n".join(f"[{s.key}] {s.text}" for s in previous.sections)
+        user += (f"\n\nTa version précédente :\n{prev}\n\nLe contrôleur y a relevé :\n{feedback}\n"
+                 "Corrige UNIQUEMENT ces passages : supprime la phrase fautive, ou réécris-la avec un appui "
+                 "[Fx]/[Dx]. Garde tout le reste mot pour mot, ainsi que les mêmes clés de section.")
+    elif feedback:
         user += f"\n\nCorrige ces problèmes relevés par le contrôleur :\n{feedback}"
     out = ask(llm, "analyst", SYSTEM, user, _Out)
     if not out:

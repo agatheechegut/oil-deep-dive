@@ -285,9 +285,10 @@ function withRefs(text, facts, dps, comp) {
   });
 }
 function eventHtml(e, dps) {
+  if (e.data_snapshot) dps = new Map([...dps, ...e.data_snapshot.map(d => [d.id, d])]);   // chiffres du jour de l'analyse
   const facts = new Map(e.facts.map(f => [f.id, f])), comp = new Map((e.computed || []).map(c => [c.id, c]));
   const a = e.analysis;
-  return `<div class="event"><div class="meta">${chip(e.event.status)} ${e.event.date ? dayFr(e.event.date) : ''} ${(e.event.modules || []).map(m => `<span class="chip mod">${esc(MODS[m] || m)}</span>`).join('')} <span class="chip">À relire</span></div>
+  return `<div class="event"><div class="meta">${chip(e.event.status)} ${e.event.date ? dayFr(e.event.date) : ''} ${(e.event.modules || []).map(m => `<span class="chip mod">${esc(MODS[m] || m)}</span>`).join('')} <span class="chip">À relire</span>${e.carried_over ? ` <span class="chip">Analyse du passage du ${dayFr(e.carried_over)}</span>` : ''}</div>
     <h3>${esc(e.event.title)}</h3>
     <ul class="bul">${e.summary.bullets.map(b => `<li>${withRefs(b, facts, dps, comp)}</li>`).join('')}</ul>
     ${a ? `<div class="ana"><div class="meta" style="margin-bottom:6px">Analyse : impact ${esc(a.impact_direction)}, ${esc(a.horizon)}, confiance ${nf(a.confidence * 100, 0)} %</div>
