@@ -88,6 +88,47 @@ def readings(m: re.Match, text: str) -> list[tuple[float, float, bool]]:
     return out
 
 
+_FR_SCALE = {1e9: ("milliard", "milliards"), 1e6: ("million", "millions"), 1e3: ("millier", "milliers")}
+
+
+def _scaled(text: str) -> list[tuple[float, float, re.Match, re.Match]]:
+    """(valeur de base, multiplicateur, nombre, mot d'échelle) pour chaque « 716 million(s) » du texte."""
+    out = []
+    for m in _NUM_RE.finditer(text):
+        sc = _SCALE_RE.match(text, m.end())
+        if not sc:
+            continue
+        try:
+            base = readings(m, text)[0][0]
+        except ValueError:
+            continue
+        k = next(v for w, v in _SCALES if sc.group(1).lower().startswith(w))
+        out.append((base, k, m, sc))
+    return out
+
+
+def fix_scale_words(claim: str, quote: str) -> str:
+    """Corrige un ordre de grandeur mal traduit : « 716 million tons » rendu par « 716 milliards de tonnes »
+    redevient « 716 millions ». Le mot de la citation fait foi ; un nombre sans mot d'échelle n'est pas touché."""
+    in_quote = {}
+    for base, k, _, _ in _scaled(quote):
+        in_quote.setdefault(base, set()).add(k)
+    for base, k, m, sc in reversed(_scaled(claim)):
+        ks = in_quote.get(base)
+        if ks and k not in ks and len(ks) == 1:
+            good = next(iter(ks))
+            if good in _FR_SCALE:
+                word = _FR_SCALE[good][1 if base >= 2 else 0]
+                start = sc.start(1)
+                claim = claim[:start] + word + claim[sc.end(1):]
+    return claim
+
+
+def fr_decimals(text: str) -> str:
+    """Virgule décimale française dans un texte publié : « 17.15 $/b » devient « 17,15 $/b »."""
+    return re.sub(r"(?<![\w.])(\d+)\.(\d+)(?!\w|\.\d)", r"\1,\2", text)
+
+
 def extract_numbers(text: str) -> list[float]:
     """Chiffres significatifs d'un texte, avec toutes leurs lectures (ignore les références [F1])."""
     clean = _REF_RE.sub(" ", text)
