@@ -7,6 +7,7 @@ feedparser>=6.0
 trafilatura>=1.12
 rapidfuzz>=3.9
 pypdf>=4.0
+openpyxl>=3.1         # bulletin pétrolier de l'UE (xlsx)
 tzdata>=2024.1      # fuseaux horaires sous Windows
 pytest>=8.0
 anthropic>=0.40     # optionnel : seulement si tu utilises Claude (payant)
