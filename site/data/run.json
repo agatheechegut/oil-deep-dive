@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:08:22+00:00",
+ "updated": "2026-12-10T13:20:35+00:00",
  "mode": "live",
  "sources_en_erreur": 1,
  "news": {
@@ -43,5 +43,6 @@
     "reason": "chiffres absents de la citation : [2027.0]"
    }
   ]
- }
+ },
+ "news_skipped": "passage déclenché par une modification du code"
 }
