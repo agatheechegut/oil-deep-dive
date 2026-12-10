@@ -43,6 +43,7 @@ class Fact(BaseModel):
     site_id: Optional[str] = None
     country_iso: Optional[str] = None
     modules: list[str] = []         # onglets concernés : prix, stocks, flux...
+    impact: int = 1                 # effet sur le marché : 0 contexte, 1 faible, 2 notable, 3 direct
     numbers: list[str] = []         # chiffres présents dans la citation
     evidence: list[Evidence] = []
     status: Status = Status.SINGLE

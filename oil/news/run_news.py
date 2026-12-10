@@ -9,6 +9,7 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from ..paths import CACHE, FIXTURES, SITE_DATA, config, ensure_fixtures
@@ -65,15 +66,39 @@ def _cluster(facts) -> list[Event]:
     return events
 
 
-def _score(ev: Event, by_id) -> float:
+# Poids des modules pour classer les événements : ce qui touche l'offre, les prix et la géopolitique d'abord.
+MODULE_WEIGHT = {"prix": 3, "offre": 3, "geopolitique": 3, "stocks": 2, "spreads": 2, "raffinage": 2,
+                 "flux": 2, "demande": 2, "politique": 1}
+
+
+def _top_impact(ev: Event, by_id) -> int:
+    return max((by_id[i].impact for i in ev.fact_ids), default=0)
+
+
+def _score(ev: Event, by_id, today: date | None = None) -> float:
+    """Priorité d'analyse : effet sur le marché d'abord, puis modules, confirmations et fraîcheur.
+    Un long article explicatif donne beaucoup de faits mais peu d'impact : il ne passe plus devant."""
     fs = [by_id[i] for i in ev.fact_ids]
-    origins = {e.origin for f in fs for e in f.evidence}
-    return 3 * sum(f.status == Status.CONFIRMED for f in fs) + len(fs) + len(origins)
+    impacts = sorted((f.impact for f in fs), reverse=True)
+    score = 10 * (impacts[0] if impacts else 0) + 2 * sum(impacts[1:3])
+    score += max((MODULE_WEIGHT.get(m, 1) for m in ev.modules), default=0)
+    score += 3 * sum(f.status == Status.CONFIRMED for f in fs) + len({e.origin for f in fs for e in f.evidence})
+    if ev.date and today:
+        age = (today - date.fromisoformat(ev.date)).days
+        score += 4 if age <= 1 else 2 if age <= 3 else 0
+    return score
 
 
 def _brief(ev: Event, efacts) -> Summary:
     title = efacts[0].claim if len(efacts[0].claim) <= 90 else efacts[0].claim[:87].rsplit(" ", 1)[0] + "…"
     return Summary(event_id=ev.id, title=title, bullets=[f"{f.claim} [{f.id}]" for f in efacts[:5]])
+
+
+def _has_analyses(path: Path) -> bool:
+    try:
+        return any(e.get("analysis") for e in json.loads(path.read_text(encoding="utf-8")).get("events", []))
+    except (OSError, ValueError):
+        return False
 
 
 def _lead_facts(efacts, n: int = 8):
@@ -123,26 +148,31 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
                   "rejetes": n_rej})
 
     by_id = {f.id: f for f in facts}
-    events = sorted(_cluster(facts), key=lambda e: -_score(e, by_id))
+    events = _cluster(facts)
+    for ev in events:
+        dates = [articles[by_id[i].article_id].published for i in ev.fact_ids if articles[by_id[i].article_id].published]
+        ev.date = max(dates).date().isoformat() if dates else None
+    today = datetime.now(timezone.utc).date()
+    events.sort(key=lambda e: -_score(e, by_id, today))
     published, n_analysed, n_briefs = [], 0, 0
     data_allowed = {d.value for d in data}
     for d in data:
         data_allowed |= set(extract_numbers(d.label))
-    for rank, ev in enumerate(events):
+    for ev in events:
         efacts = [by_id[i] for i in ev.fact_ids]
-        dates = [articles[f.article_id].published for f in efacts if articles[f.article_id].published]
-        ev.date = max(dates).date().isoformat() if dates else None
         allowed = set(data_allowed)
         for f in efacts:
             allowed |= set(extract_numbers(f.quote))
         known = {f.id for f in efacts} | {d.id for d in data}
         record = {"event": ev.model_dump(), "facts": [f.model_dump(mode="json") for f in efacts]}
 
-        if rank >= max_events:   # brève sans IA : économise le quota
+        if n_analysed >= max_events or _top_impact(ev, by_id) == 0:   # brève sans IA : économise le quota
             br = _brief(ev, efacts)
             n_briefs += 1
+            reason = ("Brève : article de contexte, sans effet direct sur le marché." if _top_impact(ev, by_id) == 0
+                      else "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).")
             record.update({"brief": True, "summary": br.model_dump(), "analysis": None, "computed": [],
-                           "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+                           "analysis_withheld_reason": reason,
                            "control": {"passed": True, "issues": [], "ungrounded_numbers": [], "unknown_refs": [],
                                        "needs_human_review": True}})
             record["event"]["title"] = br.title
@@ -184,7 +214,11 @@ def run(datapoints: list[dict], offline: bool = False, days: int = 4, max_articl
     trace.append({"agent": "controleur", "analyses_validees": sum(1 for p in published if p.get("analysis"))})
 
     news_path = out / "news.json"
-    if published or not news_path.exists():
+    starved = (not offline and not any(p.get("analysis") for p in published)
+               and any("quota" in i for i in getattr(llm, "log", [])) and _has_analyses(news_path))
+    if starved:   # quota épuisé : on garde les analyses déjà publiées plutôt que des brèves
+        trace.append({"agent": "publication", "note": "quota épuisé, aucune analyse : news précédentes conservées"})
+    elif published or not news_path.exists():
         news_path.write_text(json.dumps({"updated": now, "mode": "test" if offline else "live", "events": published,
                                          "datapoints": [d.model_dump() for d in data]},
                                         ensure_ascii=False, indent=1, default=str), encoding="utf-8")

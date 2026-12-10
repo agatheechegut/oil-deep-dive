@@ -99,3 +99,49 @@ def test_push_run_keeps_published_news(monkeypatch, tmp_path):
     monkeypatch.setattr(R.market, "build", lambda offline=False: real_build(offline=True))
     log = R.main([])
     assert not called and "news_skipped" in log
+
+
+def test_market_moving_event_ranks_before_long_background_article():
+    from datetime import date
+    from oil.news.models import Event, Evidence
+    def fact(i, impact, mods):
+        return Fact(id=f"F{i}", claim="x", quote="q", article_id="A", impact=impact, modules=mods, status=Status.SINGLE,
+                    evidence=[Evidence(article_id="A", url="u", domain="d", origin="o", quote="q")])
+    background = [fact(i, 0, ["demande", "flux"]) for i in range(1, 5)]       # 4 faits d'un article explicatif
+    attack = [fact(9, 3, ["geopolitique", "flux"])]                          # 1 fait qui bouge le marché
+    by_id = {f.id: f for f in background + attack}
+    ev_bg = Event(id="E1", commodity="oil", title="bg", fact_ids=[f.id for f in background], modules=["demande", "flux"], date="2026-12-07")
+    ev_at = Event(id="E2", commodity="oil", title="at", fact_ids=["F9"], modules=["geopolitique", "flux"], date="2026-12-10")
+    today = date(2026, 12, 10)
+    assert run_news._score(ev_at, by_id, today) > run_news._score(ev_bg, by_id, today)
+    assert run_news._top_impact(ev_bg, by_id) == 0                           # → brève, jamais analysé
+
+
+def test_stories_covered_by_several_outlets_come_first():
+    from oil.news.agents.collector import by_coverage
+    cands = [{"title": "Alaska fuel supply explained", "link": "https://eia.gov/a"},
+             {"title": "Tankers attacked near Fujairah in Gulf of Oman", "link": "https://reuters.com/x"},
+             {"title": "Refinery margins in focus", "link": "https://blog.example/b"},
+             {"title": "Gulf of Oman: tankers attacked off Fujairah", "link": "https://apnews.com/y"}]
+    out = [c["link"] for c in by_coverage(cands, {})]
+    assert set(out[:2]) == {"https://reuters.com/x", "https://apnews.com/y"}
+
+
+def test_quota_starved_run_keeps_previous_analyses(monkeypatch, tmp_path):
+    from oil.news import llm as L
+    from oil.news.agents import collector as C
+    from oil.paths import FIXTURES, config
+    previous = {"updated": "x", "events": [{"analysis": {"sections": []}}]}
+    (tmp_path / "news.json").write_text(json.dumps(previous), encoding="utf-8")
+    arts = C.load_fixture_articles(FIXTURES / "news" / "articles.json", config()["news"]["syndication_groups"])
+    monkeypatch.setattr(run_news.collector, "collect", lambda *a, **k: arts)
+
+    class Starved:
+        name, exhausted = "groq", False
+        def complete_json(self, agent, system, user):
+            self.exhausted = True
+            raise L.LLMUnavailable("groq (m) : quota atteint (429, retry-after 86400 s)")
+    monkeypatch.setattr(run_news, "make_llm", lambda max_calls=None: L.FallbackLLM([Starved()]))
+    log = run_news.run(market.build(offline=True)["datapoints"], offline=False, out=tmp_path)
+    assert json.loads((tmp_path / "news.json").read_text(encoding="utf-8")) == previous
+    assert any("quota épuisé" in t.get("note", "") for t in log["trace"])

@@ -21,9 +21,13 @@ Le site affiche à côté de chaque fait son statut (« confirmé » ou « sourc
 source unique cité normalement n'est PAS un problème.
 Signale uniquement les VRAIS problèmes :
 - affirmation non soutenue par les faits ou données cités ;
-- extrapolation ou prévision présentée comme certaine, sans « hypothèse » ni conditionnel ;
+- prévision ou effet probable présenté comme certain, sans « hypothèse » ni conditionnel ;
 - fait en source unique explicitement présenté comme confirmé ou certain ;
+- erreur de raisonnement de marché : brut et produits raffinés confondus (des produits stockés comme du brut,
+  par exemple), sens d'un spread ou d'un crack inversé, effet sur le Brent sans commune mesure avec les volumes,
+  donnée [Dx] présentée comme causée par l'événement ;
 - conclusion de prix qui ne découle pas du raisonnement.
+Ne signale pas le style, la longueur, ni un fait établi écrit à l'indicatif avec sa référence.
 Format : {"issues": [str]}  (liste vide si tout est correct)"""
 
 
