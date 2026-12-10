@@ -84,3 +84,19 @@ def test_curves_skip_expired_contracts(tmp_path):
         "CLF27.NYM,2026-12-08,82.4\n", encoding="utf-8")
     got = yahoo.fetch_curves(config(), date(2026, 12, 2), offline_dir=tmp_path)
     assert [p["symbol"] for p in got.data["brent"]] == ["BZG27.NYM", "BZH27.NYM"]
+
+
+def test_yahoo_missing_series_is_fetched_again(monkeypatch):
+    import sys
+    import types
+    idx = pd.to_datetime(["2026-12-09", "2026-12-10"])
+
+    def download(tickers, **kw):
+        if isinstance(tickers, list):          # premier appel groupé : Yahoo oublie BZ=F
+            cols = pd.MultiIndex.from_product([["Close"], tickers])
+            return pd.DataFrame([[70.0 if t != "BZ=F" else None for t in tickers]] * 2, index=idx, columns=cols)
+        return pd.DataFrame({"Close": [88.0, 89.0]}, index=idx)   # second essai, ticker seul
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(download=download))
+    got = yahoo.fetch_front(config())
+    assert got.data["BZ=F"] == [("2026-12-09", 88.0), ("2026-12-10", 89.0)]
+    assert got.status.status == "ok"

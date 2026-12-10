@@ -71,6 +71,12 @@ def fetch_front(cfg: dict, offline_dir: Path | None = None) -> Fetched:
             df = yf.download(tickers, period=f"{y['history_years']}y", interval="1d",
                              auto_adjust=False, progress=False, threads=True)
             data = _closes(df, tickers)
+            for t in [t for t in tickers if not data.get(t)]:   # Yahoo omet parfois une série : un second essai
+                try:
+                    data[t] = _closes(yf.download(t, period=f"{y['history_years']}y", interval="1d",
+                                                  auto_adjust=False, progress=False), [t])[t]
+                except Exception:
+                    pass
     except Exception as e:
         return Fetched(st.fail(f"{type(e).__name__} : {e}"), {})
     missing = [t for t in tickers if not data.get(t)]
