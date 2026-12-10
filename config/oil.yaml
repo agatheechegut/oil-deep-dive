@@ -98,6 +98,7 @@ news:
     - {name: Rigzone, url: "https://www.rigzone.com/news/rss/rigzone_latest.aspx"}
     - {name: gCaptain, url: "https://gcaptain.com/feed/"}
     - {name: Offshore Technology, url: "https://www.offshore-technology.com/feed/"}
+    - {name: CNBC Energy, url: "https://www.cnbc.com/id/19836768/device/rss/rss.html"}
   # Reprises d'une même dépêche : une seule origine.
   syndication_groups:
     reuters: [reuters.com, ctvnews.ca, devdiscourse.com, brecorder.com, marketscreener.com, zawya.com, theprint.in]

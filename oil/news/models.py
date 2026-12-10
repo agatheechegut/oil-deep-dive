@@ -98,7 +98,8 @@ class Analysis(BaseModel):
 class ControlReport(BaseModel):
     event_id: str
     passed: bool
-    issues: list[str] = []
+    issues: list[str] = []          # erreurs bloquantes
+    notes: list[str] = []           # remarques du contrôleur, non bloquantes
     ungrounded_numbers: list[str] = []
     unknown_refs: list[str] = []
     needs_human_review: bool = True

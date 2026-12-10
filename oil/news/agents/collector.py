@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from ..checks import domain_of, origin_of
 from ..models import Article
 
 UA = "Mozilla/5.0 (compatible; OilDeepDive/0.1; +https://github.com/agatheechegut/oil-deep-dive)"
+GDELT_WAIT = 15   # secondes avant un nouvel essai après un refus de GDELT
 _robots: dict = {}
 
 
@@ -64,14 +66,22 @@ def gdelt_candidates(ncfg: dict, days: int) -> list[dict]:
     g = ncfg.get("gdelt")
     if not g:
         return []
-    try:
-        r = httpx.get(g["url"], params={"query": g["query"], "mode": "ArtList", "format": "json",
-                                        "maxrecords": str(g.get("max_records", 40)), "timespan": f"{days}d",
-                                        "sort": "DateDesc"}, headers={"User-Agent": UA}, timeout=30)
-        r.raise_for_status()
-        arts = r.json().get("articles", [])
-    except Exception as e:
-        print(f"[collector] GDELT indisponible : {type(e).__name__} {e}")
+    params = {"query": g["query"], "mode": "ArtList", "format": "json", "maxrecords": str(g.get("max_records", 40)),
+              "timespan": f"{days}d", "sort": "DateDesc"}
+    arts = None
+    for attempt in range(3):   # GDELT limite le débit (429) : on réessaie en espaçant les appels
+        try:
+            r = httpx.get(g["url"], params=params, headers={"User-Agent": UA}, timeout=30)
+            if r.status_code == 429 and attempt < 2:
+                time.sleep(GDELT_WAIT * (attempt + 1))
+                continue
+            r.raise_for_status()
+            arts = r.json().get("articles", [])
+            break
+        except Exception as e:
+            print(f"[collector] GDELT indisponible : {type(e).__name__} {str(e)[:120]}")
+            return []
+    if arts is None:
         return []
     out = []
     for a in arts:
@@ -112,6 +122,7 @@ def collect(cfg: dict, cache_dir: Path, days: int = 4, limit: int = 60) -> list[
     excl = [k.lower() for k in cfg.get("exclude_keywords", [])]
     groups = cfg.get("syndication_groups", {})
     seen: list[Article] = []
+    fetches = [0]
 
     def consider(title, summary, url, pub, feed_name, require_kw=True) -> str:
         blob = (title + " " + summary).lower()
@@ -122,39 +133,57 @@ def collect(cfg: dict, cache_dir: Path, days: int = 4, limit: int = 60) -> list[
         origin = origin_of(url, groups)
         if any(a.url == url or (a.origin == origin and fuzz.token_set_ratio(a.title, title) > 90) for a in seen):
             return "doublon"
+        # Le texte est lu tout de suite : un article payant ou illisible ne prend pas la place d'un autre.
+        if fetches[0] >= 4 * limit:
+            return "plafond_lectures"
+        fetches[0] += 1
+        try:
+            text = fetch_text(url, cache_dir)
+        except Exception as exc:
+            print(f"[collector] texte indisponible {url}: {type(exc).__name__} {str(exc)[:100]}")
+            return "illisible"
+        if len(text) <= 300:
+            return "illisible"
         seen.append(Article(id=_id(url), url=url, domain=domain_of(url), origin=origin,
-                            title=title, published=pub, feed=feed_name))
+                            title=title, published=pub, feed=feed_name, text=text))
         return "retenu"
 
+    gcounts: dict[str, int] = {}
     for c in by_coverage(gdelt_candidates(cfg, days), groups):   # la requête GDELT cible déjà le pétrole
         if len(seen) >= max(1, limit // 2):
             break
-        consider(c["title"], "", c["link"], c["published"], "GDELT", require_kw=False)
+        r = consider(c["title"], "", c["link"], c["published"], "GDELT", require_kw=False)
+        gcounts[r] = gcounts.get(r, 0) + 1
+    if gcounts:
+        print(f"[collector] GDELT : {gcounts}")
 
+    # Flux RSS lus à tour de rôle (un article retenu par flux et par tour) : plusieurs médias,
+    # donc des faits qui peuvent être confirmés par une seconde origine.
+    feeds = []
     for feed in cfg["feeds"]:
-        if len(seen) >= limit:
-            break
         parsed = feedparser.parse(feed["url"], agent=UA)
-        n_total, counts = len(parsed.entries), {}
-        status = getattr(parsed, "status", "?")
-        for e in parsed.entries:
-            pub = datetime(*e.published_parsed[:6], tzinfo=timezone.utc) if e.get("published_parsed") else None
-            r = consider(e.get("title", ""), e.get("summary", ""), e.get("link", ""), pub, feed["name"])
-            counts[r] = counts.get(r, 0) + 1
-            if len(seen) >= limit:
-                break
-        err = f" ERREUR : {parsed.bozo_exception}" if getattr(parsed, "bozo", 0) and not n_total else ""
-        print(f"[collector] {feed['name']} : HTTP {status}, {n_total} articles, {counts}{err}")
+        err = f" ERREUR : {parsed.bozo_exception}" if getattr(parsed, "bozo", 0) and not parsed.entries else ""
+        feeds.append({"name": feed["name"], "entries": list(parsed.entries), "pos": 0, "counts": {},
+                      "status": getattr(parsed, "status", "?"), "err": err})
+    progress = True
+    while len(seen) < limit and progress:
+        progress = False
+        for f in feeds:
+            while f["pos"] < len(f["entries"]) and len(seen) < limit:
+                e = f["entries"][f["pos"]]
+                f["pos"] += 1
+                progress = True
+                pub = datetime(*e.published_parsed[:6], tzinfo=timezone.utc) if e.get("published_parsed") else None
+                r = consider(e.get("title", ""), e.get("summary", ""), e.get("link", ""), pub, f["name"])
+                f["counts"][r] = f["counts"].get(r, 0) + 1
+                if r == "retenu":
+                    break
+    for f in feeds:
+        print(f"[collector] {f['name']} : HTTP {f['status']}, {len(f['entries'])} articles, {f['counts']}{f['err']}")
 
-    for a in seen:
-        try:
-            a.text = fetch_text(a.url, cache_dir)
-        except Exception as exc:  # page inaccessible : l'article ne pourra pas être vérifié
-            a.text = ""
-            print(f"[collector] texte indisponible {a.url}: {exc}")
-    kept = [a for a in seen if len(a.text) > 300]
-    print(f"[collector] {len(seen)} articles retenus, {len(kept)} avec un texte lisible")
-    return kept
+    print(f"[collector] {len(seen)} articles retenus (texte lisible), {fetches[0]} pages lues, "
+          f"origines : {sorted({a.origin for a in seen})}")
+    return seen
 
 
 def load_fixture_articles(path: Path, groups: dict) -> list[Article]:
