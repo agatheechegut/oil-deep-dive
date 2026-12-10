@@ -321,3 +321,68 @@ def test_english_text_is_detected():
     from oil.news.checks import looks_english
     assert looks_english("Six tankers idling near Fujairah and Sohar avoid transfers outside the Strait of Hormuz.")
     assert not looks_english("Des pétroliers évitent la zone de Fujairah et attendent dans le golfe d'Oman.")
+
+
+def test_same_place_named_differently_is_one_event():
+    from oil.news.models import Evidence
+    def fact(i, art, ents):
+        return Fact(id=f"F{i}", claim="c", quote="q", article_id=art, entities=ents, impact=3,
+                    evidence=[Evidence(article_id=art, url=f"https://{art}.com", domain="d", origin=art, quote="q")])
+    facts = [fact(1, "A1", ["Oman", "UAE", "Hormuz"]), fact(2, "A2", ["Strait of Hormuz"]),
+             fact(3, "A3", ["détroit d'Ormuz", "Fujairah"]), fact(4, "A4", ["Novorossiysk", "Russia"])]
+    events = run_news._cluster(facts)
+    assert sorted(len(e.fact_ids) for e in events) == [1, 3]
+    assert any(e.id.endswith("hormuz") for e in events)
+
+
+def test_old_analysis_on_a_subject_covered_today_is_not_repeated(tmp_path):
+    from datetime import date
+    prev = {"updated": "2026-12-09T21:50:00+00:00", "events": [
+        {"event": {"id": "E-784-oman", "date": "2026-12-09"}, "analysis": {"sections": []},
+         "facts": [{"entities": ["Gulf of Oman", "Hormuz"]}]}]}
+    (tmp_path / "news.json").write_text(json.dumps(prev), encoding="utf-8")
+    new = [{"event": {"id": "E-784-hormuz"}, "analysis": {"sections": []},
+            "facts": [{"entities": ["Strait of Hormuz"]}]}]
+    assert run_news._carry_over(tmp_path / "news.json", new, date(2026, 12, 10)) == []
+
+
+def _hormuz_analysis(subst):
+    secs = [AnalysisSection(key="quoi", title="Quoi", text="Des pétroliers évitent les transferts STS hors d'Hormuz [F1]."),
+            AnalysisSection(key="ampleur", title="Ampleur", text="Six navires sont concernés [F1]."),
+            AnalysisSection(key="substitution", title="Substitution", text=subst),
+            AnalysisSection(key="prix_risque", title="Prix", text="Hypothèse : prime de risque sur le Brent [D1].")]
+    return (Summary(event_id="E", bullets=["Des pétroliers évitent la zone [F1]"]),
+            Analysis(event_id="E", flux_touche="transferts STS dans le golfe d'Oman", impact_direction="haussier",
+                     horizon="court terme", confidence=0.5, sections=secs))
+
+
+# phrase publiée par le run #16 : elle propose comme alternative ce que les faits disent évité
+RUN16 = ("Les exportations peuvent être maintenues via les transferts STS déjà en place dans le golfe d'Oman, qui offrent "
+         "une capacité de contournement du détroit d'Hormuz, et les stocks de brut disponibles dans les terminaux "
+         "régionaux peuvent compenser temporairement la réduction du flux maritime.")
+
+
+def test_substitution_without_support_is_caught_by_code():
+    from oil.news.agents import controller
+    from oil.news.models import ControlReport
+    summ, ana = _hormuz_analysis(RUN16)
+    assert controller.unsupported_substitution(ana) == [RUN16]
+    _, ok = _hormuz_analysis("Hypothèse : l'Arabie saoudite pourrait rediriger des volumes via Yanbu.")
+    assert controller.unsupported_substitution(ok) == []
+    rep = controller.control(_CriticLLM({"erreurs": [], "remarques": []}), "E", summ, ana,
+                             [Fact(id="F1", claim="x", quote="q", article_id="A")], set(), {"F1", "D1"})
+    assert not rep.passed and controller.prune(rep, summ, ana, set(), {"F1", "D1"})
+    sub = next(s for s in ana.sections if s.key == "substitution")
+    assert sub.text == controller.NO_SUBSTITUTE and RUN16 in rep.pruned
+
+
+def test_substitution_flagged_by_reviewer_replaces_the_section():
+    from oil.news.agents import controller
+    summ, ana = _hormuz_analysis("Les transferts STS du golfe d'Oman restent disponibles [F1].")
+    critic = {"erreurs": [], "remarques": [], "substitution_ok": False,
+              "substitution_passage": "Les transferts STS du golfe d'Oman restent disponibles",
+              "substitution_raison": "les faits disent que ces transferts sont évités"}
+    rep = controller.control(_CriticLLM(critic), "E", summ, ana, [Fact(id="F1", claim="x", quote="q", article_id="A")],
+                             set(), {"F1", "D1"})
+    assert not rep.passed and controller.prune(rep, summ, ana, set(), {"F1", "D1"})
+    assert next(s for s in ana.sections if s.key == "substitution").text == controller.NO_SUBSTITUTE

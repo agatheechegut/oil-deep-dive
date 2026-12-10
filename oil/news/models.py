@@ -89,6 +89,7 @@ class AnalysisSection(BaseModel):
 
 class Analysis(BaseModel):
     event_id: str
+    flux_touche: str = ""            # ce qui est perturbé : route, origine, produit (sert au contrôle de la substitution)
     sections: list[AnalysisSection]
     impact_direction: str           # haussier / baissier / neutre
     horizon: str                    # court / moyen / long terme
