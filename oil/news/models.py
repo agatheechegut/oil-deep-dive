@@ -100,6 +100,7 @@ class ControlReport(BaseModel):
     passed: bool
     issues: list[str] = []          # erreurs bloquantes
     notes: list[str] = []           # remarques du contrôleur, non bloquantes
+    pruned: list[str] = []          # phrases retirées au contrôle
     ungrounded_numbers: list[str] = []
     unknown_refs: list[str] = []
     needs_human_review: bool = True
