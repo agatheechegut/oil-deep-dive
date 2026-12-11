@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-10T18:13:58+00:00",
+ "updated": "2026-12-11T11:11:01+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-10T16:20:59+00:00",
+  "updated": "2026-12-11T11:11:02+00:00",
   "offline": false,
   "trace": [
    {
@@ -16,59 +16,60 @@
    },
    {
     "agent": "verificateur",
-    "confirmes": 5,
-    "source_unique": 24,
+    "confirmes": 1,
+    "source_unique": 26,
     "rejetes": 0,
-    "doublons_fusionnes": 0
+    "doublons_fusionnes": 2
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 8,
+    "evenements": 7,
     "analyses": 3,
-    "breves": 5
+    "breves": 4
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Impact de la guerre en Iran sur le prix du carburant",
+      "evenement": "India, troisième importateur mondial de pétrole",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « la baisse de prix observée en novembre est ponctuelle et devrait se maintenir pendant quelques semaines » présente une prévision comme certaine (sans conditionnel ni hypothèse explicite sur la probabilité) alors que les faits ne soutiennent qu'une observation passée et que la mention d'hypothèse est insuffisante pour couvrir l'assertion de maintien dans le temps.",
-       "Le texte répète intégralement les trois premiers paragraphes (faits [F6], [F5], [F7]) avant de les reformuler, ce qui constitue une redondance inutile.",
-       "La phrase « la baisse la plus importante du mois » est ambiguë : elle pourrait signifier la plus forte baisse enregistrée durant le mois de novembre ou la plus forte baisse mensuelle de l'année, alors que le fait [F5] indique simplement qu'il s'agit de la baisse la plus importante du mois (de novembre)."
+       "corrigé : L'affirmation « La guerre US‑Iran, qui a commencé en février, a contribué à la hausse des prix du pétrole [F10] » ajoute une information temporelle (« commencé en février ») qui n'est pas présente dans le fait [F10] ni dans les autres faits fournis, ce qui constitue une affirmation non soutenue par les sources.",
+       "La phrase « ce qui donne un ordre de grandeur du besoin supplémentaire d’importations » est une interprétation analytique du solde mondial [D27] qui ne découle pas directement des faits fournis, bien que ce soit une déduction logique possible."
       ]
      },
      {
-      "evenement": "Pétroliers évitent Hormuz, retards à Fujairah",
+      "evenement": "Exportations et sécurité maritime dans le Golfe Persique",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « L'écart Brent − WTI spot est de 17,15 $/b [D3], reflétant une tension sur l'offre hors États-Unis » interprète la donnée [D3] comme une preuve directe de la tension sur l'offre, alors que l'écart Brent-WTI est structurellement influencé par la géographie des marchés (WTI centré sur les États-Unis, Brent sur l'Europe/Moyen-Orient) et ne constitue pas à lui seul une confirmation causale de la perturbation décrite dans les faits [F26-F29]."
+       "corrigé : « La backwardation Brent spot moins premier mois à terme de 10,61 $/b signale également une tension immédiate du marché [D5]. » : « spot moins premier mois » est la prime du physique, pas la pente de la courbe",
+       "corrigé : Le passage « Les stocks commerciaux de brut aux États‑Unis, hors SPR, s’élèvent à 424,6 Mb, pouvant compenser partiellement une interruption du transit » présente une donnée de marché [D11] comme ayant un effet causal direct sur l'événement géopolitique, alors que les faits ne soutiennent pas que ces stocks compensent spécifiquement l'interruption du transit par Ormuz, mais reflètent simplement le niveau de stockage américain.",
+       "corrigé : C1 rejeté : opérande non sourcé : 2000",
+       "Le passage « Environ 4 500 navires commerciaux ont transité le détroit sous protection militaire américaine » utilise le terme « environ » alors que le fait [F28] indique « Plus de 4 500 », ce qui modifie légèrement la précision quantitative de l'affirmation."
       ]
      },
      {
-      "evenement": "Changements de prix et inflation aux États-Unis en novembre",
+      "evenement": "Prix moyen du carburant aux États-Unis en novembre",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « Les prix du pétrole ont enregistré leur première baisse mensuelle depuis juin » [F2] est légèrement imprécis par rapport au fait source qui indique « pour la première fois en un mois depuis juin », ce qui suggère une baisse sur une période glissante d'un mois plutôt qu'une baisse strictement mensuelle."
+       "Le passage « Le spread Brent − WTI spot (17,15 $/b) {[D3]} reflète la tension sur le marché du brut, tandis que le crack 3‑2‑1 à 35,49 $/b {[D10]} indique la pression sur les produits raffinés » interprète des niveaux de prix comme des indicateurs de tension ou de pression, ce qui n'est pas explicitement soutenu par les faits ou les données fournies."
       ]
      }
     ]
    },
    {
     "agent": "publication",
-    "analyses_conservees": 1
+    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 29
+   "groq": 24
   },
   "llm_incidents": [],
   "rejected": []
- },
- "news_skipped": "passage déclenché par une modification du code"
+ }
 }
