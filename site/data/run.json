@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11T11:11:01+00:00",
+ "updated": "2026-12-12T11:31:40+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-11T11:11:02+00:00",
+  "updated": "2026-12-12T11:31:41+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,51 +12,52 @@
    },
    {
     "agent": "extracteur",
-    "out": 29
+    "out": 32
    },
    {
     "agent": "verificateur",
-    "confirmes": 1,
-    "source_unique": 26,
-    "rejetes": 0,
-    "doublons_fusionnes": 2
+    "confirmes": 0,
+    "source_unique": 27,
+    "rejetes": 5,
+    "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 7,
+    "evenements": 8,
     "analyses": 3,
-    "breves": 4
+    "breves": 5
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "India, troisième importateur mondial de pétrole",
+      "evenement": "Impact du blocus et des attaques sur le pétrole iranien",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « La guerre US‑Iran, qui a commencé en février, a contribué à la hausse des prix du pétrole [F10] » ajoute une information temporelle (« commencé en février ») qui n'est pas présente dans le fait [F10] ni dans les autres faits fournis, ce qui constitue une affirmation non soutenue par les sources.",
-       "La phrase « ce qui donne un ordre de grandeur du besoin supplémentaire d’importations » est une interprétation analytique du solde mondial [D27] qui ne découle pas directement des faits fournis, bien que ce soit une déduction logique possible."
+       "corrigé : Le passage « au moins 66 pétroliers ont été touchés » est trompeur car le fait [F19] précise que les 66 navires touchés sont « majoritairement des pétroliers », ce qui implique que certains ne le sont pas, contrairement à l'affirmation du texte qui les qualifie tous de pétroliers.",
+       "Le passage « Cette quantité représente 3,13 fois les importations nettes de brut des États‑Unis » est une comparaison de flux (Mb/j) qui, bien que mathématiquement correcte, peut être perçue comme une mise en perspective économique directe alors qu'il s'agit d'une simple proportion de volumes."
       ]
      },
      {
-      "evenement": "Exportations et sécurité maritime dans le Golfe Persique",
+      "evenement": "Chine accélère reconstitution stocks brut",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : « La backwardation Brent spot moins premier mois à terme de 10,61 $/b signale également une tension immédiate du marché [D5]. » : « spot moins premier mois » est la prime du physique, pas la pente de la courbe",
-       "corrigé : Le passage « Les stocks commerciaux de brut aux États‑Unis, hors SPR, s’élèvent à 424,6 Mb, pouvant compenser partiellement une interruption du transit » présente une donnée de marché [D11] comme ayant un effet causal direct sur l'événement géopolitique, alors que les faits ne soutiennent pas que ces stocks compensent spécifiquement l'interruption du transit par Ormuz, mais reflètent simplement le niveau de stockage américain.",
-       "corrigé : C1 rejeté : opérande non sourcé : 2000",
-       "Le passage « Environ 4 500 navires commerciaux ont transité le détroit sous protection militaire américaine » utilise le terme « environ » alors que le fait [F28] indique « Plus de 4 500 », ce qui modifie légèrement la précision quantitative de l'affirmation."
+       "corrigé : C1 rejeté : opérande non sourcé : 30",
+       "Le passage « Le canal de transmission vers les prix est l’écart Brent − WTI, qui reflète la prime de risque sur le brut hors États‑Unis » est une interprétation analytique non directement soutenue par les faits [F25-F28] qui se concentrent sur les volumes d'importation et les stocks, bien que ce soit une nuance acceptable dans une analyse de marché."
       ]
      },
      {
-      "evenement": "Prix moyen du carburant aux États-Unis en novembre",
+      "evenement": "Exportations de pétrole brut Venezuela novembre 2025",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « Le spread Brent − WTI spot (17,15 $/b) {[D3]} reflète la tension sur le marché du brut, tandis que le crack 3‑2‑1 à 35,49 $/b {[D10]} indique la pression sur les produits raffinés » interprète des niveaux de prix comme des indicateurs de tension ou de pression, ce qui n'est pas explicitement soutenu par les faits ou les données fournies."
+       "corrigé : L'affirmation « La chute des exportations est observée en novembre 2026 » est trompeuse car le fait [F6] ne précise pas l'année de la chute (seulement « depuis leur pic de mai » et « en novembre »), tandis que l'année 2026 n'est associée qu'aux données de marché [Dx] et à l'incendie de 2025 [F8], créant une confusion temporelle sur la date de l'événement principal.",
+       "corrigé : C1 rejeté : opérande non sourcé : 0.969",
+       "corrigé : C2 rejeté : opérande non sourcé : 0.969",
+       "La phrase « 45 % des exportations de pétrole brut de la Venezuela sont destinées à la côte du Golfe des États‑Unis en novembre » contient une erreur de genre (« la Venezuela » au lieu de « le Venezuela »), bien que ce soit une faute de style, elle est signalée ici car elle altère la lisibilité professionnelle du texte."
       ]
      }
     ]
@@ -67,9 +68,40 @@
    }
   ],
   "llm_calls": {
-   "groq": 24
+   "groq": 25
   },
   "llm_incidents": [],
-  "rejected": []
+  "rejected": [
+   {
+    "id": "F5",
+    "url": "https://oilprice.com/Energy/Energy-General/The-Harsh-Economics-Behind-Venezuelas-Oil-Comeback.html",
+    "claim": "La production de pétrole brut de la Venezuela a atteint environ 1,23 million de barils par jour en novembre.",
+    "reason": "citation introuvable dans la source (score 94)"
+   },
+   {
+    "id": "F10",
+    "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_over_2mm_barrels_week_on_week-11-dec-2026-185298-article/?rss=true",
+    "claim": "Les stocks de pétrole brut dans le SPR ont diminué de 3,4 millions de barils de la semaine du 27 novembre à la semaine du 4 décembre.",
+    "reason": "chiffres absents de la citation : [3.4]"
+   },
+   {
+    "id": "F13",
+    "url": "https://gcaptain.com/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude/",
+    "claim": "Le terminal de Sidi Kerir en Égypte a repris le chargement de pétrole brut après une pause depuis le 30 novembre.",
+    "reason": "chiffres absents de la citation : [30.0]"
+   },
+   {
+    "id": "F23",
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html",
+    "claim": "La consommation de carburant routier en Chine devrait diminuer de 9,8 % en 2025.",
+    "reason": "chiffres absents de la citation : [2025.0]"
+   },
+   {
+    "id": "F31",
+    "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/",
+    "claim": "Les expéditions de GNL devraient atteindre 57 % de leur moyenne 2025 ce mois-ci.",
+    "reason": "chiffres absents de la citation : [2025.0]"
+   }
+  ]
  }
 }
