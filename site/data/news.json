@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-12T11:31:41+00:00",
+ "updated": "2026-12-15T15:45:17+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-364-hormuz",
+    "id": "E-634-un-petrolier-lng-qatari-a",
     "commodity": "oil",
-    "title": "Impact du blocus et des attaques sur le pétrole iranien",
-    "date": "2026-12-11",
+    "title": "Pétrolier LNG qatari endommagé dans le détroit d'Hormuz",
+    "date": "2026-12-15",
     "site_id": null,
-    "country_iso": "364",
+    "country_iso": "634",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F17",
-     "F18",
-     "F19",
-     "F20"
+     "F25",
+     "F26",
+     "F27",
+     "F28"
     ],
     "modules": [
      "demande",
@@ -29,65 +29,84 @@
    },
    "facts": [
     {
-     "id": "F17",
-     "claim": "Iran ne peut plus exporter de pétrole depuis la mise en place du blocus naval américain en juillet.",
-     "quote": "The regime has been unable to export oil since the U.S. reimposed its blockade in July",
-     "article_id": "A8042b3c72d",
+     "id": "F25",
+     "claim": "Un pétrolier LNG qatari a été endommagé par une attaque dans le détroit d'Hormuz.",
+     "quote": "A Qatari LNG carrier has been damaged by an attack with an unidentified object while transiting the Strait of Hormuz",
+     "article_id": "Aec37b10d91",
      "entities": [
-      "Iran",
-      "U.S."
+      "Qatar"
      ],
      "site_id": null,
-     "country_iso": "364",
+     "country_iso": "634",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aec37b10d91",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "A Qatari LNG carrier has been damaged by an attack with an unidentified object while transiting the Strait of Hormuz",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F26",
+     "claim": "Deux pétroliers LNG qataris ont été attaqués en une semaine.",
+     "quote": "the second attack on a Qatari LNG vessel in a week",
+     "article_id": "Aec37b10d91",
+     "entities": [
+      "Qatar"
+     ],
+     "site_id": null,
+     "country_iso": "634",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aec37b10d91",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "the second attack on a Qatari LNG vessel in a week",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F27",
+     "claim": "Les exportations de LNG du Qatar ont augmenté à deux cargaisons par jour depuis le début de décembre.",
+     "quote": "QatarEnergy has been loading two cargoes a day, which is the highest since the U.S.-Israeli war against Iran started",
+     "article_id": "Aec37b10d91",
+     "entities": [
+      "Qatar"
+     ],
+     "site_id": null,
+     "country_iso": "634",
      "modules": [
       "offre",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A8042b3c72d",
-       "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-       "domain": "cnbc.com",
-       "origin": "cnbc.com",
-       "quote": "The regime has been unable to export oil since the U.S. reimposed its blockade in July",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F18",
-     "claim": "Les revenus pétroliers d’Iran ont chuté à environ 200 millions de dollars par mois, contre 4 à 7 milliards en temps normal.",
-     "quote": "Those revenues have likely dropped to a maximum of around $200 million a month compared to between $4 billion and $7 billion in normal times",
-     "article_id": "A8042b3c72d",
-     "entities": [
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "demande",
-      "offre"
+      "demande"
      ],
      "impact": 2,
-     "numbers": [
-      "200",
-      "2e+08",
-      "4",
-      "4e+09",
-      "7",
-      "7e+09"
-     ],
+     "numbers": [],
      "evidence": [
       {
-       "article_id": "A8042b3c72d",
-       "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-       "domain": "cnbc.com",
-       "origin": "cnbc.com",
-       "quote": "Those revenues have likely dropped to a maximum of around $200 million a month compared to between $4 billion and $7 billion in normal times",
+       "article_id": "Aec37b10d91",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "QatarEnergy has been loading two cargoes a day, which is the highest since the U.S.-Israeli war against Iran started",
        "match_score": 100.0
       }
      ],
@@ -95,59 +114,29 @@
      "reject_reason": null
     },
     {
-     "id": "F19",
-     "claim": "Au moins 66 navires, majoritairement des pétroliers, ont été touchés par les attaques iraniennes dans le détroit du Hormuz depuis le début d’octobre.",
-     "quote": "At least 66 vessels, mostly oil tankers, have been hit",
-     "article_id": "A8042b3c72d",
+     "id": "F28",
+     "claim": "Un prime de risque durable a été appliquée aux échanges de LNG en raison de la guerre en Iran et des faibles flux à travers le détroit d'Hormuz.",
+     "quote": "the still low flows of LNG through the Strait of Hormuz have created a durable risk premium for LNG trade and pricing going forward",
+     "article_id": "Aec37b10d91",
      "entities": [
       "Iran",
-      "Strait of Hormuz"
+      "Qatar"
      ],
      "site_id": null,
-     "country_iso": "364",
+     "country_iso": "634",
      "modules": [
-      "flux",
+      "prix",
       "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [
-      "66"
-     ],
-     "evidence": [
-      {
-       "article_id": "A8042b3c72d",
-       "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-       "domain": "cnbc.com",
-       "origin": "cnbc.com",
-       "quote": "At least 66 vessels, mostly oil tankers, have been hit",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F20",
-     "claim": "Les prix du pétrole brut ont chuté après l’adoption d’une résolution du Congrès américain limitant la capacité de Trump à mener une guerre contre l’Iran.",
-     "quote": "Crude prices fell sharply Friday after the U.S. House of Representatives on Thursday passed a resolution that aims to limit President Donald Trump's ability to wage war against Iran",
-     "article_id": "A8042b3c72d",
-     "entities": [
-      "U.S."
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "prix"
      ],
      "impact": 3,
      "numbers": [],
      "evidence": [
       {
-       "article_id": "A8042b3c72d",
-       "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
-       "domain": "cnbc.com",
-       "origin": "cnbc.com",
-       "quote": "Crude prices fell sharply Friday after the U.S. House of Representatives on Thursday passed a resolution that aims to limit President Donald Trump's ability to wage war against Iran",
+       "article_id": "Aec37b10d91",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "the still low flows of LNG through the Strait of Hormuz have created a durable risk premium for LNG trade and pricing going forward",
        "match_score": 100.0
       }
      ],
@@ -157,68 +146,533 @@
    ],
    "brief": false,
    "summary": {
-    "event_id": "E-364-hormuz",
-    "title": "Impact du blocus et des attaques sur le pétrole iranien",
+    "event_id": "E-634-un-petrolier-lng-qatari-a",
+    "title": "Pétrolier LNG qatari endommagé dans le détroit d'Hormuz",
     "bullets": [
-     "Iran ne peut plus exporter de pétrole depuis la mise en place du blocus naval américain en juillet. [F17]",
-     "Les revenus pétroliers d’Iran ont chuté à environ 200 millions de dollars par mois, contre 4 à 7 milliards en temps normal. [F18]",
-     "Les prix du pétrole brut ont chuté après l’adoption d’une résolution du Congrès américain limitant la capacité de Trump à mener une guerre contre l’Iran. [F20]"
+     "Un pétrolier LNG qatari a été endommagé par une attaque dans le détroit d'Hormuz. [F25]",
+     "Deux pétroliers LNG qataris ont été attaqués en une semaine. [F26]",
+     "Un prime de risque durable a été appliquée aux échanges de LNG en raison de la guerre en Iran et des faibles flux à travers le détroit d'Hormuz. [F28]"
     ]
    },
    "analysis": {
-    "event_id": "E-364-hormuz",
-    "flux_touche": "exportations de pétrole iranien via le détroit d'Ormuz",
+    "event_id": "E-634-un-petrolier-lng-qatari-a",
+    "flux_touche": "transport LNG via le détroit d'Hormuz",
     "sections": [
      {
       "key": "quoi",
       "title": "Quoi",
-      "text": "Le blocus naval américain imposé en juillet empêche l’Iran d’exporter du pétrole [F17]. Les revenus pétroliers iraniens sont tombés à environ 200 M$ par mois contre 4‑7 M$ en temps normal [F18]. Les cours du brut ont chuté après l’adoption d’une résolution du Congrès limitant la capacité de guerre contre l’Iran [F20]."
+      "text": "Un pétrolier LNG qatari a été endommagé par une attaque avec un objet non identifié alors qu’il traversait le détroit d’Hormuz [F25]. C’est le deuxième incident en une semaine, le premier ayant également visé un pétrolier LNG qatari [F26]."
      },
      {
       "key": "ampleur",
       "title": "Ampleur",
-      "text": "Le détroit d’Ormuz transporte 9,1 Mb/j de pétrole au troisième trimestre 2026 [D34]. Cette quantité représente 3,13 fois les importations nettes de brut des États‑Unis, qui sont de 2,91 Mb/j [D33]."
+      "text": "À titre de comparaison, le trafic pétrolier total dans le détroit d’Hormuz était de 9,1 Mb/j au troisième trimestre 2026 [D34]."
      },
      {
       "key": "duree",
       "title": "Durée",
-      "text": "Le blocus est en place depuis juillet, selon le fait [F17]; aucune date de fin n’est précisée."
+      "text": "Hypothèse : l’incident pourrait restreindre le trafic LNG dans le détroit pendant plusieurs jours, selon la gravité des dommages."
      },
      {
       "key": "substitution",
       "title": "Substitution",
-      "text": "Les stocks commerciaux de brut aux États‑Unis s’élèvent à 424,6 Mb, soit largement supérieurs aux volumes potentiellement affectés [D11]. L’OPEP dispose d’une capacité de production disponible de 0,02 Mb/j en novembre 2026, pouvant compenser partiellement la perte d’exportations iraniennes [D28]. Le surplus mondial prévu de 1,2 Mb/j au quatrième trimestre 2026 indique une offre excédentaire qui peut absorber la réduction du flux iranien [D27]."
+      "text": "les faits ne précisent pas d'alternative."
      },
      {
       "key": "prix_risque",
       "title": "Prix / Risque",
-      "text": "Le risque d’interruption du flux via le détroit d’Ormuz se transmet sur le prix du Brent, exposé à une prime de risque d’offre ; l’indicateur à surveiller est le Brent spot [D1] et l’écart Brent‑WTI [D3]."
+      "text": "Le risque sur le transport LNG crée une prime de risque durable pour le commerce et la tarification du LNG [F28]. Un indicateur à suivre pour détecter une éventuelle transmission vers les marchés pétroliers est l’écart Brent‑WTI spot, qui s’élève à 17,15 $/b [D3]."
+     }
+    ],
+    "impact_direction": "neutre",
+    "horizon": "court",
+    "confidence": 0.85
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 8 décembre 2026",
+     "value": 17.15,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-634-un-petrolier-lng-qatari-a",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le passage « Le Qatar charge désormais deux cargaisons de LNG par jour depuis le début du conflit » est trompeur car le fait [F27] indique que cette augmentation a eu lieu « depuis le début de décembre », sans mentionner de lien avec le début d'un conflit, ce qui constitue une réinterprétation causale non soutenue par les faits.",
+     "Le passage « Un indicateur à suivre pour détecter une éventuelle transmission vers les marchés pétroliers est l’écart Brent‑WTI spot » est une remarque car l'écart Brent-WTI est un indicateur de structure de marché et de demande régionale, mais les faits ne soutiennent pas explicitement qu'il soit l'indicateur privilégié pour détecter la transmission spécifique d'un choc sur le transport LNG vers les prix du pétrole."
+    ],
+    "pruned": [
+     "Le Qatar charge désormais deux cargaisons de LNG par jour depuis le début du conflit, soit environ deux navires quotidiennement [F27].",
+     "Les exportations de LNG du Qatar ont augmenté à deux cargaisons par jour depuis le début de décembre. [F27]"
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-15T15:53:27.354128Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-hormuz",
+    "commodity": "oil",
+    "title": "Détroit du Hormuz et impact économique",
+    "date": "2026-12-13",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F9",
+     "F10",
+     "F11",
+     "F12"
+    ],
+    "modules": [
+     "geopolitique",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F9",
+     "claim": "Le commandement central des États-Unis affirme que le détroit du Hormuz est libéré de mines marines.",
+     "quote": "NO ships have ever hit sea mines while transiting internationally recognized traffic lanes in the Strait of Hormuz.",
+     "article_id": "A10985af72c",
+     "entities": [
+      "United States",
+      "Strait of Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A10985af72c",
+       "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "NO ships have ever hit sea mines while transiting internationally recognized traffic lanes in the Strait of Hormuz.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F10",
+     "claim": "Les forces iraniennes déclarent que cinq pétroliers commerciaux ont frappé des mines et pris feu dans le détroit du Hormuz.",
+     "quote": "five tankers had hit naval mines, adding that the U.S. military had lost another drone.",
+     "article_id": "A10985af72c",
+     "entities": [
+      "Iran",
+      "Strait of Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A10985af72c",
+       "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "five tankers had hit naval mines, adding that the U.S. military had lost another drone.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "Le blocus naval américain a bloqué plus de 35 milliards de dollars de revenus pour l’Iran.",
+     "quote": "U.S. naval blockade of Iranian ports has choked off more than $35 billion since it began shortly after U.S. and Israeli forces began the war in February.",
+     "article_id": "A10985af72c",
+     "entities": [
+      "United States",
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "35",
+      "3.5e+10"
+     ],
+     "evidence": [
+      {
+       "article_id": "A10985af72c",
+       "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "U.S. naval blockade of Iranian ports has choked off more than $35 billion since it began shortly after U.S. and Israeli forces began the war in February.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F12",
+     "claim": "Selon l’IEA, l’offre mondiale de pétrole a chuté de 2,3 millions de barils par jour en novembre, principalement à cause de la baisse de production au Moyen‑Orient.",
+     "quote": "World oil supply fell by 2.3 million barrels per day (bpd) in November to 103.1 million bpd, reversing nearly all of October's gains, with reduced output in the Middle East accounting for more than half of the decline, the IEA said in its latest monthly Oil Market Report.",
+     "article_id": "A10985af72c",
+     "entities": [
+      "International Energy Agency",
+      "Middle East"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "stocks"
+     ],
+     "impact": 3,
+     "numbers": [
+      "2.3",
+      "2.3e+06",
+      "103.1",
+      "1.031e+08"
+     ],
+     "evidence": [
+      {
+       "article_id": "A10985af72c",
+       "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "World oil supply fell by 2.3 million barrels per day (bpd) in November to 103.1 million bpd, reversing nearly all of October's gains, with reduced output in the Middle East accounting for more than ha",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-hormuz",
+    "title": "Détroit du Hormuz et impact économique",
+    "bullets": [
+     "Le commandement central des États-Unis affirme que le détroit du Hormuz est libéré de mines marines. [F9]",
+     "Les forces iraniennes déclarent que cinq pétroliers commerciaux ont frappé des mines et pris feu dans le détroit du Hormuz. [F10]",
+     "Le blocus naval américain a bloqué plus de 35 milliards de dollars de revenus pour l’Iran. [F11]",
+     "Selon l’IEA, l’offre mondiale de pétrole a chuté de 2,3 millions de barils par jour en novembre, principalement à cause de la baisse de production au Moyen‑Orient. [F12]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-840-hormuz",
+    "flux_touche": "transport de pétrole par le détroit d'Ormuz",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Le commandement central des États‑Unis a déclaré que le détroit du Hormuz était libéré de mines marines [F9]. Les forces iraniennes ont affirmé que cinq pétroliers commerciaux ont heurté des mines et ont pris feu dans le détroit [F10]. Le blocus naval américain a privé l’Iran de plus de 35 milliards de dollars de revenus [F11]. Selon l’IEA, l’offre mondiale de pétrole a chuté de 2,3 million de barils par jour en novembre, principalement à cause d’une baisse de la production au Moyen‑Orient [F12]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Le volume de pétrole transitant quotidiennement par le détroit d’Ormuz était de 9,1 Mb/j au troisième trimestre 2026 [D34]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Les faits ne précisent pas la durée de l’incident."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les stocks commerciaux de brut aux États‑Unis, soit 424,6 Mb, pourraient compenser temporairement la réduction des livraisons via le détroit [D11]. La réserve stratégique américaine, qui s’élève à 267,1 Mb, constitue une capacité de substitution supplémentaire [D15]."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix / Risque",
+      "text": "Le risque d’interruption du transport affecte le spread Brent‑WTI, qui s’élevait à 17,15 $/b le 8 décembre 2026 [D3]; cet indicateur doit être suivi. Le niveau de backwardation du Brent (écart M1‑M6 de 4,53 $/b) [D9] est également un signal de tension sur le marché."
      }
     ],
     "impact_direction": "haussier",
     "horizon": "court",
-    "confidence": 0.8
+    "confidence": 0.7
    },
    "analysis_withheld_reason": null,
    "computed": [
     {
      "id": "C1",
-     "label": "ratio Hormuz transit / US net imports",
-     "value": 3.13,
-     "unit": "dimensionless",
+     "label": "Proportion du transit d'Ormuz dans l'offre mondiale",
+     "value": 8.83,
+     "unit": "%",
      "source_url": "",
      "source_label": "Calcul (code)",
-     "formula": "9.1 / 2.91"
+     "formula": "9.1/103.1*100"
     }
    ],
    "data_snapshot": [
     {
-     "id": "D1",
-     "label": "Brent spot au 8 décembre 2026",
-     "value": 101.36,
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 8 décembre 2026",
+     "value": 17.15,
      "unit": "$/b",
      "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D9",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 4.53,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 4 décembre 2026",
+     "value": 424.6,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D15",
+     "label": "Réserve stratégique américaine (SPR), semaine au 4 décembre 2026",
+     "value": 267.1,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCSSTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-840-hormuz",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : L'affirmation « cela représente 8,83 % du marché mondial [F12] » est fausse car le calcul (9,1 / 103,1) donne environ 8,83 %, mais le fait [F12] ne fournit pas le chiffre de 103,1 Mb/j ni le pourcentage, et l'attribution de ce calcul au fait [F12] est incorrecte ; de plus, le texte cite « 103,1 Mb/j (rapport IEA) » sans référence factuelle correspondante dans la liste [Fx].",
+     "Le passage « Le commandement central des États‑Unis a déclaré que le détroit du Hormuz était libéré de mines marines [F9] » répète mot pour mot l'information déjà présentée dans le paragraphe précédent, ce qui est redondant.",
+     "L'expression « capacité de substitution supplémentaire » pour la SPR est une interprétation analytique ; les faits ne décrivent pas la SPR comme une alternative au flux touché, mais comme une réserve stratégique, ce qui est une nuance utile à préciser."
+    ],
+    "pruned": [
+     "Comparé à l’offre mondiale de 103,1 Mb/j (rapport IEA) cela représente 8,83 % du marché mondial [F12]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-15T15:54:28.265822Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-donald-trump",
+    "commodity": "oil",
+    "title": "Trump envisage rétablir export hydrocarbures vers Chine",
+    "date": "2026-12-14",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F21",
+     "F23",
+     "F24"
+    ],
+    "modules": [
+     "geopolitique",
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F21",
+     "claim": "Le président Donald Trump envisage de rétablir l’envoi d’hydrocarbures américains vers la Chine pour la première fois depuis près de deux ans.",
+     "quote": "President Donald Trump said he is working on a deal with China to send US oil there for refining",
+     "article_id": "Af13dff3740",
+     "entities": [
+      "Donald Trump",
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Af13dff3740",
+       "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "President Donald Trump said he is working on a deal with China to send US oil there for refining",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F23",
+     "claim": "La Chine a interrompu l’achat d’hydrocarbures américains début 2025, en raison de tensions commerciales croissantes.",
+     "quote": "China halted purchases of US crude in early 2025",
+     "article_id": "Af13dff3740",
+     "entities": [
+      "China",
+      "US"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "2025"
+     ],
+     "evidence": [
+      {
+       "article_id": "Af13dff3740",
+       "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "China halted purchases of US crude in early 2025",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F24",
+     "claim": "Les raffineries américaines fonctionnent à un rythme proche du record saisonnier, limitant la capacité d’augmenter la production.",
+     "quote": "US refiners have already been running near a record pace for this time of year, leaving little room to boost output further",
+     "article_id": "Af13dff3740",
+     "entities": [
+      "US"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Af13dff3740",
+       "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "US refiners have already been running near a record pace for this time of year, leaving little room to boost output further",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-donald-trump",
+    "title": "Trump envisage rétablir export hydrocarbures vers Chine",
+    "bullets": [
+     "Le président Donald Trump envisage de rétablir l’envoi d’hydrocarbures américains vers la Chine pour la première fois depuis près de deux ans. [F21]",
+     "La Chine a interrompu l’achat d’hydrocarbures américains début 2025, en raison de tensions commerciales croissantes. [F23]",
+     "Les raffineries américaines fonctionnent à un rythme proche du record saisonnier, limitant la capacité d’augmenter la production. [F24]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-840-donald-trump",
+    "flux_touche": "exportations de brut US vers la Chine",
+    "sections": [
+     {
+      "key": "what",
+      "title": "quoi",
+      "text": "Le président Donald Trump travaille à un accord pour reprendre l’envoi d’hydrocarbures américains vers la Chine, première fois depuis près de deux ans [F21]. La Chine avait interrompu l’achat de brut américain début 2025 en raison de tensions commerciales croissantes [F23]. Les raffineries américaines fonctionnent déjà à un taux proche du record saisonnier, limitant la marge de manœuvre pour augmenter la production [F24]."
+     },
+     {
+      "key": "scale",
+      "title": "ampleur",
+      "text": "La production de brut des États-Unis s’élève à 14,21 Mb/j [D18], ce qui correspond à environ 29,88 jours de stocks disponibles (424,6 Mb / 14,21 Mb/j) [D11][D18]."
+     },
+     {
+      "key": "duration",
+      "title": "duree",
+      "text": "Hypothèse : la mise en œuvre du rétablissement des exportations pourrait s’étaler sur plusieurs mois, selon l’avancement des négociations."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les faits ne précisent pas d’alternative au flux d’exportations de brut US vers la Chine."
+     },
+     {
+      "key": "price_risk",
+      "title": "prix_risque",
+      "text": "Le canal de transmission passe par le prix du WTI et l’écart Brent − WTI, qui reflètent la tension sur le brut américain lorsqu’une nouvelle demande asiatique apparaît ; il convient de surveiller le spread Brent − WTI spot [D3] et le prix spot du WTI [D2]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "moyen",
+    "confidence": 0.65
+   },
+   "analysis_withheld_reason": null,
+   "computed": [
+    {
+     "id": "C1",
+     "label": "Jours de production représentés par les stocks de brut US",
+     "value": 29.88,
+     "unit": "days",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "424.6/14.21"
+    }
+   ],
+   "data_snapshot": [
+    {
+     "id": "D2",
+     "label": "WTI spot au 8 décembre 2026",
+     "value": 84.21,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (RWTC)",
      "formula": null
     },
     {
@@ -240,321 +694,44 @@
      "formula": null
     },
     {
-     "id": "D27",
-     "label": "Solde mondial production moins consommation, 4e trimestre 2026 (prévision EIA)",
-     "value": 1.2,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/",
-     "source_label": "EIA STEO, calcul",
-     "formula": "PAPR_WORLD − PATC_WORLD"
-    },
-    {
-     "id": "D28",
-     "label": "Capacité de production disponible de l'OPEP, novembre 2026",
-     "value": 0.02,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/",
-     "source_label": "EIA STEO (COPS_OPEC)",
-     "formula": null
-    },
-    {
-     "id": "D33",
-     "label": "Importations nettes de brut des États-Unis, semaine au 4 décembre 2026",
-     "value": 2.91,
+     "id": "D18",
+     "label": "Production de brut des États-Unis, semaine au 4 décembre 2026",
+     "value": 14.21,
      "unit": "Mb/j",
      "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCRNTUS2)",
-     "formula": null
-    },
-    {
-     "id": "D34",
-     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
-     "value": 9.1,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "source_label": "EIA, Global Energy Security",
+     "source_label": "EIA (WCRFPUS2)",
      "formula": null
     }
    ],
    "control": {
-    "event_id": "E-364-hormuz",
+    "event_id": "E-840-donald-trump",
     "passed": true,
     "issues": [],
     "notes": [
-     "corrigé : Le passage « au moins 66 pétroliers ont été touchés » est trompeur car le fait [F19] précise que les 66 navires touchés sont « majoritairement des pétroliers », ce qui implique que certains ne le sont pas, contrairement à l'affirmation du texte qui les qualifie tous de pétroliers.",
-     "Le passage « Cette quantité représente 3,13 fois les importations nettes de brut des États‑Unis » est une comparaison de flux (Mb/j) qui, bien que mathématiquement correcte, peut être perçue comme une mise en perspective économique directe alors qu'il s'agit d'une simple proportion de volumes."
+     "Le passage « ce qui correspond à environ 29,88 jours de stocks disponibles » est une métrique de liquidité (couverture) qui n'a pas de lien direct avec l'analyse de l'offre/demande liée aux exportations vers la Chine, ce qui peut induire en erreur sur la pertinence de la donnée [D11] dans ce contexte."
     ],
-    "pruned": [
-     "Depuis le début d’octobre, au moins 66 pétroliers ont été touchés dans le détroit d’Ormuz [F19].",
-     "Au moins 66 navires, majoritairement des pétroliers, ont été touchés par les attaques iraniennes dans le détroit du Hormuz depuis le début d’octobre. [F19]"
-    ],
+    "pruned": [],
     "ungrounded_numbers": [],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-12T11:38:53.123019Z"
+    "checked_at": "2026-12-15T15:55:29.336998Z"
    }
   },
   {
    "event": {
-    "id": "E-156-la-chine-a-accelere-la",
+    "id": "E-156-china-a-commence-a-reconstituer",
     "commodity": "oil",
-    "title": "Chine accélère reconstitution stocks brut",
-    "date": "2026-12-11",
+    "title": "China a commencé à reconstituer ses stocks de pétrole brut, envoyant plus de…",
+    "date": "2026-12-15",
     "site_id": null,
     "country_iso": "156",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F25",
-     "F26",
-     "F27",
-     "F28"
-    ],
-    "modules": [
-     "flux",
-     "offre",
-     "politique",
-     "prix",
-     "stocks"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F25",
-     "claim": "La Chine a accéléré la reconstitution de ses stocks de brut, absorbant un surplus de barils vers la fin de l'année.",
-     "quote": "China’s earlier than expected stock replenishment is helping absorb surplus crude barrels towards year-end",
-     "article_id": "A826a84c159",
-     "entities": [
-      "China"
-     ],
-     "site_id": null,
-     "country_iso": "156",
-     "modules": [
-      "offre",
-      "stocks"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A826a84c159",
-       "url": "https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "China’s earlier than expected stock replenishment is helping absorb surplus crude barrels towards year-end",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": "contredit par oilprice.com - à arbitrer"
-    },
-    {
-     "id": "F26",
-     "claim": "Les importations maritimes de brut en Chine ont atteint un pic de 11,37 millions de barils par jour en novembre, complétées par environ 800 000 barils par jour d’importations par pipeline.",
-     "quote": "seaborne arrivals reaching a nine-month high of 11.37 million barrels per day in November, supplemented by ~800,000 barrels per day of pipeline imports from Russia and Kazakhstan",
-     "article_id": "A826a84c159",
-     "entities": [
-      "China",
-      "Russia",
-      "Kazakhstan"
-     ],
-     "site_id": null,
-     "country_iso": "156",
-     "modules": [
-      "offre",
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [
-      "11.37",
-      "1.137e+07",
-      "800000",
-      "800"
-     ],
-     "evidence": [
-      {
-       "article_id": "A826a84c159",
-       "url": "https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "seaborne arrivals reaching a nine-month high of 11.37 million barrels per day in November, supplemented by ~800,000 barrels per day of pipeline imports from Russia and Kazakhstan",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F27",
-     "claim": "Les refiners chinois ont reçu des instructions de Pékin pour reconstituer leurs stocks commerciaux, un programme pouvant atteindre 10‑12 millions de barils par mois entre septembre et janvier.",
-     "quote": "major Chinese refiners had received instructions from Beijing to replenish depleted commercial crude stocks, with the program likely running from September through January and potentially involving likely as much as 10-12 million barrels of crude each month",
-     "article_id": "A826a84c159",
-     "entities": [
-      "China"
-     ],
-     "site_id": null,
-     "country_iso": "156",
-     "modules": [
-      "offre",
-      "politique"
-     ],
-     "impact": 3,
-     "numbers": [
-      "10",
-      "12",
-      "1.2e+07"
-     ],
-     "evidence": [
-      {
-       "article_id": "A826a84c159",
-       "url": "https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "major Chinese refiners had received instructions from Beijing to replenish depleted commercial crude stocks, with the program likely running from September through January and potentially involving li",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F28",
-     "claim": "Les coûts de livraison du brut restent élevés, autour de 100 USD le baril, ce qui rend la reconstitution discrétionnaire moins rentable pour les raffinants chinois.",
-     "quote": "Chinese refiners are still paying around $100 per barrel on a delivered basis, well above the ~$70 per barrel levels at which they replenished stocks in 2025",
-     "article_id": "A826a84c159",
-     "entities": [
-      "China"
-     ],
-     "site_id": null,
-     "country_iso": "156",
-     "modules": [
-      "offre",
-      "prix"
-     ],
-     "impact": 2,
-     "numbers": [
-      "100",
-      "70",
-      "2025"
-     ],
-     "evidence": [
-      {
-       "article_id": "A826a84c159",
-       "url": "https://www.rigzone.com/news/china_stockbuilding_may_borrow_demand_from_2027-11-dec-2026-185291-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Chinese refiners are still paying around $100 per barrel on a delivered basis, well above the ~$70 per barrel levels at which they replenished stocks in 2025",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-156-la-chine-a-accelere-la",
-    "title": "Chine accélère reconstitution stocks brut",
-    "bullets": [
-     "La Chine a accéléré la reconstitution de ses stocks de brut, absorbant un surplus de barils vers la fin de l'année. [F25]",
-     "Les importations maritimes de brut en Chine ont atteint un pic de 11,37 millions de barils par jour en novembre, complétées par environ 800 000 barils par jour d’importations par pipeline. [F26]",
-     "Les refiners chinois ont reçu des instructions de Pékin pour reconstituer leurs stocks commerciaux, un programme pouvant atteindre 10‑12 millions de barils par mois entre septembre et janvier. [F27]",
-     "Les coûts de livraison du brut restent élevés, autour de 100 USD le baril, ce qui rend la reconstitution discrétionnaire moins rentable pour les raffinants chinois. [F28]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-156-la-chine-a-accelere-la",
-    "flux_touche": "importations de brut vers la Chine (maritimes et pipelines)",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "La Chine a accéléré la reconstitution de ses stocks de brut, absorbant un surplus de barils vers la fin de l'année [F25]. Les importations maritimes de brut en Chine ont atteint un pic de 11,37 millions de barils par jour en novembre, complétées par environ 800 000 barils par jour d’importations par pipeline [F26]. Les raffineurs chinois ont reçu des instructions de Pékin pour reconstituer leurs stocks commerciaux, avec un programme pouvant atteindre 10‑12 millions de barils par mois entre septembre et janvier [F27]."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Le programme de reconstitution s’étend de septembre à janvier, soit environ cinq mois [F27]."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d'alternative aux importations de brut vers la Chine."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le canal de transmission vers les prix est l’écart Brent − WTI, qui reflète la prime de risque sur le brut hors États‑Unis ; il faut surveiller l’écart Brent − WTI spot [D3] ainsi que le prix Brent spot [D1]. La backwardation du Brent (écart M1‑M6) [D9] indique la tension immédiate sur le marché du brut."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "court",
-    "confidence": 0.8
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 8 décembre 2026",
-     "value": 101.36,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D9",
-     "label": "Brent (NYMEX, financier) : écart M1 − M6",
-     "value": 6.38,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    }
-   ],
-   "control": {
-    "event_id": "E-156-la-chine-a-accelere-la",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : C1 rejeté : opérande non sourcé : 30",
-     "Le passage « Le canal de transmission vers les prix est l’écart Brent − WTI, qui reflète la prime de risque sur le brut hors États‑Unis » est une interprétation analytique non directement soutenue par les faits [F25-F28] qui se concentrent sur les volumes d'importation et les stocks, bien que ce soit une nuance acceptable dans une analyse de marché."
-    ],
-    "pruned": [
-     "Le programme mensuel de reconstitution pourrait mobiliser {C1} Mb sur un mois moyen, selon la fourchette 10‑12 Mb/mois [F27].",
-     "Le pic d’importations maritimes (11,37 Mb/j) et les importations par pipeline (~0,8 Mb/j) totalisent environ 12,17 Mb/j [F26]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-12T11:40:12.388247Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-862-les-exportations-de-petrole-brut",
-    "commodity": "oil",
-    "title": "Exportations de pétrole brut Venezuela novembre 2025",
-    "date": "2026-12-11",
-    "site_id": null,
-    "country_iso": "862",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F6",
-     "F7",
-     "F8"
+     "F13",
+     "F14",
+     "F15",
+     "F16"
     ],
     "modules": [
      "demande",
@@ -567,266 +744,64 @@
    },
    "facts": [
     {
-     "id": "F6",
-     "claim": "Les exportations de pétrole brut et de produits raffinés ont chuté de 22 % depuis leur pic de mai, passant à 969 000 barils par jour en novembre.",
-     "quote": "exports of crude and refined products fell by 22% from their May peak of 1.25 million b/d to 969,000 b/d in November",
-     "article_id": "A5686c581a2",
+     "id": "F13",
+     "claim": "China a commencé à reconstituer ses stocks de pétrole brut, envoyant plus de 2 millions de barils par jour vers les entrepôts commerciaux et stratégiques en novembre.",
+     "quote": "China is back to building its oil stocks, likely sending more than 2 million barrels per day (bpd) of crude to commercial and strategic storage in November",
+     "article_id": "A2610337ab3",
      "entities": [
-      "Venezuela"
+      "China"
      ],
      "site_id": null,
-     "country_iso": "862",
+     "country_iso": "156",
      "modules": [
-      "offre",
-      "demande",
-      "stocks"
-     ],
-     "impact": 2,
-     "numbers": [
-      "22",
-      "1.25",
-      "1.25e+06",
-      "969000",
-      "969"
-     ],
-     "evidence": [
-      {
-       "article_id": "A5686c581a2",
-       "url": "https://oilprice.com/Energy/Energy-General/The-Harsh-Economics-Behind-Venezuelas-Oil-Comeback.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "exports of crude and refined products fell by 22% from their May peak of 1.25 million b/d to 969,000 b/d in November",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F7",
-     "claim": "En novembre, 45 % des exportations de pétrole brut de la Venezuela sont destinées à la côte du Golfe des États‑Unis.",
-     "quote": "approximately 45% went to the US",
-     "article_id": "A5686c581a2",
-     "entities": [
-      "Venezuela",
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "862",
-     "modules": [
-      "flux",
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "45"
-     ],
-     "evidence": [
-      {
-       "article_id": "A5686c581a2",
-       "url": "https://oilprice.com/Energy/Energy-General/The-Harsh-Economics-Behind-Venezuelas-Oil-Comeback.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "approximately 45% went to the US",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F8",
-     "claim": "Un incendie en novembre 2025 a endommagé une tour de distillation de l’upgrader Petrocedeño, qui ne sera opérationnel qu’à la fin 2028.",
-     "quote": "a fire in November 2025 damaged a distillation tower",
-     "article_id": "A5686c581a2",
-     "entities": [
-      "Venezuela"
-     ],
-     "site_id": null,
-     "country_iso": "862",
-     "modules": [
-      "raffinage",
-      "offre"
+      "stocks",
+      "flux"
      ],
      "impact": 3,
      "numbers": [
-      "2025"
+      "2",
+      "2e+06"
      ],
      "evidence": [
       {
-       "article_id": "A5686c581a2",
-       "url": "https://oilprice.com/Energy/Energy-General/The-Harsh-Economics-Behind-Venezuelas-Oil-Comeback.html",
+       "article_id": "A2610337ab3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Builds-Oil-Stocks-Again-as-Refining-Rates-Slide.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "a fire in November 2025 damaged a distillation tower",
+       "quote": "China is back to building its oil stocks, likely sending more than 2 million barrels per day (bpd) of crude to commercial and strategic storage in November",
        "match_score": 100.0
       }
      ],
      "status": "source_unique",
      "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-862-les-exportations-de-petrole-brut",
-    "title": "Exportations de pétrole brut Venezuela novembre 2025",
-    "bullets": [
-     "45 % des exportations de pétrole brut de la Venezuela sont destinées à la côte du Golfe des États‑Unis en novembre. [F7]",
-     "Un incendie en novembre 2025 a endommagé une tour de distillation de l’upgrader Petrocedeño, qui ne sera opérationnel qu’à la fin 2028. [F8]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-862-les-exportations-de-petrole-brut",
-    "flux_touche": "exportations de pétrole brut vénézuélien vers la côte du Golfe des États‑Unis",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Les exportations de pétrole brut et de produits raffinés ont chuté de 22 % pour atteindre 969 000 b/j en novembre, selon oilprice.com [F6]. Un incendie en novembre 2025 a endommagé une tour de distillation de l’upgrader Petrocedeño, qui ne sera de nouveau opérationnel qu’à la fin 2028 [F8]."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les stocks de la réserve stratégique américaine (267,1 Mb) pourraient être mobilisés pour compenser partiellement la perte d’approvisionnement [D15]. Les importations nettes de brut des États‑Unis s’élèvent à 2,91 Mb/j, offrant une marge de manœuvre limitée [D33]. Aucun autre itinéraire maritime n’est mentionné dans les faits, et l’utilisation des raffineries américaines est à 97,7 % [D17], ce qui limite la capacité de substitution par du brut supplémentaire. Hypothèse : les exportations de sources alternatives (ex. Canada, Arabie Saoudite) pourraient être redirigées vers le marché américain, mais les faits ne le précisent pas."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le resserrement des exportations peut faire monter le spread Brent‑WTI, actuellement à 17,15 $/b [D3], et renforcer la backwardation du Brent (écart M1‑M6 de 6,38 $/b) [D9]. Le crack 3‑2‑1 à 33,85 $/b [D10] doit être suivi pour détecter l’impact sur les produits raffinés."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "moyen",
-    "confidence": 0.9
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
     },
-    {
-     "id": "D9",
-     "label": "Brent (NYMEX, financier) : écart M1 − M6",
-     "value": 6.38,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    },
-    {
-     "id": "D10",
-     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 11 décembre 2026",
-     "value": 33.85,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
-    },
-    {
-     "id": "D15",
-     "label": "Réserve stratégique américaine (SPR), semaine au 4 décembre 2026",
-     "value": 267.1,
-     "unit": "Mb",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCSSTUS1)",
-     "formula": null
-    },
-    {
-     "id": "D17",
-     "label": "Taux d'utilisation des raffineries américaines, semaine au 4 décembre 2026",
-     "value": 97.7,
-     "unit": "%",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WPULEUS3)",
-     "formula": null
-    },
-    {
-     "id": "D33",
-     "label": "Importations nettes de brut des États-Unis, semaine au 4 décembre 2026",
-     "value": 2.91,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCRNTUS2)",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-862-les-exportations-de-petrole-brut",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : L'affirmation « La chute des exportations est observée en novembre 2026 » est trompeuse car le fait [F6] ne précise pas l'année de la chute (seulement « depuis leur pic de mai » et « en novembre »), tandis que l'année 2026 n'est associée qu'aux données de marché [Dx] et à l'incendie de 2025 [F8], créant une confusion temporelle sur la date de l'événement principal.",
-     "corrigé : C1 rejeté : opérande non sourcé : 0.969",
-     "corrigé : C2 rejeté : opérande non sourcé : 0.969",
-     "La phrase « 45 % des exportations de pétrole brut de la Venezuela sont destinées à la côte du Golfe des États‑Unis en novembre » contient une erreur de genre (« la Venezuela » au lieu de « le Venezuela »), bien que ce soit une faute de style, elle est signalée ici car elle altère la lisibilité professionnelle du texte."
-    ],
-    "pruned": [
-     "La chute des exportations est observée en novembre 2026 et persiste tant que l’incident de l’upgrader n’est pas résolu, soit jusqu’à la fin 2028 selon le rapport d’incident [F8].",
-     "Les exportations de pétrole brut et de produits raffinés ont chuté de 22 % depuis leur pic de mai, passant à 969 000 barils par jour en novembre. [F6]",
-     "Le volume exporté de 969 000 b/j correspond à {C1} de la production quotidienne de brut des États‑Unis (14,21 Mb/j) [D18].",
-     "Comparé à la capacité de production disponible de l’OPEP (0,02 Mb/j) en novembre 2026, il représente {C2} fois cette capacité [D28]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-12T11:41:13.992663Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-276-italy",
-    "commodity": "oil",
-    "title": "Le premier navire à charger depuis la reprise transportait environ 700 000 barils vers…",
-    "date": "2026-12-11",
-    "site_id": null,
-    "country_iso": "276",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F14",
-     "F15",
-     "F16"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
     {
      "id": "F14",
-     "claim": "Le premier navire à charger depuis la reprise transportait environ 700 000 barils vers Trieste, Italie.",
-     "quote": "The first tanker to depart is hauling about 700,000 barrels of oil to Trieste in Italy, the tracking data show.",
-     "article_id": "A570fe98f70",
+     "claim": "Le débit de raffinage chinois a chuté de 3,1 % par rapport à l’année précédente, atteignant 14,35 millions de barils par jour.",
+     "quote": "China’s refinery throughput averaged 14.35 million bpd last month, down by 3.1% from a year earlier",
+     "article_id": "A2610337ab3",
      "entities": [
-      "Trieste",
-      "Italy"
+      "China"
      ],
      "site_id": null,
-     "country_iso": "276",
+     "country_iso": "156",
      "modules": [
-      "flux"
+      "offre",
+      "raffinage"
      ],
      "impact": 2,
      "numbers": [
-      "700000",
-      "700"
+      "14.35",
+      "1.435e+07",
+      "3.1"
      ],
      "evidence": [
       {
-       "article_id": "A570fe98f70",
-       "url": "https://gcaptain.com/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "The first tanker to depart is hauling about 700,000 barrels of oil to Trieste in Italy, the tracking data show.",
+       "article_id": "A2610337ab3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Builds-Oil-Stocks-Again-as-Refining-Rates-Slide.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "China’s refinery throughput averaged 14.35 million bpd last month, down by 3.1% from a year earlier",
        "match_score": 100.0
       }
      ],
@@ -835,30 +810,32 @@
     },
     {
      "id": "F15",
-     "claim": "Deux grands pétroliers, chacun pouvant contenir environ 2 millions de barils, ont été chargés, indiquant un transport vers l’Asie ou les Amériques.",
-     "quote": "two of the three being loaded on Friday morning are very large crude carriers, each capable of holding about 2 million barrels of crude.",
-     "article_id": "A570fe98f70",
+     "claim": "Les importations de pétrole brut en Chine ont atteint 12,24 millions de barils par jour, le niveau le plus élevé depuis février.",
+     "quote": "Crude oil imports, on the other hand, surged to 50.3 million tons, or 12.24 million bpd, the highest level since February",
+     "article_id": "A2610337ab3",
      "entities": [
-      "Asia",
-      "Americas"
+      "China"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "156",
      "modules": [
-      "flux"
+      "offre",
+      "demande"
      ],
      "impact": 2,
      "numbers": [
-      "2",
-      "2e+06"
+      "50.3",
+      "5.03e+07",
+      "12.24",
+      "1.224e+07"
      ],
      "evidence": [
       {
-       "article_id": "A570fe98f70",
-       "url": "https://gcaptain.com/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "two of the three being loaded on Friday morning are very large crude carriers, each capable of holding about 2 million barrels of crude.",
+       "article_id": "A2610337ab3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Builds-Oil-Stocks-Again-as-Refining-Rates-Slide.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Crude oil imports, on the other hand, surged to 50.3 million tons, or 12.24 million bpd, the highest level since February",
        "match_score": 100.0
       }
      ],
@@ -867,29 +844,30 @@
     },
     {
      "id": "F16",
-     "claim": "Les cargaisons de pétrole saoudien sont devenues plus importantes pour les clients asiatiques en raison des menaces de l’Iran et des rebelles houthis dans la mer Rouge.",
-     "quote": "It become more important for customers in Asia since Iran started to menace shipping in the Strait of Hormuz, and more so after Houthi rebels in Yemen began threatening ships hauling Saudi oil through the southern Red Sea.",
-     "article_id": "A570fe98f70",
+     "claim": "La production domestique de pétrole brut en Chine a augmenté de 1,3 %, atteignant 4,35 millions de barils par jour.",
+     "quote": "Domestic oil production also rose, by 1.3% to 4.35 million bpd",
+     "article_id": "A2610337ab3",
      "entities": [
-      "Iran",
-      "Yemen",
-      "Saudi Arabia",
-      "Asia"
+      "China"
      ],
      "site_id": null,
-     "country_iso": "364",
+     "country_iso": "156",
      "modules": [
-      "geopolitique"
+      "offre"
      ],
-     "impact": 3,
-     "numbers": [],
+     "impact": 1,
+     "numbers": [
+      "1.3",
+      "4.35",
+      "4.35e+06"
+     ],
      "evidence": [
       {
-       "article_id": "A570fe98f70",
-       "url": "https://gcaptain.com/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "It become more important for customers in Asia since Iran started to menace shipping in the Strait of Hormuz, and more so after Houthi rebels in Yemen began threatening ships hauling Saudi oil through",
+       "article_id": "A2610337ab3",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Builds-Oil-Stocks-Again-as-Refining-Rates-Slide.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Domestic oil production also rose, by 1.3% to 4.35 million bpd",
        "match_score": 100.0
       }
      ],
@@ -899,12 +877,13 @@
    ],
    "brief": true,
    "summary": {
-    "event_id": "E-276-italy",
-    "title": "Le premier navire à charger depuis la reprise transportait environ 700 000 barils vers…",
+    "event_id": "E-156-china-a-commence-a-reconstituer",
+    "title": "China a commencé à reconstituer ses stocks de pétrole brut, envoyant plus de…",
     "bullets": [
-     "Le premier navire à charger depuis la reprise transportait environ 700 000 barils vers Trieste, Italie. [F14]",
-     "Deux grands pétroliers, chacun pouvant contenir environ 2 millions de barils, ont été chargés, indiquant un transport vers l’Asie ou les Amériques. [F15]",
-     "Les cargaisons de pétrole saoudien sont devenues plus importantes pour les clients asiatiques en raison des menaces de l’Iran et des rebelles houthis dans la mer Rouge. [F16]"
+     "China a commencé à reconstituer ses stocks de pétrole brut, envoyant plus de 2 millions de barils par jour vers les entrepôts commerciaux et stratégiques en novembre. [F13]",
+     "Le débit de raffinage chinois a chuté de 3,1 % par rapport à l’année précédente, atteignant 14,35 millions de barils par jour. [F14]",
+     "Les importations de pétrole brut en Chine ont atteint 12,24 millions de barils par jour, le niveau le plus élevé depuis février. [F15]",
+     "La production domestique de pétrole brut en Chine a augmenté de 1,3 %, atteignant 4,35 millions de barils par jour. [F16]"
     ]
    },
    "analysis": null,
@@ -920,158 +899,24 @@
   },
   {
    "event": {
-    "id": "E-784-persian-gulf",
+    "id": "E-xx-le-prix-moyen-du-petrole",
     "commodity": "oil",
-    "title": "Les exportations de brut du Golfe Persique devraient atteindre 98 % de leur moyenne…",
-    "date": "2026-12-11",
+    "title": "Le prix moyen du pétrole a chuté d’environ 30 dollars par baril en novembre par…",
+    "date": "2026-12-15",
     "site_id": null,
-    "country_iso": "784",
+    "country_iso": null,
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F29",
-     "F30",
-     "F32"
+     "F17",
+     "F18",
+     "F19",
+     "F20"
     ],
     "modules": [
      "flux",
-     "geopolitique",
-     "offre"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F29",
-     "claim": "Les exportations de brut du Golfe Persique devraient atteindre 98 % de leur moyenne 2025 ce mois-ci.",
-     "quote": "Crude exports are forecast to reach 98% of their 2025 average this month",
-     "article_id": "Ae9f2aad57e",
-     "entities": [
-      "Persian Gulf"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "98",
-      "2025"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ae9f2aad57e",
-       "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Crude exports are forecast to reach 98% of their 2025 average this month",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F30",
-     "claim": "Les exportations de produits pétroliers raffinés devraient atteindre 62 % de leur moyenne 2025 ce mois-ci.",
-     "quote": "Refined oil-product exports could reach 62% of their 2025 average this month",
-     "article_id": "Ae9f2aad57e",
-     "entities": [
-      "Persian Gulf"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "62",
-      "2025"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ae9f2aad57e",
-       "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Refined oil-product exports could reach 62% of their 2025 average this month",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F32",
-     "claim": "Des attaques de pétroliers près de Fujairah ont conduit certains navires à éviter la zone.",
-     "quote": "Tankers have faced near-daily attacks in the Middle East, most recently near Fujairah",
-     "article_id": "Ae9f2aad57e",
-     "entities": [
-      "Fujairah",
-      "United Arab Emirates"
-     ],
-     "site_id": null,
-     "country_iso": "784",
-     "modules": [
-      "flux",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ae9f2aad57e",
-       "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Tankers have faced near-daily attacks in the Middle East, most recently near Fujairah",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-784-persian-gulf",
-    "title": "Les exportations de brut du Golfe Persique devraient atteindre 98 % de leur moyenne…",
-    "bullets": [
-     "Les exportations de brut du Golfe Persique devraient atteindre 98 % de leur moyenne 2025 ce mois-ci. [F29]",
-     "Les exportations de produits pétroliers raffinés devraient atteindre 62 % de leur moyenne 2025 ce mois-ci. [F30]",
-     "Des attaques de pétroliers près de Fujairah ont conduit certains navires à éviter la zone. [F32]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-840-les-stocks-commerciaux-de-petrole",
-    "commodity": "oil",
-    "title": "Les stocks commerciaux de pétrole brut aux États-Unis ont augmenté de 2,4 millions de…",
-    "date": "2026-12-11",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F9",
-     "F11",
-     "F12"
-    ],
-    "modules": [
-     "flux",
+     "offre",
+     "prix",
      "raffinage",
      "stocks"
     ],
@@ -1079,32 +924,90 @@
    },
    "facts": [
     {
-     "id": "F9",
-     "claim": "Les stocks commerciaux de pétrole brut aux États-Unis ont augmenté de 2,4 millions de barils de la semaine du 27 novembre à la semaine du 4 décembre.",
-     "quote": "Commercial crude oil inventories, excluding the Strategic Petroleum Reserve (SPR), increased by 2.4 million barrels from the week ending November 27 to the week ending December 4.",
-     "article_id": "A4903665dc3",
-     "entities": [
-      "United States"
-     ],
+     "id": "F17",
+     "claim": "Le prix moyen du pétrole a chuté d’environ 30 dollars par baril en novembre par rapport à octobre.",
+     "quote": "Last month’s oil price was down roughly $30 from the October average",
+     "article_id": "Ad81ae51fdd",
+     "entities": [],
      "site_id": null,
-     "country_iso": "840",
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "30"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ad81ae51fdd",
+       "url": "https://www.rigzone.com/news/november_sees_biggest_ever_monthly_oil_price_drop-15-dec-2026-185315-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Last month’s oil price was down roughly $30 from the October average",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F18",
+     "claim": "La production de pétrole en provenance du Moyen-Orient en octobre a atteint 94 % des niveaux pré‑guerre, soutenant 16,1 millions de barils par jour d’exportations.",
+     "quote": "Middle East wellhead output in October reached 94 percent of prewar levels, “supporting 16.1 million barrels per day of crude oil exports",
+     "article_id": "Ad81ae51fdd",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "94",
+      "16.1",
+      "1.61e+07"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ad81ae51fdd",
+       "url": "https://www.rigzone.com/news/november_sees_biggest_ever_monthly_oil_price_drop-15-dec-2026-185315-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Middle East wellhead output in October reached 94 percent of prewar levels, “supporting 16.1 million barrels per day of crude oil exports",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F19",
+     "claim": "Les stocks stratégiques de pétrole brut aux États‑Unis et au Japon ont été réduits d’environ 850 000 barils par jour cette année, mais devraient augmenter de 500 000 barils par jour en 2027.",
+     "quote": "strategic crude oil inventories - which were collectively drawn down by about 850,000 barrels per day this year in the U.S. and Japan - would increase by as much as 500,000 barrels per day in 2027",
+     "article_id": "Ad81ae51fdd",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
      "modules": [
       "stocks"
      ],
      "impact": 2,
      "numbers": [
-      "2.4",
-      "2.4e+06",
-      "27",
-      "4"
+      "850000",
+      "850",
+      "500000",
+      "500",
+      "2027"
      ],
      "evidence": [
       {
-       "article_id": "A4903665dc3",
-       "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_over_2mm_barrels_week_on_week-11-dec-2026-185298-article/?rss=true",
+       "article_id": "Ad81ae51fdd",
+       "url": "https://www.rigzone.com/news/november_sees_biggest_ever_monthly_oil_price_drop-15-dec-2026-185315-article/?rss=true",
        "domain": "rigzone.com",
        "origin": "rigzone.com",
-       "quote": "Commercial crude oil inventories, excluding the Strategic Petroleum Reserve (SPR), increased by 2.4 million barrels from the week ending November 27 to the week ending December 4.",
+       "quote": "strategic crude oil inventories - which were collectively drawn down by about 850,000 barrels per day this year in the U.S. and Japan - would increase by as much as 500,000 barrels per day in 2027",
        "match_score": 100.0
       }
      ],
@@ -1112,67 +1015,28 @@
      "reject_reason": null
     },
     {
-     "id": "F11",
-     "claim": "Les raffineries américaines ont traité 17,4 millions de barils par jour, soit 97,7 % de leur capacité.",
-     "quote": "U.S. refineries processed 17.4 million barrels per day, “up 37,000 barrels per day from the previous week, at 97.7 percent capacity utilization”.",
-     "article_id": "A4903665dc3",
-     "entities": [
-      "United States"
-     ],
+     "id": "F20",
+     "claim": "Les opérations de raffinage mondiales en quatrième trimestre 2026 sont prévues à près de trois millions de barils par jour de moins qu’une année auparavant, principalement en raison de faibles taux de fonctionnement en Russie, au Moyen‑Orient et en Chine.",
+     "quote": "Fourth-quarter 2026 global refinery runs are projected to be nearly three million barrels per day lower than a year ago",
+     "article_id": "Ad81ae51fdd",
+     "entities": [],
      "site_id": null,
-     "country_iso": "840",
+     "country_iso": null,
      "modules": [
       "raffinage"
      ],
-     "impact": 1,
+     "impact": 2,
      "numbers": [
-      "17.4",
-      "1.74e+07",
-      "37000",
-      "37",
-      "97.7"
+      "2026"
      ],
      "evidence": [
       {
-       "article_id": "A4903665dc3",
-       "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_over_2mm_barrels_week_on_week-11-dec-2026-185298-article/?rss=true",
+       "article_id": "Ad81ae51fdd",
+       "url": "https://www.rigzone.com/news/november_sees_biggest_ever_monthly_oil_price_drop-15-dec-2026-185315-article/?rss=true",
        "domain": "rigzone.com",
        "origin": "rigzone.com",
-       "quote": "U.S. refineries processed 17.4 million barrels per day, “up 37,000 barrels per day from the previous week, at 97.7 percent capacity utilization”.",
+       "quote": "Fourth-quarter 2026 global refinery runs are projected to be nearly three million barrels per day lower than a year ago",
        "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F12",
-     "claim": "Les importations de pétrole brut aux États-Unis ont augmenté de 740 000 barils par jour, atteignant 6,4 millions de barils par jour.",
-     "quote": "Crude oil imports increased 740,000 barrels per day to 6.4 million barrels per day, according to the EIA’s report.",
-     "article_id": "A4903665dc3",
-     "entities": [
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "flux"
-     ],
-     "impact": 1,
-     "numbers": [
-      "740000",
-      "740",
-      "6.4",
-      "6.4e+06"
-     ],
-     "evidence": [
-      {
-       "article_id": "A4903665dc3",
-       "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_over_2mm_barrels_week_on_week-11-dec-2026-185298-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Crude oil imports increased 740,000 barrels per day to 6.4 million barrels per day, according to the EIA’s report.",
-       "match_score": 99.12280701754386
       }
      ],
      "status": "source_unique",
@@ -1181,12 +1045,13 @@
    ],
    "brief": true,
    "summary": {
-    "event_id": "E-840-les-stocks-commerciaux-de-petrole",
-    "title": "Les stocks commerciaux de pétrole brut aux États-Unis ont augmenté de 2,4 millions de…",
+    "event_id": "E-xx-le-prix-moyen-du-petrole",
+    "title": "Le prix moyen du pétrole a chuté d’environ 30 dollars par baril en novembre par…",
     "bullets": [
-     "Les stocks commerciaux de pétrole brut aux États-Unis ont augmenté de 2,4 millions de barils de la semaine du 27 novembre à la semaine du 4 décembre. [F9]",
-     "Les raffineries américaines ont traité 17,4 millions de barils par jour, soit 97,7 % de leur capacité. [F11]",
-     "Les importations de pétrole brut aux États-Unis ont augmenté de 740 000 barils par jour, atteignant 6,4 millions de barils par jour. [F12]"
+     "Le prix moyen du pétrole a chuté d’environ 30 dollars par baril en novembre par rapport à octobre. [F17]",
+     "La production de pétrole en provenance du Moyen-Orient en octobre a atteint 94 % des niveaux pré‑guerre, soutenant 16,1 millions de barils par jour d’exportations. [F18]",
+     "Les stocks stratégiques de pétrole brut aux États‑Unis et au Japon ont été réduits d’environ 850 000 barils par jour cette année, mais devraient augmenter de 500 000 barils par jour en 2027. [F19]",
+     "Les opérations de raffinage mondiales en quatrième trimestre 2026 sont prévues à près de trois millions de barils par jour de moins qu’une année auparavant, principalement en raison de faibles taux de fonctionnement en Russie, au Moyen‑Orient et en Chine. [F20]"
     ]
    },
    "analysis": null,
@@ -1202,18 +1067,19 @@
   },
   {
    "event": {
-    "id": "E-156-la-consommation-de-petrole-en",
+    "id": "E-156-sinopec",
     "commodity": "oil",
-    "title": "La consommation de pétrole en Chine a atteint son pic en 2025.",
-    "date": "2026-12-11",
+    "title": "La demande mondiale de pétrole pourrait atteindre son pic avant 2030, à environ 105,6…",
+    "date": "2026-12-15",
     "site_id": null,
     "country_iso": "156",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F21",
-     "F22",
-     "F24"
+     "F1",
+     "F2",
+     "F3",
+     "F4"
     ],
     "modules": [
      "demande"
@@ -1222,29 +1088,32 @@
    },
    "facts": [
     {
-     "id": "F21",
-     "claim": "La consommation de pétrole en Chine a atteint son pic en 2025.",
-     "quote": "we are fairly certain that it already peaked in 2025",
-     "article_id": "A2100153ef0",
+     "id": "F1",
+     "claim": "La demande mondiale de pétrole pourrait atteindre son pic avant 2030, à environ 105,6 millions de barils par jour.",
+     "quote": "Global oil demand could peak before 2030, at about 105.6 million barrels per day (bpd)",
+     "article_id": "Aee25f583fd",
      "entities": [
-      "China"
+      "Sinopec",
+      "pétrole"
      ],
      "site_id": null,
-     "country_iso": "156",
+     "country_iso": null,
      "modules": [
       "demande"
      ],
-     "impact": 1,
+     "impact": 2,
      "numbers": [
-      "2025"
+      "2030",
+      "105.6",
+      "1.056e+08"
      ],
      "evidence": [
       {
-       "article_id": "A2100153ef0",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html",
+       "article_id": "Aee25f583fd",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Sinopec-Says-Global-Oil-Demand-Could-Peak-by-2030.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "we are fairly certain that it already peaked in 2025",
+       "quote": "Global oil demand could peak before 2030, at about 105.6 million barrels per day (bpd)",
        "match_score": 100.0
       }
      ],
@@ -1252,30 +1121,33 @@
      "reject_reason": null
     },
     {
-     "id": "F22",
-     "claim": "La consommation de pétrole en Chine devrait chuter de 8 % en 2026.",
-     "quote": "China’s oil consumption will likely crash by a record 8% year over year in 2026",
-     "article_id": "A2100153ef0",
+     "id": "F2",
+     "claim": "La consommation de pétrole en Chine a atteint son pic en 2025, avec une consommation annuelle fluctuante autour de 720 millions de tonnes jusqu'en 2030.",
+     "quote": "China’s oil consumption peaked in 2025 is expected to fluctuate around 720 million tons a year through 2030",
+     "article_id": "Aee25f583fd",
      "entities": [
-      "China"
+      "Sinopec",
+      "Chine"
      ],
      "site_id": null,
      "country_iso": "156",
      "modules": [
       "demande"
      ],
-     "impact": 1,
+     "impact": 2,
      "numbers": [
-      "8",
-      "2026"
+      "2025",
+      "720",
+      "7.2e+08",
+      "2030"
      ],
      "evidence": [
       {
-       "article_id": "A2100153ef0",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html",
+       "article_id": "Aee25f583fd",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Sinopec-Says-Global-Oil-Demand-Could-Peak-by-2030.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "China’s oil consumption will likely crash by a record 8% year over year in 2026",
+       "quote": "China’s oil consumption peaked in 2025 is expected to fluctuate around 720 million tons a year through 2030",
        "match_score": 100.0
       }
      ],
@@ -1283,30 +1155,57 @@
      "reject_reason": null
     },
     {
-     "id": "F24",
-     "claim": "La consommation de diesel en Chine devrait chuter de 11,9 % en 2025.",
-     "quote": "diesel consumption is forecast to crash by 11.9% this year from 2025",
-     "article_id": "A2100153ef0",
+     "id": "F3",
+     "claim": "La transition vers les véhicules électriques accélère la réduction de la demande de pétrole, entraînant un pic de la demande mondiale plus tôt que prévu.",
+     "quote": "transport electrification would drive an earlier oil demand peak",
+     "article_id": "Aee25f583fd",
      "entities": [
-      "China"
+      "CNPC",
+      "véhicules électriques"
      ],
      "site_id": null,
-     "country_iso": "156",
+     "country_iso": null,
+     "modules": [
+      "demande"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aee25f583fd",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Sinopec-Says-Global-Oil-Demand-Could-Peak-by-2030.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "transport electrification would drive an earlier oil demand peak",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F4",
+     "claim": "Le rôle stratégique du pétrole dans la production de produits pétrochimiques augmente sa part de la demande globale.",
+     "quote": "Oil will however retain its strategic importance, with its use in petrochemical production accounting for a rising share of demand",
+     "article_id": "Aee25f583fd",
+     "entities": [
+      "Sinopec",
+      "pétrochimie"
+     ],
+     "site_id": null,
+     "country_iso": null,
      "modules": [
       "demande"
      ],
      "impact": 1,
-     "numbers": [
-      "11.9",
-      "2025"
-     ],
+     "numbers": [],
      "evidence": [
       {
-       "article_id": "A2100153ef0",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html",
+       "article_id": "Aee25f583fd",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Chinas-Sinopec-Says-Global-Oil-Demand-Could-Peak-by-2030.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "diesel consumption is forecast to crash by 11.9% this year from 2025",
+       "quote": "Oil will however retain its strategic importance, with its use in petrochemical production accounting for a rising share of demand",
        "match_score": 100.0
       }
      ],
@@ -1316,17 +1215,18 @@
    ],
    "brief": true,
    "summary": {
-    "event_id": "E-156-la-consommation-de-petrole-en",
-    "title": "La consommation de pétrole en Chine a atteint son pic en 2025.",
+    "event_id": "E-156-sinopec",
+    "title": "La demande mondiale de pétrole pourrait atteindre son pic avant 2030, à environ 105,6…",
     "bullets": [
-     "La consommation de pétrole en Chine a atteint son pic en 2025. [F21]",
-     "La consommation de pétrole en Chine devrait chuter de 8 % en 2026. [F22]",
-     "La consommation de diesel en Chine devrait chuter de 11,9 % en 2025. [F24]"
+     "La demande mondiale de pétrole pourrait atteindre son pic avant 2030, à environ 105,6 millions de barils par jour. [F1]",
+     "La consommation de pétrole en Chine a atteint son pic en 2025, avec une consommation annuelle fluctuante autour de 720 millions de tonnes jusqu'en 2030. [F2]",
+     "La transition vers les véhicules électriques accélère la réduction de la demande de pétrole, entraînant un pic de la demande mondiale plus tôt que prévu. [F3]",
+     "Le rôle stratégique du pétrole dans la production de produits pétrochimiques augmente sa part de la demande globale. [F4]"
     ]
    },
    "analysis": null,
    "computed": [],
-   "analysis_withheld_reason": "Brève : effet limité sur le marché, faits vérifiés seulement.",
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
    "control": {
     "passed": true,
     "issues": [],
@@ -1334,858 +1234,6 @@
     "unknown_refs": [],
     "needs_human_review": true
    }
-  },
-  {
-   "event": {
-    "id": "E-840-alaska",
-    "commodity": "oil",
-    "title": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés…",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1",
-     "F2",
-     "F3",
-     "F4"
-    ],
-    "modules": [
-     "demande",
-     "flux",
-     "raffinage"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État.",
-     "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "raffinage",
-      "flux"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Alaska’s transportation fuel supply comes primarily from in-state refineries, which distribute refined products via pipeline, rail, truck, and marine vessel.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F2",
-     "claim": "La demande de carburant jet est particulièrement forte en Alaska en raison du besoin de liaisons aériennes vers les communautés éloignées.",
-     "quote": "Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "demande"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F3",
-     "claim": "La demande de distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime.",
-     "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both people and goods throughout the state.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Alaska"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "demande",
-      "flux"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both peopl",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F4",
-     "claim": "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage.",
-     "quote": "The North Slope contains some of the largest conventional oil fields in North America. Production from the North Slope gathers into Prudhoe Bay on the northern coast of Alaska where two refineries manufacture diesel fuel used directly in field operations.",
-     "article_id": "A9e5086861d",
-     "entities": [
-      "Prudhoe Bay",
-      "Fairbanks"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "raffinage",
-      "demande"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A9e5086861d",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "The North Slope contains some of the largest conventional oil fields in North America. Production from the North Slope gathers into Prudhoe Bay on the northern coast of Alaska where two refineries man",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-840-alaska",
-    "title": "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés…",
-    "bullets": [
-     "Les raffineries d’Alaska fournissent la majorité des carburants de transport consommés dans l’État. [F1]",
-     "La demande de carburant jet est particulièrement forte en Alaska en raison du besoin de liaisons aériennes vers les communautés éloignées. [F2]",
-     "La demande de distillat, incluant le diesel, est stimulée par la production pétrolière, l’extraction de ressources et le transport maritime. [F3]",
-     "Les raffineries de Prudhoe Bay et Fairbanks produisent du diesel utilisé directement dans les opérations de forage. [F4]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : effet limité sur le marché, faits vérifiés seulement.",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-356-india-le-troisieme-importateur-mondial",
-    "commodity": "oil",
-    "title": "India, troisième importateur mondial de pétrole",
-    "date": "2026-12-09",
-    "site_id": null,
-    "country_iso": "356",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F8",
-     "F9",
-     "F10",
-     "F11"
-    ],
-    "modules": [
-     "demande",
-     "geopolitique",
-     "prix"
-    ],
-    "status": "confirme"
-   },
-   "facts": [
-    {
-     "id": "F8",
-     "claim": "India, le troisième importateur mondial de pétrole, est très vulnérable aux hausses de prix du brut.",
-     "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices",
-     "article_id": "A3a20143dd9",
-     "entities": [
-      "India"
-     ],
-     "site_id": null,
-     "country_iso": "356",
-     "modules": [
-      "geopolitique",
-      "demande",
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "India, the world's third-largest oil importer, is highly vulnerable to rising crude prices",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Ac6beee79ee",
-       "url": "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
-       "domain": "thehindubusinessline.com",
-       "origin": "thehindubusinessline.com",
-       "quote": "India, the world’s third-largest oil importer, is highly vulnerable to rising crude prices",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F9",
-     "claim": "Les prix du Brent ont eu du mal à rester en dessous de 90 dollars le baril.",
-     "quote": "Brent struggled to hold below $90 a barrel",
-     "article_id": "A3a20143dd9",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "90"
-     ],
-     "evidence": [
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "Brent struggled to hold below $90 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F10",
-     "claim": "La guerre US-Iran a contribué à la hausse des prix du pétrole.",
-     "quote": "the US-Iran war, which began in February, lifted oil prices",
-     "article_id": "A3a20143dd9",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "the US-Iran war, which began in February, lifted oil prices",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F11",
-     "claim": "Les hausses de taux de la Réserve fédérale américaine influencent les attentes sur les prix du pétrole.",
-     "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices",
-     "article_id": "A3a20143dd9",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique",
-      "prix"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A3a20143dd9",
-       "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms",
-       "domain": "economictimes.indiatimes.com",
-       "origin": "economictimes.indiatimes.com",
-       "quote": "Central banks globally tightened policy repeatedly this year as the US-Iran war, which began in February, lifted oil prices",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-356-india-le-troisieme-importateur-mondial",
-    "title": "India, troisième importateur mondial de pétrole",
-    "bullets": [
-     "India est le troisième importateur mondial de pétrole et est très vulnérable aux hausses de prix du brut. [F8]",
-     "Les prix du Brent ont eu du mal à rester en dessous de 90 dollars le baril. [F9]",
-     "La guerre US‑Iran et les hausses de taux de la Réserve fédérale américaine ont contribué à la hausse des prix du pétrole. [F10] [F11]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-356-india-le-troisieme-importateur-mondial",
-    "flux_touche": "aucun flux physique identifié",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "L’Inde est le troisième importateur mondial de pétrole et est très vulnérable aux hausses de prix du brut [F8]. Le Brent a eu du mal à rester en dessous de 90 $ / b, affichant 101,36 $ / b le 8 décembre 2026 [D1][F9]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Les faits ne donnent pas le volume exact des importations indiennes, mais le déséquilibre mondial production‑consommation est de 1,2 Mb/j pour le quatrième trimestre 2026 [D27], ce qui donne un ordre de grandeur du besoin supplémentaire d’importations."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Le conflit US‑Iran a débuté en février et se poursuit au moment des faits, sans indication de fin dans les sources [F10]."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d’alternative au flux touché."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix_risque",
-      "text": "Le canal de transmission vers les prix est le prix du Brent, dont le spot est à 101,36 $ / b [D1] et l’écart Brent‑WTI à 17,15 $ / b [D3]; les cracks 3‑2‑1 à 35,49 $ / b [D10] sont à surveiller."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "court",
-    "confidence": 0.85
-   },
-   "analysis_withheld_reason": null,
-   "computed": [
-    {
-     "id": "C1",
-     "label": "Prime Brent au-dessus de 90 $/b",
-     "value": 11.36,
-     "unit": "$/b",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "101.36-90"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 8 décembre 2026",
-     "value": 101.36,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D10",
-     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 11 décembre 2026",
-     "value": 35.49,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
-    },
-    {
-     "id": "D27",
-     "label": "Solde mondial production moins consommation, 4e trimestre 2026 (prévision EIA)",
-     "value": 1.2,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/",
-     "source_label": "EIA STEO, calcul",
-     "formula": "PAPR_WORLD − PATC_WORLD"
-    }
-   ],
-   "control": {
-    "event_id": "E-356-india-le-troisieme-importateur-mondial",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : L'affirmation « La guerre US‑Iran, qui a commencé en février, a contribué à la hausse des prix du pétrole [F10] » ajoute une information temporelle (« commencé en février ») qui n'est pas présente dans le fait [F10] ni dans les autres faits fournis, ce qui constitue une affirmation non soutenue par les sources.",
-     "La phrase « ce qui donne un ordre de grandeur du besoin supplémentaire d’importations » est une interprétation analytique du solde mondial [D27] qui ne découle pas directement des faits fournis, bien que ce soit une déduction logique possible."
-    ],
-    "pruned": [
-     "La guerre US‑Iran, qui a commencé en février, a contribué à la hausse des prix du pétrole [F10] et les hausses de taux de la Fed influencent les attentes sur les prix [F11]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-11T11:17:55.620827Z"
-   },
-   "carried_over": "2026-12-11T11:11:02+00:00"
-  },
-  {
-   "event": {
-    "id": "E-840-le-prix-moyen-du-carburant",
-    "commodity": "oil",
-    "title": "Prix moyen du carburant aux États-Unis en novembre",
-    "date": "2026-12-10",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1",
-     "F2",
-     "F3",
-     "F4"
-    ],
-    "modules": [
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "Le prix moyen du carburant aux États-Unis a diminué d'environ 11 % en novembre.",
-     "quote": "The national average gasoline price declined by about 11% in November",
-     "article_id": "Aab7034c2e3",
-     "entities": [
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "11"
-     ],
-     "evidence": [
-      {
-       "article_id": "Aab7034c2e3",
-       "url": "https://www.aol.com/articles/soft-inflation-report-does-little-140739000.html",
-       "domain": "aol.com",
-       "origin": "aol.com",
-       "quote": "The national average gasoline price declined by about 11% in November",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F2",
-     "claim": "Les prix du pétrole ont chuté pour la première fois en un mois depuis juin, malgré les exportations continues des producteurs du Moyen-Orient.",
-     "quote": "Oil prices in November marked their first monthly drop since June as Middle East producers pressed ahead with crude exports",
-     "article_id": "Aab7034c2e3",
-     "entities": [
-      "United States",
-      "Middle East"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Aab7034c2e3",
-       "url": "https://www.aol.com/articles/soft-inflation-report-does-little-140739000.html",
-       "domain": "aol.com",
-       "origin": "aol.com",
-       "quote": "Oil prices in November marked their first monthly drop since June as Middle East producers pressed ahead with crude exports",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F3",
-     "claim": "L’indice des prix à la consommation (CPI) des États-Unis a reculé de 0,1 % en novembre.",
-     "quote": "The Consumer Price Index slipped 0.1% last month",
-     "article_id": "Aab7034c2e3",
-     "entities": [
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "prix"
-     ],
-     "impact": 1,
-     "numbers": [
-      "0.1"
-     ],
-     "evidence": [
-      {
-       "article_id": "Aab7034c2e3",
-       "url": "https://www.aol.com/articles/soft-inflation-report-does-little-140739000.html",
-       "domain": "aol.com",
-       "origin": "aol.com",
-       "quote": "The Consumer Price Index slipped 0.1% last month",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F4",
-     "claim": "Le CPI « core » (hors alimentation et énergie) a augmenté de 0,3 % en novembre, marquant trois mois consécutifs de hausse.",
-     "quote": "the so-called core CPI inflation had increased by 0.3% for three straight months",
-     "article_id": "Aab7034c2e3",
-     "entities": [
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "prix"
-     ],
-     "impact": 1,
-     "numbers": [
-      "0.3"
-     ],
-     "evidence": [
-      {
-       "article_id": "Aab7034c2e3",
-       "url": "https://www.aol.com/articles/soft-inflation-report-does-little-140739000.html",
-       "domain": "aol.com",
-       "origin": "aol.com",
-       "quote": "the so-called core CPI inflation had increased by 0.3% for three straight months",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-840-le-prix-moyen-du-carburant",
-    "title": "Prix moyen du carburant aux États-Unis en novembre",
-    "bullets": [
-     "Le prix moyen du carburant aux États-Unis a diminué d'environ 11 % en novembre. [F1]",
-     "Les prix du pétrole ont chuté pour la première fois en un mois depuis juin, malgré les exportations continues des producteurs du Moyen-Orient. [F2]",
-     "L’indice des prix à la consommation (CPI) des États-Unis a reculé de 0,1 % en novembre. [F3]",
-     "Le CPI « core » (hors alimentation et énergie) a augmenté de 0,3 % en novembre, marquant trois mois consécutifs de hausse. [F4]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-840-le-prix-moyen-du-carburant",
-    "flux_touche": "essence aux États-Unis",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "quoi",
-      "text": "Le prix moyen du carburant aux États-Unis a diminué d'environ 11 % en novembre [F1]. Les prix du pétrole ont enregistré leur première baisse mensuelle depuis juin, alors que les exportations du Moyen-Orient se sont maintenues [F2]."
-     },
-     {
-      "key": "ampleur",
-      "title": "ampleur",
-      "text": "Aucun volume de carburant n’est indiqué dans les faits ; l’amplitude de la variation se mesure en pourcentage de prix (‑11 %) [F1]."
-     },
-     {
-      "key": "duree",
-      "title": "duree",
-      "text": "La baisse concerne le mois de novembre, soit une durée d’un mois [F1]."
-     },
-     {
-      "key": "substitution",
-      "title": "substitution",
-      "text": "Les faits ne précisent pas d’alternative disponible pour compenser la réduction du prix de l’essence aux États-Unis."
-     },
-     {
-      "key": "prix_risque",
-      "title": "prix_risque",
-      "text": "Le spread Brent − WTI spot (17,15 $/b) {[D3]} reflète la tension sur le marché du brut, tandis que le crack 3‑2‑1 à 35,49 $/b {[D10]} indique la pression sur les produits raffinés."
-     }
-    ],
-    "impact_direction": "baissier",
-    "horizon": "court",
-    "confidence": 0.9
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D10",
-     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 11 décembre 2026",
-     "value": 35.49,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
-    }
-   ],
-   "control": {
-    "event_id": "E-840-le-prix-moyen-du-carburant",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "Le passage « Le spread Brent − WTI spot (17,15 $/b) {[D3]} reflète la tension sur le marché du brut, tandis que le crack 3‑2‑1 à 35,49 $/b {[D10]} indique la pression sur les produits raffinés » interprète des niveaux de prix comme des indicateurs de tension ou de pression, ce qui n'est pas explicitement soutenu par les faits ou les données fournies."
-    ],
-    "pruned": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-11T11:19:54.741227Z"
-   },
-   "carried_over": "2026-12-11T11:11:02+00:00"
-  },
-  {
-   "event": {
-    "id": "E-840-gasoline",
-    "commodity": "oil",
-    "title": "Impact de la guerre en Iran sur le prix du carburant",
-    "date": "2026-12-10",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F5",
-     "F6",
-     "F7"
-    ],
-    "modules": [
-     "geopolitique",
-     "prix"
-    ],
-    "status": "confirme"
-   },
-   "facts": [
-    {
-     "id": "F5",
-     "claim": "Les prix du carburant ont chuté de 8,6 % en novembre, la baisse la plus importante du mois.",
-     "quote": "Gasoline prices fell 8.6% in November",
-     "article_id": "A90fe83a358",
-     "entities": [
-      "gasoline"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "8.6"
-     ],
-     "evidence": [
-      {
-       "article_id": "A90fe83a358",
-       "url": "https://abc7ny.com/story/inflation-report-will-land-day-fed-hikes-rates/20141343/",
-       "domain": "abc7ny.com",
-       "origin": "abc7ny.com",
-       "quote": "Gasoline prices fell 8.6% in November",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": "contredit par aol.com - à arbitrer"
-    },
-    {
-     "id": "F6",
-     "claim": "La guerre en Iran a provoqué une pénurie mondiale d'approvisionnement en pétrole, augmentant les coûts pour de nombreux détaillants.",
-     "quote": "the Iran war set off a global oil supply shortage",
-     "article_id": "A90fe83a358",
-     "entities": [
-      "Iran war",
-      "oil"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A90fe83a358",
-       "url": "https://abc7ny.com/story/inflation-report-will-land-day-fed-hikes-rates/20141343/",
-       "domain": "abc7ny.com",
-       "origin": "abc7ny.com",
-       "quote": "the Iran war set off a global oil supply shortage",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Ac8af6273e3",
-       "url": "https://oilprice.com/Energy/Energy-General/Americans-Are-More-Worried-About-Heating-Bills-Than-Christmas-Gifts.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "energy price shock triggered by the Iran war continues to squeeze household budgets",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F7",
-     "claim": "Le prix moyen national d’un gallon de carburant est supérieur de plus de 50 cents à celui d’un an auparavant.",
-     "quote": "the national average price of a gallon of gas stands more than 50 cents higher than it did a year ago",
-     "article_id": "A90fe83a358",
-     "entities": [
-      "gasoline"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "prix"
-     ],
-     "impact": 2,
-     "numbers": [
-      "50"
-     ],
-     "evidence": [
-      {
-       "article_id": "A90fe83a358",
-       "url": "https://abc7ny.com/story/inflation-report-will-land-day-fed-hikes-rates/20141343/",
-       "domain": "abc7ny.com",
-       "origin": "abc7ny.com",
-       "quote": "the national average price of a gallon of gas stands more than 50 cents higher than it did a year ago",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-840-gasoline",
-    "title": "Impact de la guerre en Iran sur le prix du carburant",
-    "bullets": [
-     "La guerre en Iran a provoqué une pénurie mondiale d'approvisionnement en pétrole, augmentant les coûts pour de nombreux détaillants. [F6]",
-     "Les prix du carburant ont chuté de 8,6 % en novembre, la baisse la plus importante du mois. [F5]",
-     "Le prix moyen national d’un gallon de carburant est supérieur de plus de 50 cents à celui d’un an auparavant. [F7]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-840-gasoline",
-    "flux_touche": "distribution de l'essence (gasoline) aux détaillants aux États‑Unis",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "La guerre en Iran a provoqué une pénurie mondiale d'approvisionnement en pétrole, augmentant les coûts pour de nombreux détaillants [F6]. Les prix du carburant ont chuté de 8,6 % en novembre, la plus forte baisse du mois [F5]. Le prix moyen national d’un gallon de carburant est supérieur de plus de 50 cents à celui d’un an auparavant [F7]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Le taux d’utilisation des raffineries américaines était de 97,7 % la semaine du 4 décembre 2026, indiquant que le flux de gasoline aux États‑Unis est proche de sa capacité maximale [D17]."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d'alternative."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le risque de prix se transmet via le crack 3‑2‑1, qui mesure la marge entre le brut et l’essence, à surveiller [D10]. L’écart Brent − WTI spot, indicateur de tension sur l’offre hors États‑Unis, constitue également un canal de transmission à suivre [D3]."
-     }
-    ],
-    "impact_direction": "neutre",
-    "horizon": "court",
-    "confidence": 0.85
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D10",
-     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 10 décembre 2026",
-     "value": 34.75,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
-    },
-    {
-     "id": "D17",
-     "label": "Taux d'utilisation des raffineries américaines, semaine au 4 décembre 2026",
-     "value": 97.7,
-     "unit": "%",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WPULEUS3)",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-840-gasoline",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : L'affirmation « la baisse de prix observée en novembre est ponctuelle et devrait se maintenir pendant quelques semaines » présente une prévision comme certaine (sans conditionnel ni hypothèse explicite sur la probabilité) alors que les faits ne soutiennent qu'une observation passée et que la mention d'hypothèse est insuffisante pour couvrir l'assertion de maintien dans le temps.",
-     "Le texte répète intégralement les trois premiers paragraphes (faits [F6], [F5], [F7]) avant de les reformuler, ce qui constitue une redondance inutile.",
-     "La phrase « la baisse la plus importante du mois » est ambiguë : elle pourrait signifier la plus forte baisse enregistrée durant le mois de novembre ou la plus forte baisse mensuelle de l'année, alors que le fait [F5] indique simplement qu'il s'agit de la baisse la plus importante du mois (de novembre)."
-    ],
-    "pruned": [
-     "Hypothèse : la baisse de prix observée en novembre est ponctuelle et devrait se maintenir pendant quelques semaines, en fonction de la saisonnalité des prix."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-10T16:26:25.510875Z"
-   },
-   "carried_over": "2026-12-10T16:20:59+00:00"
   }
  ],
  "datapoints": [
@@ -2219,7 +1267,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 8.22,
+   "value": 7.54,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2237,7 +1285,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 77.2,
+   "value": 76.32,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -2246,7 +1294,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 3.55,
+   "value": 2.67,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2255,7 +1303,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 84.77,
+   "value": 83.4,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -2264,7 +1312,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 6.38,
+   "value": 4.53,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2272,8 +1320,8 @@
   },
   {
    "id": "D10",
-   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 11 décembre 2026",
-   "value": 33.85,
+   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 15 décembre 2026",
+   "value": 32.24,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2353,8 +1401,8 @@
   },
   {
    "id": "D19",
-   "label": "Prix moyen du Gazole en France (12 décembre 2026)",
-   "value": 1.998,
+   "label": "Prix moyen du Gazole en France (15 décembre 2026)",
+   "value": 1.974,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -2363,7 +1411,7 @@
   {
    "id": "D20",
    "label": "Part des taxes dans le prix du Gazole",
-   "value": 47.1,
+   "value": 47.4,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -2371,8 +1419,8 @@
   },
   {
    "id": "D21",
-   "label": "Prix moyen du SP95-E10 en France (12 décembre 2026)",
-   "value": 1.909,
+   "label": "Prix moyen du SP95-E10 en France (15 décembre 2026)",
+   "value": 1.901,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -2381,7 +1429,7 @@
   {
    "id": "D22",
    "label": "Part des taxes dans le prix du SP95-E10",
-   "value": 51.8,
+   "value": 51.9,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -2389,8 +1437,8 @@
   },
   {
    "id": "D23",
-   "label": "Prix moyen du SP95 en France (12 décembre 2026)",
-   "value": 1.978,
+   "label": "Prix moyen du SP95 en France (15 décembre 2026)",
+   "value": 1.972,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -2399,7 +1447,7 @@
   {
    "id": "D24",
    "label": "Part des taxes dans le prix du SP95",
-   "value": 51.6,
+   "value": 51.7,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -2407,8 +1455,8 @@
   },
   {
    "id": "D25",
-   "label": "Prix moyen du SP98 en France (12 décembre 2026)",
-   "value": 2.013,
+   "label": "Prix moyen du SP98 en France (15 décembre 2026)",
+   "value": 2.007,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -2417,7 +1465,7 @@
   {
    "id": "D26",
    "label": "Part des taxes dans le prix du SP98",
-   "value": 51.0,
+   "value": 51.1,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -2497,8 +1545,8 @@
   },
   {
    "id": "D35",
-   "label": "Variation du Brent premier mois (BZ=F) le 11 décembre 2026",
-   "value": -5.41,
+   "label": "Variation du Brent premier mois (BZ=F) le 15 décembre 2026",
+   "value": -2.59,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2507,7 +1555,7 @@
   {
    "id": "D36",
    "label": "Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)",
-   "value": -0.31,
+   "value": 0.24,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, régression sur 250 séances",
@@ -2516,7 +1564,7 @@
   {
    "id": "D37",
    "label": "Part de cette variation propre au pétrole",
-   "value": -5.1,
+   "value": -2.83,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2524,8 +1572,8 @@
   },
   {
    "id": "D38",
-   "label": "Volatilité implicite du pétrole (OVX) au 11 décembre 2026",
-   "value": 40.0,
+   "label": "Volatilité implicite du pétrole (OVX) au 15 décembre 2026",
+   "value": 39.0,
    "unit": "%",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance (^OVX)",

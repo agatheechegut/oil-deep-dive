@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T11:31:40+00:00",
+ "updated": "2026-12-15T15:45:17+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-12T11:31:41+00:00",
+  "updated": "2026-12-15T15:45:17+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,95 +12,89 @@
    },
    {
     "agent": "extracteur",
-    "out": 32
+    "out": 28
    },
    {
     "agent": "verificateur",
     "confirmes": 0,
-    "source_unique": 27,
+    "source_unique": 23,
     "rejetes": 5,
     "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 8,
+    "evenements": 6,
     "analyses": 3,
-    "breves": 5
+    "breves": 3
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Impact du blocus et des attaques sur le pétrole iranien",
+      "evenement": "Pétrolier LNG qatari endommagé dans le détroit d'Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « au moins 66 pétroliers ont été touchés » est trompeur car le fait [F19] précise que les 66 navires touchés sont « majoritairement des pétroliers », ce qui implique que certains ne le sont pas, contrairement à l'affirmation du texte qui les qualifie tous de pétroliers.",
-       "Le passage « Cette quantité représente 3,13 fois les importations nettes de brut des États‑Unis » est une comparaison de flux (Mb/j) qui, bien que mathématiquement correcte, peut être perçue comme une mise en perspective économique directe alors qu'il s'agit d'une simple proportion de volumes."
+       "corrigé : Le passage « Le Qatar charge désormais deux cargaisons de LNG par jour depuis le début du conflit » est trompeur car le fait [F27] indique que cette augmentation a eu lieu « depuis le début de décembre », sans mentionner de lien avec le début d'un conflit, ce qui constitue une réinterprétation causale non soutenue par les faits.",
+       "Le passage « Un indicateur à suivre pour détecter une éventuelle transmission vers les marchés pétroliers est l’écart Brent‑WTI spot » est une remarque car l'écart Brent-WTI est un indicateur de structure de marché et de demande régionale, mais les faits ne soutiennent pas explicitement qu'il soit l'indicateur privilégié pour détecter la transmission spécifique d'un choc sur le transport LNG vers les prix du pétrole."
       ]
      },
      {
-      "evenement": "Chine accélère reconstitution stocks brut",
+      "evenement": "Détroit du Hormuz et impact économique",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : C1 rejeté : opérande non sourcé : 30",
-       "Le passage « Le canal de transmission vers les prix est l’écart Brent − WTI, qui reflète la prime de risque sur le brut hors États‑Unis » est une interprétation analytique non directement soutenue par les faits [F25-F28] qui se concentrent sur les volumes d'importation et les stocks, bien que ce soit une nuance acceptable dans une analyse de marché."
+       "corrigé : L'affirmation « cela représente 8,83 % du marché mondial [F12] » est fausse car le calcul (9,1 / 103,1) donne environ 8,83 %, mais le fait [F12] ne fournit pas le chiffre de 103,1 Mb/j ni le pourcentage, et l'attribution de ce calcul au fait [F12] est incorrecte ; de plus, le texte cite « 103,1 Mb/j (rapport IEA) » sans référence factuelle correspondante dans la liste [Fx].",
+       "Le passage « Le commandement central des États‑Unis a déclaré que le détroit du Hormuz était libéré de mines marines [F9] » répète mot pour mot l'information déjà présentée dans le paragraphe précédent, ce qui est redondant.",
+       "L'expression « capacité de substitution supplémentaire » pour la SPR est une interprétation analytique ; les faits ne décrivent pas la SPR comme une alternative au flux touché, mais comme une réserve stratégique, ce qui est une nuance utile à préciser."
       ]
      },
      {
-      "evenement": "Exportations de pétrole brut Venezuela novembre 2025",
+      "evenement": "Trump envisage rétablir export hydrocarbures vers Chine",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « La chute des exportations est observée en novembre 2026 » est trompeuse car le fait [F6] ne précise pas l'année de la chute (seulement « depuis leur pic de mai » et « en novembre »), tandis que l'année 2026 n'est associée qu'aux données de marché [Dx] et à l'incendie de 2025 [F8], créant une confusion temporelle sur la date de l'événement principal.",
-       "corrigé : C1 rejeté : opérande non sourcé : 0.969",
-       "corrigé : C2 rejeté : opérande non sourcé : 0.969",
-       "La phrase « 45 % des exportations de pétrole brut de la Venezuela sont destinées à la côte du Golfe des États‑Unis en novembre » contient une erreur de genre (« la Venezuela » au lieu de « le Venezuela »), bien que ce soit une faute de style, elle est signalée ici car elle altère la lisibilité professionnelle du texte."
+       "Le passage « ce qui correspond à environ 29,88 jours de stocks disponibles » est une métrique de liquidité (couverture) qui n'a pas de lien direct avec l'analyse de l'offre/demande liée aux exportations vers la Chine, ce qui peut induire en erreur sur la pertinence de la donnée [D11] dans ce contexte."
       ]
      }
     ]
-   },
-   {
-    "agent": "publication",
-    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 25
+   "groq": 23
   },
   "llm_incidents": [],
   "rejected": [
    {
     "id": "F5",
-    "url": "https://oilprice.com/Energy/Energy-General/The-Harsh-Economics-Behind-Venezuelas-Oil-Comeback.html",
-    "claim": "La production de pétrole brut de la Venezuela a atteint environ 1,23 million de barils par jour en novembre.",
-    "reason": "citation introuvable dans la source (score 94)"
+    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
+    "claim": "La production américaine de pétrole brut représentera 18,18 % de la production mondiale en 2026.",
+    "reason": "chiffres absents de la citation : [2026.0]"
    },
    {
-    "id": "F10",
-    "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_over_2mm_barrels_week_on_week-11-dec-2026-185298-article/?rss=true",
-    "claim": "Les stocks de pétrole brut dans le SPR ont diminué de 3,4 millions de barils de la semaine du 27 novembre à la semaine du 4 décembre.",
-    "reason": "chiffres absents de la citation : [3.4]"
+    "id": "F6",
+    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
+    "claim": "La production mondiale totale de pétrole brut sera de 76,29 millions de barils par jour en 2026.",
+    "reason": "chiffres absents de la citation : [2026.0]"
    },
    {
-    "id": "F13",
-    "url": "https://gcaptain.com/oil-loading-resumes-at-key-mediterranean-port-for-saudi-crude/",
-    "claim": "Le terminal de Sidi Kerir en Égypte a repris le chargement de pétrole brut après une pause depuis le 30 novembre.",
-    "reason": "chiffres absents de la citation : [30.0]"
+    "id": "F7",
+    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
+    "claim": "Les pays non OPEC+ (hors États‑Unis) produiront 32,18 millions de barils par jour, soit 42,18 % du total mondial, en 2026.",
+    "reason": "chiffres absents de la citation : [42.18]"
    },
    {
-    "id": "F23",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Is-Past-Peak-Oil-Demand-Top-Refiner-Sinopec-Says.html",
-    "claim": "La consommation de carburant routier en Chine devrait diminuer de 9,8 % en 2025.",
-    "reason": "chiffres absents de la citation : [2025.0]"
+    "id": "F8",
+    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
+    "claim": "Les pays OPEC+ produiront 30,24 millions de barils par jour, soit 39,63 % du total mondial, en 2026.",
+    "reason": "chiffres absents de la citation : [39.63]"
    },
    {
-    "id": "F31",
-    "url": "https://gcaptain.com/gulf-oil-exports-to-rise-despite-tanker-attacks-goldman-says/",
-    "claim": "Les expéditions de GNL devraient atteindre 57 % de leur moyenne 2025 ce mois-ci.",
-    "reason": "chiffres absents de la citation : [2025.0]"
+    "id": "F22",
+    "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
+    "claim": "Les frais de location de pétroliers pour transporter 2 millions de barils d’huile depuis les États-Unis vers la Chine sont d’environ 30 millions de dollars, bien supérieurs aux 4 à 20 millions de dollars observés au début des années 2020.",
+    "reason": "chiffres absents de la citation : [4.0, 20.0, 2020.0]"
    }
   ]
  }
