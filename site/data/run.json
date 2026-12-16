@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-15T15:45:17+00:00",
+ "updated": "2026-12-16T09:40:30+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-15T15:45:17+00:00",
+  "updated": "2026-12-16T09:40:30+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,89 +12,102 @@
    },
    {
     "agent": "extracteur",
-    "out": 28
+    "out": 32
    },
    {
     "agent": "verificateur",
-    "confirmes": 0,
+    "confirmes": 3,
     "source_unique": 23,
-    "rejetes": 5,
+    "rejetes": 6,
     "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 6,
+    "evenements": 4,
     "analyses": 3,
-    "breves": 3
+    "breves": 1
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Pétrolier LNG qatari endommagé dans le détroit d'Hormuz",
+      "evenement": "Incidents et impacts dans le détroit d'Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « Le Qatar charge désormais deux cargaisons de LNG par jour depuis le début du conflit » est trompeur car le fait [F27] indique que cette augmentation a eu lieu « depuis le début de décembre », sans mentionner de lien avec le début d'un conflit, ce qui constitue une réinterprétation causale non soutenue par les faits.",
-       "Le passage « Un indicateur à suivre pour détecter une éventuelle transmission vers les marchés pétroliers est l’écart Brent‑WTI spot » est une remarque car l'écart Brent-WTI est un indicateur de structure de marché et de demande régionale, mais les faits ne soutiennent pas explicitement qu'il soit l'indicateur privilégié pour détecter la transmission spécifique d'un choc sur le transport LNG vers les prix du pétrole."
+       "corrigé : Le texte affirme que « le volume hormuzien représente 3,13 fois les importations américaines » en comparant 9,1 Mb/j à 2,91 Mb/j, mais 9,1 divisé par 2,91 est égal à 3,13 seulement si l'on arrondit, cependant la donnée de référence pour les importations nettes américaines n'est pas fournie dans les faits [Fx] ni dans les données [Dx] vérifiées, rendant cette comparaison non soutenue par les sources citées.",
+       "Le passage « Les prix du Brent et du West Texas Intermediate se situent à 83,85 $ et 76,56 $ le baril » [F20] est en contradiction directe avec la donnée de marché vérifiée [D1] qui indique un Brent spot à 101,36 $/b au 8 décembre 2026, ce qui suggère que le fait [F20] est obsolète ou fait référence à une date antérieure non précisée, créant une confusion potentielle pour le lecteur sur le niveau actuel des prix."
       ]
      },
      {
-      "evenement": "Détroit du Hormuz et impact économique",
+      "evenement": "Prix du West Texas et du Brent en baisse",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « cela représente 8,83 % du marché mondial [F12] » est fausse car le calcul (9,1 / 103,1) donne environ 8,83 %, mais le fait [F12] ne fournit pas le chiffre de 103,1 Mb/j ni le pourcentage, et l'attribution de ce calcul au fait [F12] est incorrecte ; de plus, le texte cite « 103,1 Mb/j (rapport IEA) » sans référence factuelle correspondante dans la liste [Fx].",
-       "Le passage « Le commandement central des États‑Unis a déclaré que le détroit du Hormuz était libéré de mines marines [F9] » répète mot pour mot l'information déjà présentée dans le paragraphe précédent, ce qui est redondant.",
-       "L'expression « capacité de substitution supplémentaire » pour la SPR est une interprétation analytique ; les faits ne décrivent pas la SPR comme une alternative au flux touché, mais comme une réserve stratégique, ce qui est une nuance utile à préciser."
+       "corrigé : Le texte affirme que « Le prix du WTI est passé de 84,21 $ / b (spot 8 déc. 2026) à 76,08 $ / b », ce qui est faux car le fait [F5] indique une clôture à 76,08 $ suite à une baisse de 2 %, ce qui implique un prix de départ d'environ 77,58 $ et non 84,21 $ (qui correspond à la donnée [D2] d'un autre jour).",
+       "corrigé : C1 rejeté : expression non autorisée",
+       "corrigé : C2 rejeté : expression non autorisée",
+       "La phrase « Le canal de transmission est l'écart Brent‑WTI, qui reflète la pression sur l'offre hors États‑Unis » est une interprétation analytique non directement soutenue par les faits [F5] à [F8], qui mentionnent un surplus global et des tarifs de transport, sans spécifier la géographie de la pression sur l'offre."
       ]
      },
      {
-      "evenement": "Trump envisage rétablir export hydrocarbures vers Chine",
+      "evenement": "Prix du carburant aux États-Unis après tensions",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « ce qui correspond à environ 29,88 jours de stocks disponibles » est une métrique de liquidité (couverture) qui n'a pas de lien direct avec l'analyse de l'offre/demande liée aux exportations vers la Chine, ce qui peut induire en erreur sur la pertinence de la donnée [D11] dans ce contexte."
+       "corrigé : Le passage « Les stocks commerciaux de brut aux États-Unis s’élèvent à 424,6 Mb, soit {C1} Mb en moyenne sur 5 ans » contient une variable non résolue ({C1}) qui rend le texte incohérent et trompeur pour le lecteur.",
+       "corrigé : C1 rejeté : expression non autorisée",
+       "Le texte mentionne « le prix moyen de 3,40 $/L observé le mardi » alors que le fait [F13] ne précise ni la valeur exacte de 3,40 $/L ni le jour de la semaine, ce qui ajoute une précision non soutenue par les faits fournis."
       ]
      }
     ]
+   },
+   {
+    "agent": "publication",
+    "analyses_conservees": 2
    }
   ],
   "llm_calls": {
-   "groq": 23
+   "groq": 25
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F5",
+    "id": "F1",
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/Japans-Crude-Oil-Import-Prices-Soar-82-to-Record-High.html",
+    "claim": "Le prix moyen payé par le Japon pour le pétrole brut a atteint un niveau record de 125 120 ¥ par kilolitre, soit une hausse de 82,1 % par rapport à l’année précédente.",
+    "reason": "chiffres absents de la citation : [82.1]"
+   },
+   {
+    "id": "F4",
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/Japans-Crude-Oil-Import-Prices-Soar-82-to-Record-High.html",
+    "claim": "Le Japon diversifie son approvisionnement en pétrole brut, passant d’une dépendance de plus de 90 % au Moyen‑Orient à l’achat accru d’huile du Canada, des États‑Unis, d’Amérique du Sud et d’Asie centrale.",
+    "reason": "chiffres absents de la citation : [90.0]"
+   },
+   {
+    "id": "F21",
     "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
     "claim": "La production américaine de pétrole brut représentera 18,18 % de la production mondiale en 2026.",
     "reason": "chiffres absents de la citation : [2026.0]"
    },
    {
-    "id": "F6",
+    "id": "F22",
     "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
     "claim": "La production mondiale totale de pétrole brut sera de 76,29 millions de barils par jour en 2026.",
     "reason": "chiffres absents de la citation : [2026.0]"
    },
    {
-    "id": "F7",
+    "id": "F23",
     "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
     "claim": "Les pays non OPEC+ (hors États‑Unis) produiront 32,18 millions de barils par jour, soit 42,18 % du total mondial, en 2026.",
     "reason": "chiffres absents de la citation : [42.18]"
    },
    {
-    "id": "F8",
+    "id": "F24",
     "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
     "claim": "Les pays OPEC+ produiront 30,24 millions de barils par jour, soit 39,63 % du total mondial, en 2026.",
     "reason": "chiffres absents de la citation : [39.63]"
-   },
-   {
-    "id": "F22",
-    "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
-    "claim": "Les frais de location de pétroliers pour transporter 2 millions de barils d’huile depuis les États-Unis vers la Chine sont d’environ 30 millions de dollars, bien supérieurs aux 4 à 20 millions de dollars observés au début des années 2020.",
-    "reason": "chiffres absents de la citation : [4.0, 20.0, 2020.0]"
    }
   ]
  }
