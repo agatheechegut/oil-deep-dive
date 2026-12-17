@@ -1,7 +1,1192 @@
 {
- "updated": "2026-12-16T09:40:30+00:00",
+ "updated": "2026-12-17T02:00:48+00:00",
  "mode": "live",
  "events": [
+  {
+   "event": {
+    "id": "E-840-south-america",
+    "commodity": "oil",
+    "title": "Impact des sanctions sur le transport pétrolier",
+    "date": "2026-12-16",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F5",
+     "F6",
+     "F7",
+     "F8",
+     "F17",
+     "F20"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "offre",
+     "politique",
+     "prix",
+     "stocks"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F5",
+     "claim": "Le gouvernement américain explore des mécanismes pour permettre la vente de pétroliers sanctionnés.",
+     "quote": "The Treasury’s Office of Foreign Assets Control has told industry representatives that it is examining mechanisms that could allow transactions involving sanctioned entities",
+     "article_id": "Ae2328d8f9c",
+     "entities": [
+      "United States"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "politique"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ae2328d8f9c",
+       "url": "https://www.rigzone.com/news/wire/usa_mideast_oil_states_discuss_unlocking_sanctioned_tankers-16-dec-2026-185329-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "The Treasury’s Office of Foreign Assets Control has told industry representatives that it is examining mechanisms that could allow transactions involving sanctioned entities",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F6",
+     "claim": "Les producteurs pétroliers du Golfe Persique, notamment l’Iraq et les Émirats arabes unis, cherchent à acquérir des pétroliers sanctionnés.",
+     "quote": "Iraq’s state oil marketer SOMO is among those seeking to acquire sanctioned tankers",
+     "article_id": "Ae2328d8f9c",
+     "entities": [
+      "Iraq",
+      "United Arab Emirates"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ae2328d8f9c",
+       "url": "https://www.rigzone.com/news/wire/usa_mideast_oil_states_discuss_unlocking_sanctioned_tankers-16-dec-2026-185329-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Iraq’s state oil marketer SOMO is among those seeking to acquire sanctioned tankers",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F7",
+     "claim": "Les attaques iraniennes sur le transport commercial ont accru la réticence des propriétaires de navires à opérer dans le Golfe Persique.",
+     "quote": "Since then, an increase in Iranian attacks on commercial shipping has made some shipowners even more reluctant to deploy vessels in the Persian Gulf",
+     "article_id": "Ae2328d8f9c",
+     "entities": [
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "geopolitique",
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ae2328d8f9c",
+       "url": "https://www.rigzone.com/news/wire/usa_mideast_oil_states_discuss_unlocking_sanctioned_tankers-16-dec-2026-185329-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Since then, an increase in Iranian attacks on commercial shipping has made some shipowners even more reluctant to deploy vessels in the Persian Gulf",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A5a85e63d1c",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Glut-Forecasts-Face-a-Major-Wild-Card-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "reduce the risk of getting hit by an Iranian missile in the Strait of Hormuz",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Les coûts de fret restent bien au-dessus de la moyenne historique, compliquant les exportations de pétrole brut.",
+     "quote": "Freight costs remain well above the historical average, complicating crude exports from some of the world’s biggest producers",
+     "article_id": "Ae2328d8f9c",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix",
+      "flux",
+      "offre"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ae2328d8f9c",
+       "url": "https://www.rigzone.com/news/wire/usa_mideast_oil_states_discuss_unlocking_sanctioned_tankers-16-dec-2026-185329-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Freight costs remain well above the historical average, complicating crude exports from some of the world’s biggest producers",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A5a85e63d1c",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Glut-Forecasts-Face-a-Major-Wild-Card-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The way oil is coming out of the Persian Gulf is anything but normal, which has been reflected in the strength in the tanker market this year.",
+       "match_score": 99.29577464788733
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F17",
+     "claim": "Les exportations de pétrole du Golfe persan se rapprochent de 75‑80 % des niveaux pré‑guerre.",
+     "quote": "oil flows from the Persian Gulf continue to recover, with crude flows back to around 75-80% of pre-war levels.",
+     "article_id": "A5a85e63d1c",
+     "entities": [
+      "Iran",
+      "United States",
+      "Israel"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 3,
+     "numbers": [
+      "75",
+      "80"
+     ],
+     "evidence": [
+      {
+       "article_id": "A5a85e63d1c",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Glut-Forecasts-Face-a-Major-Wild-Card-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "oil flows from the Persian Gulf continue to recover, with crude flows back to around 75-80% of pre-war levels.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F20",
+     "claim": "La production non‑OPEP, notamment aux États‑Unis et en Amérique du Sud, croît plus lentement, obligeant les marchés à puiser dans les stocks.",
+     "quote": "non‑OPEC production of crude has been growing, notably in South America and the United States.",
+     "article_id": "A5a85e63d1c",
+     "entities": [
+      "United States",
+      "South America"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre",
+      "stocks"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5a85e63d1c",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Glut-Forecasts-Face-a-Major-Wild-Card-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "non‑OPEC production of crude has been growing, notably in South America and the United States.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-south-america",
+    "title": "Impact des sanctions sur le transport pétrolier",
+    "bullets": [
+     "Les attaques iraniennes sur le transport commercial ont accru la réticence des propriétaires de navires à opérer dans le Golfe Persique. [F7]",
+     "Les coûts de fret restent bien au-dessus de la moyenne historique, compliquant les exportations de pétrole brut. [F8]",
+     "Selon rigzone.com, le gouvernement américain explore des mécanismes pour permettre la vente de pétroliers sanctionnés. [F5]",
+     "Selon rigzone.com, les producteurs pétroliers du Golfe Persique, notamment l’Iraq et les Émirats arabes unis, cherchent à acquérir des pétroliers sanctionnés. [F6]",
+     "Les exportations de pétrole du Golfe persan se rapprochent de 75‑80 % des niveaux pré‑guerre. [F17]",
+     "La production non‑OPEP, notamment aux États‑Unis et en Amérique du Sud, croît plus lentement, obligeant les marchés à puiser dans les stocks. [F20]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-840-south-america",
+    "flux_touche": "transport maritime du pétrole brut du Golfe Persique via le détroit d'Ormuz",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Les attaques iraniennes sur le transport commercial ont accru la réticence des propriétaires de navires à opérer dans le Golfe Persique [F7]. Les coûts de fret restent bien au-dessus de la moyenne historique, compliquant les exportations de pétrole brut [F8]. Le Trésor américain examine des mécanismes pour permettre les transactions impliquant des pétroliers sanctionnés, tandis que des producteurs du Golfe, dont l’Irak et les Émirats arabes unis, cherchent à acquérir ces navires [F5][F6]. Les exportations de pétrole du Golfe Persique se sont rapprochées de 75‑80 % des niveaux pré‑guerre [F17]. La production non‑OPEP croît plus lentement, obligeant les marchés à puiser dans les stocks [F20]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Le volume de pétrole transitant par le détroit d’Ormuz était de 9,1 Mb/j au troisième trimestre 2026 [D33]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Hypothèse : la réticence des armateurs à naviguer dans le Golfe Persique pourrait se maintenir tant que les attaques iraniennes se poursuivent."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les stocks commerciaux de brut aux États‑Unis, de 422,5 Mb, offrent une capacité de substitution [D11]. La réserve stratégique américaine, de 263,1 Mb, constitue une autre source de substitution [D15]. Les faits ne précisent pas d’alternative de route ou d’origine différente."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix_risque",
+      "text": "Le risque sur le transport du brut du Golfe se transmet via l’écart Brent − WTI, à surveiller pour détecter une éventuelle prime de risque haussière [D3]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.8
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 15 décembre 2026",
+     "value": 5.6,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 11 décembre 2026",
+     "value": 422.5,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D15",
+     "label": "Réserve stratégique américaine (SPR), semaine au 11 décembre 2026",
+     "value": 263.1,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCSSTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D33",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-840-south-america",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le passage « cela représente 75‑80 % des niveaux d’exportation d’avant la guerre, ce qui correspond à un volume pré‑guerre estimé à {C1} Mb/j » est trompeur car il assimile le volume transitant par Ormuz [D33] aux exportations totales du Golfe [F17], alors que le détroit ne traite qu'une partie des exportations régionales (notamment celles de l'Arabie saoudite via le pipeline East-West), rendant le calcul du volume pré-guerre basé uniquement sur Ormuz incorrect.",
+     "corrigé : C1 rejeté : opérande non sourcé : 0.75",
+     "La phrase « Les stocks commerciaux de brut aux États‑Unis, de 422,5 Mb, offrent une capacité de substitution » est une interprétation analytique non directement soutenue par les faits [F20] qui indiquent seulement que les marchés puisent dans les stocks, sans qualifier cette action de « substitution » au flux touché."
+    ],
+    "pruned": [
+     "Selon [F17], cela représente 75‑80 % des niveaux d’exportation d’avant la guerre, ce qui correspond à un volume pré‑guerre estimé à {C1} Mb/j."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-17T02:08:22.143779Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-826-smyrtos",
+    "commodity": "oil",
+    "title": "Détention du pétrolier Smyrtos par le Royaume-Uni",
+    "date": "2026-12-16",
+    "site_id": null,
+    "country_iso": "826",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F9",
+     "F10",
+     "F11",
+     "F12"
+    ],
+    "modules": [
+     "geopolitique",
+     "offre",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F9",
+     "claim": "Le Royaume-Uni maintiendra la détention du pétrolier Smyrtos pour augmenter le coût du commerce pétrolier russe.",
+     "quote": "Britain will continue holding the shadow fleet tanker Smyrtos",
+     "article_id": "A0a7bbe45c0",
+     "entities": [
+      "Smyrtos",
+      "Royaume-Uni"
+     ],
+     "site_id": null,
+     "country_iso": "826",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A0a7bbe45c0",
+       "url": "https://gcaptain.com/uk-vows-to-keep-smyrtos-detained-to-raise-cost-of-russian-oil-trade/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Britain will continue holding the shadow fleet tanker Smyrtos",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F10",
+     "claim": "Le détention de six mois a coûté aux propriétaires du Smyrtos 24 millions de livres sterling de revenus perdus.",
+     "quote": "six months of detention have cost its owners £24 million in lost earnings",
+     "article_id": "A0a7bbe45c0",
+     "entities": [
+      "Smyrtos"
+     ],
+     "site_id": null,
+     "country_iso": "826",
+     "modules": [
+      "offre"
+     ],
+     "impact": 3,
+     "numbers": [
+      "24",
+      "2.4e+07"
+     ],
+     "evidence": [
+      {
+       "article_id": "A0a7bbe45c0",
+       "url": "https://gcaptain.com/uk-vows-to-keep-smyrtos-detained-to-raise-cost-of-russian-oil-trade/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "six months of detention have cost its owners £24 million in lost earnings",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "Le Smyrtos transporte plus de 113 000 tonnes métriques de brut russe Export Blend.",
+     "quote": "the tanker remained anchored in Weymouth Bay with more than 113,000 metric tons of Russian crude aboard",
+     "article_id": "A0a7bbe45c0",
+     "entities": [
+      "Smyrtos",
+      "Russian Export Blend crude"
+     ],
+     "site_id": null,
+     "country_iso": "826",
+     "modules": [
+      "stocks"
+     ],
+     "impact": 2,
+     "numbers": [
+      "113000",
+      "113"
+     ],
+     "evidence": [
+      {
+       "article_id": "A0a7bbe45c0",
+       "url": "https://gcaptain.com/uk-vows-to-keep-smyrtos-detained-to-raise-cost-of-russian-oil-trade/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "the tanker remained anchored in Weymouth Bay with more than 113,000 metric tons of Russian crude aboard",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F12",
+     "claim": "Aucune date de libération ou de déchargement n’a été annoncée pour le Smyrtos.",
+     "quote": "The statement offered no plan for unloading the oil or moving the tanker",
+     "article_id": "A0a7bbe45c0",
+     "entities": [
+      "Smyrtos"
+     ],
+     "site_id": null,
+     "country_iso": "826",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A0a7bbe45c0",
+       "url": "https://gcaptain.com/uk-vows-to-keep-smyrtos-detained-to-raise-cost-of-russian-oil-trade/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The statement offered no plan for unloading the oil or moving the tanker",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-826-smyrtos",
+    "title": "Détention du pétrolier Smyrtos par le Royaume-Uni",
+    "bullets": [
+     "Le Royaume-Uni maintiendra la détention du pétrolier Smyrtos pour augmenter le coût du commerce pétrolier russe. [F9]",
+     "Le détention de six mois a coûté aux propriétaires du Smyrtos 24 millions de livres sterling de revenus perdus. [F10]",
+     "Le Smyrtos transporte plus de 113 000 tonnes métriques de brut russe Export Blend. [F11]",
+     "Aucune date de libération ou de déchargement n’a été annoncée pour le Smyrtos. [F12]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-826-smyrtos",
+    "flux_touche": "transport maritime du brut russe Export Blend depuis le port de Weymouth vers le marché européen",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "Le pétrolier Smyrtos, chargé de plus de 113 000 tonnes métriques de brut russe Export Blend, a été retenu dans la baie de Weymouth au Royaume-Uni, augmentant le coût du commerce pétrolier russe [F9][F11]. La détention a duré six mois, coûtant aux propriétaires 24 millions de livres sterling de revenus perdus [F10]. Aucune date de libération ou de déchargement n’a été annoncée [F12]."
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "La détention a déjà duré six mois selon les informations disponibles [F10]; aucune date de libération n’est prévue, ce qui laisse la durée indéterminée au-delà de cette période [F12]."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les faits ne précisent pas d’alternative pour compenser le flux de brut russe retenu."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "La contrainte sur le transport du brut russe peut créer une prime de risque haussière sur le Brent, observable via l’écart Brent‑WTI spot qui s’élève à 5,6 $/b [D3] et l’écart à terme de 8,25 $/b [D4]; le suivi de ces spreads est recommandé."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.7
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 15 décembre 2026",
+     "value": 5.6,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D4",
+     "label": "Écart Brent − WTI à terme, échéance février 2027",
+     "value": 8.25,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "BZG27.NYM − CLG27.NYM"
+    }
+   ],
+   "control": {
+    "event_id": "E-826-smyrtos",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le passage « Le volume retenu est de 113 000 tonnes métriques, soit environ {C1} du débit quotidien du pétrole transitant par le détroit d’Ormuz (9,1 Mb/j) [F11][D33] » est trompeur car il compare un volume ponctuel retenu à un flux quotidien, ce qui rend le calcul de proportion incohérent et potentiellement faux sans conversion temporelle explicite.",
+     "corrigé : C1 rejeté : opérande non sourcé : 0.113",
+     "Le passage « La contrainte sur le transport du brut russe peut créer une prime de risque haussière sur le Brent, observable via l’écart Brent‑WTI spot qui s’élève à 5,6 $/b [D3] et l’écart à terme de 8,25 $/b [D4] » associe des spreads de marché globaux à un événement spécifique sans prouver de causalité directe, ce qui pourrait induire en erreur sur l'origine de ces écarts."
+    ],
+    "pruned": [
+     "Le volume retenu est de 113 000 tonnes métriques, soit environ {C1} du débit quotidien du pétrole transitant par le détroit d’Ormuz (9,1 Mb/j) [F11][D33]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-17T02:09:40.978592Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-les-prix-du-carburant-au",
+    "commodity": "oil",
+    "title": "Prix du carburant aux États-Unis en baisse",
+    "date": "2026-12-15",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F13",
+     "F14",
+     "F15",
+     "F16"
+    ],
+    "modules": [
+     "geopolitique",
+     "offre",
+     "prix",
+     "raffinage"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F13",
+     "claim": "Les prix du carburant au détail aux États-Unis ont atteint leur niveau le plus bas depuis le début de la guerre avec l'Iran.",
+     "quote": "Retail gasoline prices have fallen to the lowest level since the early days of the Iran war",
+     "article_id": "Aae77796e35",
+     "entities": [],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aae77796e35",
+       "url": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "Retail gasoline prices have fallen to the lowest level since the early days of the Iran war",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F14",
+     "claim": "Le prix moyen du pétrole brut aux États-Unis a chuté de 25 % depuis fin octobre, se négociant autour de 76 $ le baril.",
+     "quote": "price of U.S. crude oil, which has fallen 25% since late October to trade around $76 a barrel",
+     "article_id": "Aae77796e35",
+     "entities": [],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "25",
+      "76"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aae77796e35",
+       "url": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "price of U.S. crude oil, which has fallen 25% since late October to trade around $76 a barrel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F15",
+     "claim": "Les raffineries de la côte du Golfe américain fonctionnent à plus de 100 % de leur capacité depuis deux semaines.",
+     "quote": "Gulf Coast refineries for the last two weeks straight have operated at over 100% of capacity",
+     "article_id": "Aae77796e35",
+     "entities": [],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage"
+     ],
+     "impact": 2,
+     "numbers": [
+      "100"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aae77796e35",
+       "url": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "Gulf Coast refineries for the last two weeks straight have operated at over 100% of capacity",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F16",
+     "claim": "L'Agence internationale de l'énergie a réduit ses prévisions d'approvisionnement pour 2027 en raison des attaques de pétroliers dans le Golfe Persique.",
+     "quote": "The IEA quickly cut its supply forecast for 2027 due to the tanker attacks in the Middle East",
+     "article_id": "Aae77796e35",
+     "entities": [],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "2027"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aae77796e35",
+       "url": "https://www.cnbc.com/2026/12/15/gas-diesel-oil-price-iran-strait-hormuz-ukraine-war.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "The IEA quickly cut its supply forecast for 2027 due to the tanker attacks in the Middle East",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-les-prix-du-carburant-au",
+    "title": "Prix du carburant aux États-Unis en baisse",
+    "bullets": [
+     "Les prix du carburant au détail aux États-Unis ont atteint leur niveau le plus bas depuis le début de la guerre avec l'Iran, selon CNBC.",
+     "Le prix moyen du pétrole brut aux États-Unis a chuté de 25 % depuis fin octobre, se négociant autour de 76 $ le baril, selon CNBC.",
+     "Les raffineries de la côte du Golfe américain fonctionnent à plus de 100 % de leur capacité depuis deux semaines, selon CNBC.",
+     "L'Agence internationale de l'énergie a réduit ses prévisions d'approvisionnement pour 2027 en raison des attaques de pétroliers dans le Golfe Persique, selon CNBC."
+    ]
+   },
+   "analysis": null,
+   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - une puce du résumé n'est pas sourcée",
+   "computed": [
+    {
+     "id": "C1",
+     "label": "jours de production couverts par les stocks commerciaux de brut hors SPR",
+     "value": 29.75,
+     "unit": "jours",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "422.5/14.2"
+    }
+   ],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 15 décembre 2026",
+     "value": 5.6,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D10",
+     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 16 décembre 2026",
+     "value": 34.49,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 11 décembre 2026",
+     "value": 422.5,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D18",
+     "label": "Production de brut des États-Unis, semaine au 11 décembre 2026",
+     "value": 14.2,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCRFPUS2)",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-840-les-prix-du-carburant-au",
+    "passed": false,
+    "issues": [
+     "une puce du résumé n'est pas sourcée"
+    ],
+    "notes": [
+     "Le calcul « 29,75 jours de production américaine » est arithmétiquement inexact (422,5 / 14,2 ≈ 29,7535), mais l'erreur est négligeable et ne rend pas le texte trompeur."
+    ],
+    "pruned": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-17T02:13:01.525418Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-262-djibouti",
+    "commodity": "oil",
+    "title": "Un pétrolier a coulé après avoir été frappé par un projectile non identifié au large…",
+    "date": "2026-12-16",
+    "site_id": null,
+    "country_iso": "262",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F25",
+     "F26",
+     "F27",
+     "F28"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F25",
+     "claim": "Un pétrolier a coulé après avoir été frappé par un projectile non identifié au large de Djibouti.",
+     "quote": "A tanker sank after being struck by an unidentified projectile off Djibouti",
+     "article_id": "A5461c85195",
+     "entities": [
+      "Djibouti"
+     ],
+     "site_id": null,
+     "country_iso": "262",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5461c85195",
+       "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "A tanker sank after being struck by an unidentified projectile off Djibouti",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F26",
+     "claim": "L’incident s’est produit à environ 33 milles nautiques au nord‑est de Djibouti, près de la Bosphore de Bab el‑Mandeb.",
+     "quote": "approximately 33 nautical miles northeast of Djibouti",
+     "article_id": "A5461c85195",
+     "entities": [
+      "Djibouti"
+     ],
+     "site_id": null,
+     "country_iso": "262",
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "33"
+     ],
+     "evidence": [
+      {
+       "article_id": "A5461c85195",
+       "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "approximately 33 nautical miles northeast of Djibouti",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F27",
+     "claim": "Aucune confirmation n’a été donnée que les Houthis, soutenus par l’Iran, soient responsables de l’attaque.",
+     "quote": "their involvement in Wednesday’s sinking has not been confirmed",
+     "article_id": "A5461c85195",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5461c85195",
+       "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "their involvement in Wednesday’s sinking has not been confirmed",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F28",
+     "claim": "L’incident souligne les risques de sécurité persistants pour le transport commercial dans le Golfe d’Aden et la mer Rouge.",
+     "quote": "the sinking off Djibouti underscores the persistent security risks facing commercial shipping",
+     "article_id": "A5461c85195",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5461c85195",
+       "url": "https://gcaptain.com/tanker-sinks-after-attack-off-djibouti-multiple-casualties-reported/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "the sinking off Djibouti underscores the persistent security risks facing commercial shipping",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-262-djibouti",
+    "title": "Un pétrolier a coulé après avoir été frappé par un projectile non identifié au large…",
+    "bullets": [
+     "Un pétrolier a coulé après avoir été frappé par un projectile non identifié au large de Djibouti. [F25]",
+     "L’incident s’est produit à environ 33 milles nautiques au nord‑est de Djibouti, près de la Bosphore de Bab el‑Mandeb. [F26]",
+     "Aucune confirmation n’a été donnée que les Houthis, soutenus par l’Iran, soient responsables de l’attaque. [F27]",
+     "L’incident souligne les risques de sécurité persistants pour le transport commercial dans le Golfe d’Aden et la mer Rouge. [F28]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-566-port-harcourt",
+    "commodity": "oil",
+    "title": "NNPC Ltd a conclu un partenariat avec le consortium Sanjiang-New Future pour maintenir…",
+    "date": "2026-12-16",
+    "site_id": null,
+    "country_iso": "566",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F21",
+     "F24"
+    ],
+    "modules": [
+     "flux",
+     "offre",
+     "raffinage"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F21",
+     "claim": "NNPC Ltd a conclu un partenariat avec le consortium Sanjiang-New Future pour maintenir un intérêt d'État de 49 % dans les raffineries de Warri et Port Harcourt, avec une mobilisation prévue en 2027.",
+     "quote": "NNPC Ltd has secured agreements with the Sanjiang-New Future Consortium that will maintain a 49 percent state interest and a 2027 mobilization for Nigeria's Warri and Port Harcourt refineries.",
+     "article_id": "Abefbc77711",
+     "entities": [
+      "NNPC Ltd",
+      "Sanjiang-New Future Consortium",
+      "Warri",
+      "Port Harcourt"
+     ],
+     "site_id": null,
+     "country_iso": "566",
+     "modules": [
+      "offre",
+      "raffinage"
+     ],
+     "impact": 2,
+     "numbers": [
+      "49",
+      "2027"
+     ],
+     "evidence": [
+      {
+       "article_id": "Abefbc77711",
+       "url": "https://www.rigzone.com/news/nnpc_advances_refinery_partnership_revives_12b_olokola_lng-16-dec-2026-185327-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "NNPC Ltd has secured agreements with the Sanjiang-New Future Consortium that will maintain a 49 percent state interest and a 2027 mobilization for Nigeria's Warri and Port Harcourt refineries.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F24",
+     "claim": "La raffinerie de Port Harcourt a commencé à expédier des produits raffinés le 26 novembre 2024, mais subira une maintenance programmée le 24 mai 2025.",
+     "quote": "NNPC announced November 26, 2024 Port Harcourt began dispatching refined products. On May 24, 2025 it said the refinery would undergo scheduled maintenance.",
+     "article_id": "Abefbc77711",
+     "entities": [
+      "Port Harcourt"
+     ],
+     "site_id": null,
+     "country_iso": "566",
+     "modules": [
+      "raffinage",
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [
+      "26",
+      "2024",
+      "24",
+      "2025"
+     ],
+     "evidence": [
+      {
+       "article_id": "Abefbc77711",
+       "url": "https://www.rigzone.com/news/nnpc_advances_refinery_partnership_revives_12b_olokola_lng-16-dec-2026-185327-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "NNPC announced November 26, 2024 Port Harcourt began dispatching refined products. On May 24, 2025 it said the refinery would undergo scheduled maintenance.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-566-port-harcourt",
+    "title": "NNPC Ltd a conclu un partenariat avec le consortium Sanjiang-New Future pour maintenir…",
+    "bullets": [
+     "NNPC Ltd a conclu un partenariat avec le consortium Sanjiang-New Future pour maintenir un intérêt d'État de 49 % dans les raffineries de Warri et Port Harcourt, avec une mobilisation prévue en 2027. [F21]",
+     "La raffinerie de Port Harcourt a commencé à expédier des produits raffinés le 26 novembre 2024, mais subira une maintenance programmée le 24 mai 2025. [F24]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-124-oil-exports",
+    "commodity": "oil",
+    "title": "Les exportations de pétrole brut canadien ont atteint un record de plus de 4,7 million…",
+    "date": "2026-12-17",
+    "site_id": null,
+    "country_iso": "124",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "claim": "Les exportations de pétrole brut canadien ont atteint un record de plus de 4,7 million de barils par jour cette année.",
+     "quote": "exports have hit a record high of over 4.7 million barrels per day (bpd)",
+     "article_id": "Aaee9f0be4f",
+     "entities": [
+      "Canada",
+      "Oil exports"
+     ],
+     "site_id": null,
+     "country_iso": "124",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [
+      "4.7",
+      "4.7e+06"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aaee9f0be4f",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Doubling-Oil-Exports-Could-Add-837000-Jobs-and-Boost-Canadas-GDP-by-73.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "exports have hit a record high of over 4.7 million barrels per day (bpd)",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F2",
+     "claim": "Les exportations vers les États‑Unis représentent près de 4,4 million de barils par jour, tandis que 700 000 bpd sont envoyés vers d’autres marchés.",
+     "quote": "nearly 4.4 million bpd of crude oil exports are going to the United States, and just over 700,000 bpd are being sent to other markets",
+     "article_id": "Aaee9f0be4f",
+     "entities": [
+      "Canada",
+      "Oil exports",
+      "United States"
+     ],
+     "site_id": null,
+     "country_iso": "124",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [
+      "4.4",
+      "4.4e+06",
+      "700000",
+      "700"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aaee9f0be4f",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Doubling-Oil-Exports-Could-Add-837000-Jobs-and-Boost-Canadas-GDP-by-73.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "nearly 4.4 million bpd of crude oil exports are going to the United States, and just over 700,000 bpd are being sent to other markets",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F3",
+     "claim": "Le projet d’expansion du Trans Mountain a réduit la part des exportations canadiennes vers les États‑Unis en ouvrant l’accès à l’Asie.",
+     "quote": "The recent start-up of the Trans Mountain Expansion Project (TMEP) expanded market access to Asia, reducing the U.S. share of Canadian exports",
+     "article_id": "Aaee9f0be4f",
+     "entities": [
+      "Canada",
+      "Trans Mountain",
+      "Asia"
+     ],
+     "site_id": null,
+     "country_iso": "124",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aaee9f0be4f",
+       "url": "https://oilprice.com/Energy/Crude-Oil/Doubling-Oil-Exports-Could-Add-837000-Jobs-and-Boost-Canadas-GDP-by-73.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The recent start-up of the Trans Mountain Expansion Project (TMEP) expanded market access to Asia, reducing the U.S. share of Canadian exports",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-124-oil-exports",
+    "title": "Les exportations de pétrole brut canadien ont atteint un record de plus de 4,7 million…",
+    "bullets": [
+     "Les exportations de pétrole brut canadien ont atteint un record de plus de 4,7 million de barils par jour cette année. [F1]",
+     "Les exportations vers les États‑Unis représentent près de 4,4 million de barils par jour, tandis que 700 000 bpd sont envoyés vers d’autres marchés. [F2]",
+     "Le projet d’expansion du Trans Mountain a réduit la part des exportations canadiennes vers les États‑Unis en ouvrant l’accès à l’Asie. [F3]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : effet limité sur le marché, faits vérifiés seulement.",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
   {
    "event": {
     "id": "E-392-hormuz",
@@ -632,7 +1817,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-16T09:47:26.495521Z"
-   }
+   },
+   "carried_over": "2026-12-16T09:40:30+00:00"
   },
   {
    "event": {
@@ -867,7 +2053,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-16T09:48:24.523629Z"
-   }
+   },
+   "carried_over": "2026-12-16T09:40:30+00:00"
   },
   {
    "event": {
@@ -1111,628 +2298,15 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-16T09:50:06.403860Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-baltic-exchange",
-    "commodity": "oil",
-    "title": "Le trader Mercuria a intenté une action en justice contre l’Exchange du Baltique pour…",
-    "date": "2026-12-15",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F9",
-     "F10",
-     "F11",
-     "F12"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "prix"
-    ],
-    "status": "source_unique"
    },
-   "facts": [
-    {
-     "id": "F9",
-     "claim": "Le trader Mercuria a intenté une action en justice contre l’Exchange du Baltique pour contester la publication du TD3C pendant la guerre en Iran.",
-     "quote": "Mercuria sued the Baltic Exchange in London arguing the centuries-old institution should have suspended publication because the war had stopped the flow of vessels through the Strait of Hormuz.",
-     "article_id": "A541de568ad",
-     "entities": [
-      "Mercuria",
-      "Baltic Exchange"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique",
-      "flux",
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A541de568ad",
-       "url": "https://gcaptain.com/judge-rejects-mercurias-tanker-rate-challenge-despite-flaws-in-baltic-benchmark/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Mercuria sued the Baltic Exchange in London arguing the centuries-old institution should have suspended publication because the war had stopped the flow of vessels through the Strait of Hormuz.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F10",
-     "claim": "Le juge Andrew Baker a rejeté la demande de Mercuria, affirmant que le TD3C continuait d’être publié malgré l’absence de trafic maritime réel.",
-     "quote": "While Justice Andrew Baker ruled against Mercuria, he took aim at the Baltic’s leadership.",
-     "article_id": "A541de568ad",
-     "entities": [
-      "Andrew Baker",
-      "Baltic Exchange"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A541de568ad",
-       "url": "https://gcaptain.com/judge-rejects-mercurias-tanker-rate-challenge-despite-flaws-in-baltic-benchmark/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "While Justice Andrew Baker ruled against Mercuria, he took aim at the Baltic’s leadership.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F11",
-     "claim": "Le TD3C, indice de tarif de transport d’hydrocarbures de la route Ras Tanura–Chine, reste publié quotidiennement par le Baltic Exchange.",
-     "quote": "It issues the benchmark, known in industry jargon as TD3C shortly after 4 p.m. London time every day.",
-     "article_id": "A541de568ad",
-     "entities": [
-      "TD3C",
-      "Baltic Exchange"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 1,
-     "numbers": [
-      "4"
-     ],
-     "evidence": [
-      {
-       "article_id": "A541de568ad",
-       "url": "https://gcaptain.com/judge-rejects-mercurias-tanker-rate-challenge-despite-flaws-in-baltic-benchmark/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "It issues the benchmark, known in industry jargon as TD3C shortly after 4 p.m. London time every day.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F12",
-     "claim": "Le Baltic Exchange a affirmé que la fixation des prix pouvait toujours se faire via des évaluations de courtage, malgré les allégations de Mercuria.",
-     "quote": "The Baltic Exchange denied the allegations and maintained that it was still possible to put a price on the freight risk using broker assessments.",
-     "article_id": "A541de568ad",
-     "entities": [
-      "Baltic Exchange"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A541de568ad",
-       "url": "https://gcaptain.com/judge-rejects-mercurias-tanker-rate-challenge-despite-flaws-in-baltic-benchmark/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "The Baltic Exchange denied the allegations and maintained that it was still possible to put a price on the freight risk using broker assessments.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-xx-baltic-exchange",
-    "title": "Le trader Mercuria a intenté une action en justice contre l’Exchange du Baltique pour…",
-    "bullets": [
-     "Le trader Mercuria a intenté une action en justice contre l’Exchange du Baltique pour contester la publication du TD3C pendant la guerre en Iran. [F9]",
-     "Le juge Andrew Baker a rejeté la demande de Mercuria, affirmant que le TD3C continuait d’être publié malgré l’absence de trafic maritime réel. [F10]",
-     "Le TD3C, indice de tarif de transport d’hydrocarbures de la route Ras Tanura–Chine, reste publié quotidiennement par le Baltic Exchange. [F11]",
-     "Le Baltic Exchange a affirmé que la fixation des prix pouvait toujours se faire via des évaluations de courtage, malgré les allégations de Mercuria. [F12]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-634-un-petrolier-lng-qatari-a",
-    "commodity": "oil",
-    "title": "Pétrolier LNG qatari endommagé dans le détroit d'Hormuz",
-    "date": "2026-12-15",
-    "site_id": null,
-    "country_iso": "634",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F25",
-     "F26",
-     "F27",
-     "F28"
-    ],
-    "modules": [
-     "demande",
-     "flux",
-     "geopolitique",
-     "offre",
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F25",
-     "claim": "Un pétrolier LNG qatari a été endommagé par une attaque dans le détroit d'Hormuz.",
-     "quote": "A Qatari LNG carrier has been damaged by an attack with an unidentified object while transiting the Strait of Hormuz",
-     "article_id": "Aec37b10d91",
-     "entities": [
-      "Qatar"
-     ],
-     "site_id": null,
-     "country_iso": "634",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Aec37b10d91",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "A Qatari LNG carrier has been damaged by an attack with an unidentified object while transiting the Strait of Hormuz",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F26",
-     "claim": "Deux pétroliers LNG qataris ont été attaqués en une semaine.",
-     "quote": "the second attack on a Qatari LNG vessel in a week",
-     "article_id": "Aec37b10d91",
-     "entities": [
-      "Qatar"
-     ],
-     "site_id": null,
-     "country_iso": "634",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Aec37b10d91",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "the second attack on a Qatari LNG vessel in a week",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F27",
-     "claim": "Les exportations de LNG du Qatar ont augmenté à deux cargaisons par jour depuis le début de décembre.",
-     "quote": "QatarEnergy has been loading two cargoes a day, which is the highest since the U.S.-Israeli war against Iran started",
-     "article_id": "Aec37b10d91",
-     "entities": [
-      "Qatar"
-     ],
-     "site_id": null,
-     "country_iso": "634",
-     "modules": [
-      "offre",
-      "demande"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Aec37b10d91",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "QatarEnergy has been loading two cargoes a day, which is the highest since the U.S.-Israeli war against Iran started",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F28",
-     "claim": "Un prime de risque durable a été appliquée aux échanges de LNG en raison de la guerre en Iran et des faibles flux à travers le détroit d'Hormuz.",
-     "quote": "the still low flows of LNG through the Strait of Hormuz have created a durable risk premium for LNG trade and pricing going forward",
-     "article_id": "Aec37b10d91",
-     "entities": [
-      "Iran",
-      "Qatar"
-     ],
-     "site_id": null,
-     "country_iso": "634",
-     "modules": [
-      "prix",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Aec37b10d91",
-       "url": "https://oilprice.com/Latest-Energy-News/World-News/Second-Qatari-LNG-Tanker-Attacked-in-a-Week-as-Gulf-Shipping-Risks-Mount.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "the still low flows of LNG through the Strait of Hormuz have created a durable risk premium for LNG trade and pricing going forward",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-634-un-petrolier-lng-qatari-a",
-    "title": "Pétrolier LNG qatari endommagé dans le détroit d'Hormuz",
-    "bullets": [
-     "Un pétrolier LNG qatari a été endommagé par une attaque dans le détroit d'Hormuz. [F25]",
-     "Deux pétroliers LNG qataris ont été attaqués en une semaine. [F26]",
-     "Un prime de risque durable a été appliquée aux échanges de LNG en raison de la guerre en Iran et des faibles flux à travers le détroit d'Hormuz. [F28]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-634-un-petrolier-lng-qatari-a",
-    "flux_touche": "transport LNG via le détroit d'Hormuz",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Un pétrolier LNG qatari a été endommagé par une attaque avec un objet non identifié alors qu’il traversait le détroit d’Hormuz [F25]. C’est le deuxième incident en une semaine, le premier ayant également visé un pétrolier LNG qatari [F26]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "À titre de comparaison, le trafic pétrolier total dans le détroit d’Hormuz était de 9,1 Mb/j au troisième trimestre 2026 [D34]."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Hypothèse : l’incident pourrait restreindre le trafic LNG dans le détroit pendant plusieurs jours, selon la gravité des dommages."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "les faits ne précisent pas d'alternative."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le risque sur le transport LNG crée une prime de risque durable pour le commerce et la tarification du LNG [F28]. Un indicateur à suivre pour détecter une éventuelle transmission vers les marchés pétroliers est l’écart Brent‑WTI spot, qui s’élève à 17,15 $/b [D3]."
-     }
-    ],
-    "impact_direction": "neutre",
-    "horizon": "court",
-    "confidence": 0.85
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D34",
-     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
-     "value": 9.1,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "source_label": "EIA, Global Energy Security",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-634-un-petrolier-lng-qatari-a",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : Le passage « Le Qatar charge désormais deux cargaisons de LNG par jour depuis le début du conflit » est trompeur car le fait [F27] indique que cette augmentation a eu lieu « depuis le début de décembre », sans mentionner de lien avec le début d'un conflit, ce qui constitue une réinterprétation causale non soutenue par les faits.",
-     "Le passage « Un indicateur à suivre pour détecter une éventuelle transmission vers les marchés pétroliers est l’écart Brent‑WTI spot » est une remarque car l'écart Brent-WTI est un indicateur de structure de marché et de demande régionale, mais les faits ne soutiennent pas explicitement qu'il soit l'indicateur privilégié pour détecter la transmission spécifique d'un choc sur le transport LNG vers les prix du pétrole."
-    ],
-    "pruned": [
-     "Le Qatar charge désormais deux cargaisons de LNG par jour depuis le début du conflit, soit environ deux navires quotidiennement [F27].",
-     "Les exportations de LNG du Qatar ont augmenté à deux cargaisons par jour depuis le début de décembre. [F27]"
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-15T15:53:27.354128Z"
-   },
-   "carried_over": "2026-12-15T15:45:17+00:00"
-  },
-  {
-   "event": {
-    "id": "E-840-donald-trump",
-    "commodity": "oil",
-    "title": "Trump envisage rétablir export hydrocarbures vers Chine",
-    "date": "2026-12-14",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F21",
-     "F23",
-     "F24"
-    ],
-    "modules": [
-     "geopolitique",
-     "offre"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F21",
-     "claim": "Le président Donald Trump envisage de rétablir l’envoi d’hydrocarbures américains vers la Chine pour la première fois depuis près de deux ans.",
-     "quote": "President Donald Trump said he is working on a deal with China to send US oil there for refining",
-     "article_id": "Af13dff3740",
-     "entities": [
-      "Donald Trump",
-      "China"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Af13dff3740",
-       "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "President Donald Trump said he is working on a deal with China to send US oil there for refining",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F23",
-     "claim": "La Chine a interrompu l’achat d’hydrocarbures américains début 2025, en raison de tensions commerciales croissantes.",
-     "quote": "China halted purchases of US crude in early 2025",
-     "article_id": "Af13dff3740",
-     "entities": [
-      "China",
-      "US"
-     ],
-     "site_id": null,
-     "country_iso": "156",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [
-      "2025"
-     ],
-     "evidence": [
-      {
-       "article_id": "Af13dff3740",
-       "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "China halted purchases of US crude in early 2025",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F24",
-     "claim": "Les raffineries américaines fonctionnent à un rythme proche du record saisonnier, limitant la capacité d’augmenter la production.",
-     "quote": "US refiners have already been running near a record pace for this time of year, leaving little room to boost output further",
-     "article_id": "Af13dff3740",
-     "entities": [
-      "US"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Af13dff3740",
-       "url": "https://gcaptain.com/trump-eyes-restart-of-u-s-oil-shipments-to-china-as-high-tanker-rates-pose-hurdle/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "US refiners have already been running near a record pace for this time of year, leaving little room to boost output further",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-840-donald-trump",
-    "title": "Trump envisage rétablir export hydrocarbures vers Chine",
-    "bullets": [
-     "Le président Donald Trump envisage de rétablir l’envoi d’hydrocarbures américains vers la Chine pour la première fois depuis près de deux ans. [F21]",
-     "La Chine a interrompu l’achat d’hydrocarbures américains début 2025, en raison de tensions commerciales croissantes. [F23]",
-     "Les raffineries américaines fonctionnent à un rythme proche du record saisonnier, limitant la capacité d’augmenter la production. [F24]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-840-donald-trump",
-    "flux_touche": "exportations de brut US vers la Chine",
-    "sections": [
-     {
-      "key": "what",
-      "title": "quoi",
-      "text": "Le président Donald Trump travaille à un accord pour reprendre l’envoi d’hydrocarbures américains vers la Chine, première fois depuis près de deux ans [F21]. La Chine avait interrompu l’achat de brut américain début 2025 en raison de tensions commerciales croissantes [F23]. Les raffineries américaines fonctionnent déjà à un taux proche du record saisonnier, limitant la marge de manœuvre pour augmenter la production [F24]."
-     },
-     {
-      "key": "scale",
-      "title": "ampleur",
-      "text": "La production de brut des États-Unis s’élève à 14,21 Mb/j [D18], ce qui correspond à environ 29,88 jours de stocks disponibles (424,6 Mb / 14,21 Mb/j) [D11][D18]."
-     },
-     {
-      "key": "duration",
-      "title": "duree",
-      "text": "Hypothèse : la mise en œuvre du rétablissement des exportations pourrait s’étaler sur plusieurs mois, selon l’avancement des négociations."
-     },
-     {
-      "key": "substitution",
-      "title": "substitution",
-      "text": "Les faits ne précisent pas d’alternative au flux d’exportations de brut US vers la Chine."
-     },
-     {
-      "key": "price_risk",
-      "title": "prix_risque",
-      "text": "Le canal de transmission passe par le prix du WTI et l’écart Brent − WTI, qui reflètent la tension sur le brut américain lorsqu’une nouvelle demande asiatique apparaît ; il convient de surveiller le spread Brent − WTI spot [D3] et le prix spot du WTI [D2]."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "moyen",
-    "confidence": 0.65
-   },
-   "analysis_withheld_reason": null,
-   "computed": [
-    {
-     "id": "C1",
-     "label": "Jours de production représentés par les stocks de brut US",
-     "value": 29.88,
-     "unit": "days",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "424.6/14.21"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D2",
-     "label": "WTI spot au 8 décembre 2026",
-     "value": 84.21,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RWTC)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D11",
-     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 4 décembre 2026",
-     "value": 424.6,
-     "unit": "Mb",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCESTUS1)",
-     "formula": null
-    },
-    {
-     "id": "D18",
-     "label": "Production de brut des États-Unis, semaine au 4 décembre 2026",
-     "value": 14.21,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCRFPUS2)",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-840-donald-trump",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "Le passage « ce qui correspond à environ 29,88 jours de stocks disponibles » est une métrique de liquidité (couverture) qui n'a pas de lien direct avec l'analyse de l'offre/demande liée aux exportations vers la Chine, ce qui peut induire en erreur sur la pertinence de la donnée [D11] dans ce contexte."
-    ],
-    "pruned": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-15T15:55:29.336998Z"
-   },
-   "carried_over": "2026-12-15T15:45:17+00:00"
+   "carried_over": "2026-12-16T09:40:30+00:00"
   }
  ],
  "datapoints": [
   {
    "id": "D1",
-   "label": "Brent spot au 8 décembre 2026",
-   "value": 101.36,
+   "label": "Brent spot au 15 décembre 2026",
+   "value": 83.33,
    "unit": "$/b",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (RBRTE)",
@@ -1740,8 +2314,8 @@
   },
   {
    "id": "D2",
-   "label": "WTI spot au 8 décembre 2026",
-   "value": 84.21,
+   "label": "WTI spot au 15 décembre 2026",
+   "value": 77.73,
    "unit": "$/b",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (RWTC)",
@@ -1749,8 +2323,8 @@
   },
   {
    "id": "D3",
-   "label": "Écart Brent − WTI spot au 8 décembre 2026",
-   "value": 17.15,
+   "label": "Écart Brent − WTI spot au 15 décembre 2026",
+   "value": 5.6,
    "unit": "$/b",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA, calcul",
@@ -1759,7 +2333,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 7.69,
+   "value": 8.25,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1767,8 +2341,8 @@
   },
   {
    "id": "D5",
-   "label": "Brent spot moins Brent premier mois à terme, au 8 décembre 2026",
-   "value": 10.61,
+   "label": "Brent spot moins Brent premier mois à terme, au 15 décembre 2026",
+   "value": 0.16,
    "unit": "$/b",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA et Yahoo Finance, calcul",
@@ -1777,7 +2351,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 76.2,
+   "value": 79.15,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1786,7 +2360,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 2.93,
+   "value": 3.49,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1795,7 +2369,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 83.47,
+   "value": 86.96,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1804,7 +2378,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 5.73,
+   "value": 7.3,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1813,7 +2387,7 @@
   {
    "id": "D10",
    "label": "Crack 3-2-1 (NYMEX, premiers mois) au 16 décembre 2026",
-   "value": 32.22,
+   "value": 34.49,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1821,8 +2395,8 @@
   },
   {
    "id": "D11",
-   "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 4 décembre 2026",
-   "value": 424.6,
+   "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 11 décembre 2026",
+   "value": 422.5,
    "unit": "Mb",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (WCESTUS1)",
@@ -1831,7 +2405,7 @@
   {
    "id": "D12",
    "label": "Stocks commerciaux de brut, États-Unis (hors SPR) : écart à la moyenne 5 ans",
-   "value": -3.6,
+   "value": -3.7,
    "unit": "Mb",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA, calcul",
@@ -1839,8 +2413,8 @@
   },
   {
    "id": "D13",
-   "label": "Stocks de brut à Cushing, semaine au 4 décembre 2026",
-   "value": 24.5,
+   "label": "Stocks de brut à Cushing, semaine au 11 décembre 2026",
+   "value": 24.2,
    "unit": "Mb",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (W_EPC0_SAX_YCUOK_MBBL)",
@@ -1849,7 +2423,7 @@
   {
    "id": "D14",
    "label": "Stocks de brut à Cushing : écart à la moyenne 5 ans",
-   "value": -1.9,
+   "value": -2.8,
    "unit": "Mb",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA, calcul",
@@ -1857,8 +2431,8 @@
   },
   {
    "id": "D15",
-   "label": "Réserve stratégique américaine (SPR), semaine au 4 décembre 2026",
-   "value": 267.1,
+   "label": "Réserve stratégique américaine (SPR), semaine au 11 décembre 2026",
+   "value": 263.1,
    "unit": "Mb",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (WCSSTUS1)",
@@ -1867,7 +2441,7 @@
   {
    "id": "D16",
    "label": "Réserve stratégique américaine (SPR) : écart à la moyenne 5 ans",
-   "value": -160.4,
+   "value": -163.4,
    "unit": "Mb",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA, calcul",
@@ -1875,8 +2449,8 @@
   },
   {
    "id": "D17",
-   "label": "Taux d'utilisation des raffineries américaines, semaine au 4 décembre 2026",
-   "value": 97.7,
+   "label": "Taux d'utilisation des raffineries américaines, semaine au 11 décembre 2026",
+   "value": 96.9,
    "unit": "%",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (WPULEUS3)",
@@ -1884,8 +2458,8 @@
   },
   {
    "id": "D18",
-   "label": "Production de brut des États-Unis, semaine au 4 décembre 2026",
-   "value": 14.21,
+   "label": "Production de brut des États-Unis, semaine au 11 décembre 2026",
+   "value": 14.2,
    "unit": "Mb/j",
    "source_url": "https://www.eia.gov/opendata/",
    "source_label": "EIA (WCRFPUS2)",
@@ -1893,8 +2467,8 @@
   },
   {
    "id": "D19",
-   "label": "Prix moyen du Gazole en France (16 décembre 2026)",
-   "value": 1.965,
+   "label": "Prix moyen du Gazole en France (17 décembre 2026)",
+   "value": 1.959,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1903,7 +2477,7 @@
   {
    "id": "D20",
    "label": "Part des taxes dans le prix du Gazole",
-   "value": 47.6,
+   "value": 47.7,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1911,8 +2485,8 @@
   },
   {
    "id": "D21",
-   "label": "Prix moyen du SP95-E10 en France (16 décembre 2026)",
-   "value": 1.897,
+   "label": "Prix moyen du SP95-E10 en France (17 décembre 2026)",
+   "value": 1.895,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1929,8 +2503,8 @@
   },
   {
    "id": "D23",
-   "label": "Prix moyen du SP95 en France (16 décembre 2026)",
-   "value": 1.969,
+   "label": "Prix moyen du SP95 en France (17 décembre 2026)",
+   "value": 1.968,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1947,8 +2521,8 @@
   },
   {
    "id": "D25",
-   "label": "Prix moyen du SP98 en France (16 décembre 2026)",
-   "value": 2.004,
+   "label": "Prix moyen du SP98 en France (17 décembre 2026)",
+   "value": 2.002,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1983,8 +2557,8 @@
   },
   {
    "id": "D29",
-   "label": "Position nette des money managers, WTI (NYMEX), semaine au 8 décembre 2026",
-   "value": -5920.0,
+   "label": "Position nette des money managers, WTI (NYMEX), semaine au 14 décembre 2026",
+   "value": -7675.0,
    "unit": "contrats",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_label": "Commitments of Traders, calcul",
@@ -2019,15 +2593,6 @@
   },
   {
    "id": "D33",
-   "label": "Importations nettes de brut des États-Unis, semaine au 4 décembre 2026",
-   "value": 2.91,
-   "unit": "Mb/j",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (WCRNTUS2)",
-   "formula": null
-  },
-  {
-   "id": "D34",
    "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
    "value": 9.1,
    "unit": "Mb/j",
@@ -2036,18 +2601,36 @@
    "formula": null
   },
   {
-   "id": "D35",
+   "id": "D34",
    "label": "Variation du Brent premier mois (BZ=F) le 16 décembre 2026",
-   "value": -1.14,
+   "value": 2.22,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
    "formula": null
   },
   {
+   "id": "D35",
+   "label": "Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)",
+   "value": -0.21,
+   "unit": "$/b",
+   "source_url": "https://finance.yahoo.com/",
+   "source_label": "Yahoo Finance, régression sur 250 séances",
+   "formula": "somme des bêtas × variations des marchés du jour"
+  },
+  {
    "id": "D36",
-   "label": "Volatilité implicite du pétrole (OVX) au 14 décembre 2026",
-   "value": 40.1,
+   "label": "Part de cette variation propre au pétrole",
+   "value": 2.43,
+   "unit": "$/b",
+   "source_url": "https://finance.yahoo.com/",
+   "source_label": "Yahoo Finance, calcul",
+   "formula": "variation du Brent − part des marchés larges"
+  },
+  {
+   "id": "D37",
+   "label": "Volatilité implicite du pétrole (OVX) au 16 décembre 2026",
+   "value": 38.9,
    "unit": "%",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance (^OVX)",

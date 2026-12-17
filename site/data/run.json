@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T09:40:30+00:00",
+ "updated": "2026-12-17T02:00:48+00:00",
  "mode": "live",
- "sources_en_erreur": 2,
+ "sources_en_erreur": 3,
  "news": {
-  "updated": "2026-12-16T09:40:30+00:00",
+  "updated": "2026-12-17T02:00:48+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,102 +12,90 @@
    },
    {
     "agent": "extracteur",
-    "out": 32
+    "out": 28
    },
    {
     "agent": "verificateur",
-    "confirmes": 3,
-    "source_unique": 23,
-    "rejetes": 6,
-    "doublons_fusionnes": 0
+    "confirmes": 2,
+    "source_unique": 21,
+    "rejetes": 4,
+    "doublons_fusionnes": 1
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 4,
+    "evenements": 6,
     "analyses": 3,
-    "breves": 1
+    "breves": 3
    },
    {
     "agent": "controleur",
-    "analyses_validees": 3,
+    "analyses_validees": 2,
     "detail": [
      {
-      "evenement": "Incidents et impacts dans le détroit d'Hormuz",
+      "evenement": "Impact des sanctions sur le transport pétrolier",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « le volume hormuzien représente 3,13 fois les importations américaines » en comparant 9,1 Mb/j à 2,91 Mb/j, mais 9,1 divisé par 2,91 est égal à 3,13 seulement si l'on arrondit, cependant la donnée de référence pour les importations nettes américaines n'est pas fournie dans les faits [Fx] ni dans les données [Dx] vérifiées, rendant cette comparaison non soutenue par les sources citées.",
-       "Le passage « Les prix du Brent et du West Texas Intermediate se situent à 83,85 $ et 76,56 $ le baril » [F20] est en contradiction directe avec la donnée de marché vérifiée [D1] qui indique un Brent spot à 101,36 $/b au 8 décembre 2026, ce qui suggère que le fait [F20] est obsolète ou fait référence à une date antérieure non précisée, créant une confusion potentielle pour le lecteur sur le niveau actuel des prix."
+       "corrigé : Le passage « cela représente 75‑80 % des niveaux d’exportation d’avant la guerre, ce qui correspond à un volume pré‑guerre estimé à {C1} Mb/j » est trompeur car il assimile le volume transitant par Ormuz [D33] aux exportations totales du Golfe [F17], alors que le détroit ne traite qu'une partie des exportations régionales (notamment celles de l'Arabie saoudite via le pipeline East-West), rendant le calcul du volume pré-guerre basé uniquement sur Ormuz incorrect.",
+       "corrigé : C1 rejeté : opérande non sourcé : 0.75",
+       "La phrase « Les stocks commerciaux de brut aux États‑Unis, de 422,5 Mb, offrent une capacité de substitution » est une interprétation analytique non directement soutenue par les faits [F20] qui indiquent seulement que les marchés puisent dans les stocks, sans qualifier cette action de « substitution » au flux touché."
       ]
      },
      {
-      "evenement": "Prix du West Texas et du Brent en baisse",
+      "evenement": "Détention du pétrolier Smyrtos par le Royaume-Uni",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « Le prix du WTI est passé de 84,21 $ / b (spot 8 déc. 2026) à 76,08 $ / b », ce qui est faux car le fait [F5] indique une clôture à 76,08 $ suite à une baisse de 2 %, ce qui implique un prix de départ d'environ 77,58 $ et non 84,21 $ (qui correspond à la donnée [D2] d'un autre jour).",
-       "corrigé : C1 rejeté : expression non autorisée",
-       "corrigé : C2 rejeté : expression non autorisée",
-       "La phrase « Le canal de transmission est l'écart Brent‑WTI, qui reflète la pression sur l'offre hors États‑Unis » est une interprétation analytique non directement soutenue par les faits [F5] à [F8], qui mentionnent un surplus global et des tarifs de transport, sans spécifier la géographie de la pression sur l'offre."
+       "corrigé : Le passage « Le volume retenu est de 113 000 tonnes métriques, soit environ {C1} du débit quotidien du pétrole transitant par le détroit d’Ormuz (9,1 Mb/j) [F11][D33] » est trompeur car il compare un volume ponctuel retenu à un flux quotidien, ce qui rend le calcul de proportion incohérent et potentiellement faux sans conversion temporelle explicite.",
+       "corrigé : C1 rejeté : opérande non sourcé : 0.113",
+       "Le passage « La contrainte sur le transport du brut russe peut créer une prime de risque haussière sur le Brent, observable via l’écart Brent‑WTI spot qui s’élève à 5,6 $/b [D3] et l’écart à terme de 8,25 $/b [D4] » associe des spreads de marché globaux à un événement spécifique sans prouver de causalité directe, ce qui pourrait induire en erreur sur l'origine de ces écarts."
       ]
      },
      {
-      "evenement": "Prix du carburant aux États-Unis après tensions",
-      "valide": true,
-      "erreurs": [],
+      "evenement": "Prix du carburant aux États-Unis en baisse",
+      "valide": false,
+      "erreurs": [
+       "une puce du résumé n'est pas sourcée"
+      ],
       "remarques": [
-       "corrigé : Le passage « Les stocks commerciaux de brut aux États-Unis s’élèvent à 424,6 Mb, soit {C1} Mb en moyenne sur 5 ans » contient une variable non résolue ({C1}) qui rend le texte incohérent et trompeur pour le lecteur.",
-       "corrigé : C1 rejeté : expression non autorisée",
-       "Le texte mentionne « le prix moyen de 3,40 $/L observé le mardi » alors que le fait [F13] ne précise ni la valeur exacte de 3,40 $/L ni le jour de la semaine, ce qui ajoute une précision non soutenue par les faits fournis."
+       "Le calcul « 29,75 jours de production américaine » est arithmétiquement inexact (422,5 / 14,2 ≈ 29,7535), mais l'erreur est négligeable et ne rend pas le texte trompeur."
       ]
      }
     ]
    },
    {
     "agent": "publication",
-    "analyses_conservees": 2
+    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 25
+   "groq": 27
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F1",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/Japans-Crude-Oil-Import-Prices-Soar-82-to-Record-High.html",
-    "claim": "Le prix moyen payé par le Japon pour le pétrole brut a atteint un niveau record de 125 120 ¥ par kilolitre, soit une hausse de 82,1 % par rapport à l’année précédente.",
-    "reason": "chiffres absents de la citation : [82.1]"
-   },
-   {
     "id": "F4",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/Japans-Crude-Oil-Import-Prices-Soar-82-to-Record-High.html",
-    "claim": "Le Japon diversifie son approvisionnement en pétrole brut, passant d’une dépendance de plus de 90 % au Moyen‑Orient à l’achat accru d’huile du Canada, des États‑Unis, d’Amérique du Sud et d’Asie centrale.",
-    "reason": "chiffres absents de la citation : [90.0]"
+    "url": "https://oilprice.com/Energy/Crude-Oil/Doubling-Oil-Exports-Could-Add-837000-Jobs-and-Boost-Canadas-GDP-by-73.html",
+    "claim": "Le projet de pipeline West Coast Oil Pipeline de 1 million de barils par jour est censé accroître les exportations canadiennes vers l’Asie, diminuant la dépendance vis‑à‑vis des États‑Unis.",
+    "reason": "chiffres absents de la citation : [1.0]"
    },
    {
-    "id": "F21",
-    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
-    "claim": "La production américaine de pétrole brut représentera 18,18 % de la production mondiale en 2026.",
-    "reason": "chiffres absents de la citation : [2026.0]"
+    "id": "F19",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Glut-Forecasts-Face-a-Major-Wild-Card-in-2027.html",
+    "claim": "Selon ING, le Brent pourrait atteindre en moyenne 77 $ le baril en 2027, car l’offre dépasse la demande de plus de 3 millions de barils par jour.",
+    "reason": "chiffres absents de la citation : [2027.0]"
    },
    {
     "id": "F22",
-    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
-    "claim": "La production mondiale totale de pétrole brut sera de 76,29 millions de barils par jour en 2026.",
-    "reason": "chiffres absents de la citation : [2026.0]"
+    "url": "https://www.rigzone.com/news/nnpc_advances_refinery_partnership_revives_12b_olokola_lng-16-dec-2026-185327-article/?rss=true",
+    "claim": "NNPC a annoncé un objectif de décision d'investissement final pour le projet Olokola LNG en 2028, visant un coût de 10 à 12 milliards de dollars.",
+    "reason": "chiffres absents de la citation : [10.0, 12.0]"
    },
    {
     "id": "F23",
-    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
-    "claim": "Les pays non OPEC+ (hors États‑Unis) produiront 32,18 millions de barils par jour, soit 42,18 % du total mondial, en 2026.",
-    "reason": "chiffres absents de la citation : [42.18]"
-   },
-   {
-    "id": "F24",
-    "url": "https://www.rigzone.com/news/usa_to_take_bigger_slice_of_crude_oil_output_pie_in_2026-15-dec-2026-185320-article/?rss=true",
-    "claim": "Les pays OPEC+ produiront 30,24 millions de barils par jour, soit 39,63 % du total mondial, en 2026.",
-    "reason": "chiffres absents de la citation : [39.63]"
+    "url": "https://www.rigzone.com/news/nnpc_advances_refinery_partnership_revives_12b_olokola_lng-16-dec-2026-185327-article/?rss=true",
+    "claim": "Le projet Olokola LNG prévoit la construction de deux unités de traitement LNG, chacune d'une capacité de quatre MMtpa, nécessitant 1,2 milliards de standard cubic feet de gaz par jour.",
+    "reason": "chiffres absents de la citation : [1.2]"
    }
   ]
  }
