@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-17T02:00:48+00:00",
+ "updated": "2026-12-18T01:01:29+00:00",
  "mode": "live",
- "sources_en_erreur": 3,
+ "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-17T02:00:48+00:00",
+  "updated": "2026-12-18T01:01:30+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,53 +12,50 @@
    },
    {
     "agent": "extracteur",
-    "out": 28
+    "out": 20
    },
    {
     "agent": "verificateur",
-    "confirmes": 2,
-    "source_unique": 21,
-    "rejetes": 4,
-    "doublons_fusionnes": 1
+    "confirmes": 1,
+    "source_unique": 14,
+    "rejetes": 5,
+    "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 6,
+    "evenements": 5,
     "analyses": 3,
-    "breves": 3
+    "breves": 2
    },
    {
     "agent": "controleur",
-    "analyses_validees": 2,
+    "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Impact des sanctions sur le transport pétrolier",
+      "evenement": "Blocage maritime et déplacement du pétrolier Elmo",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « cela représente 75‑80 % des niveaux d’exportation d’avant la guerre, ce qui correspond à un volume pré‑guerre estimé à {C1} Mb/j » est trompeur car il assimile le volume transitant par Ormuz [D33] aux exportations totales du Golfe [F17], alors que le détroit ne traite qu'une partie des exportations régionales (notamment celles de l'Arabie saoudite via le pipeline East-West), rendant le calcul du volume pré-guerre basé uniquement sur Ormuz incorrect.",
-       "corrigé : C1 rejeté : opérande non sourcé : 0.75",
-       "La phrase « Les stocks commerciaux de brut aux États‑Unis, de 422,5 Mb, offrent une capacité de substitution » est une interprétation analytique non directement soutenue par les faits [F20] qui indiquent seulement que les marchés puisent dans les stocks, sans qualifier cette action de « substitution » au flux touché."
+       "corrigé : Le texte affirme « Le 20 juillet 2026, les États‑Unis ont réinstauré un blocus maritime des ports iraniens » alors que le fait [F20] ne mentionne aucune date, rendant cette affirmation non soutenue par les sources.",
+       "La phrase « Le détroit d’Hormuz transite environ 9,1 Mb/j de pétrole au troisième trimestre 2026, volume qui représente le principal corridor d’exportation du brut iranien [D34]. 7,46. » contient une donnée orpheline « 7,46. » qui n'est ni expliquée ni reliée au reste du texte."
       ]
      },
      {
-      "evenement": "Détention du pétrolier Smyrtos par le Royaume-Uni",
+      "evenement": "Flux de diesel maritime et exportations américaines 2026",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « Le volume retenu est de 113 000 tonnes métriques, soit environ {C1} du débit quotidien du pétrole transitant par le détroit d’Ormuz (9,1 Mb/j) [F11][D33] » est trompeur car il compare un volume ponctuel retenu à un flux quotidien, ce qui rend le calcul de proportion incohérent et potentiellement faux sans conversion temporelle explicite.",
-       "corrigé : C1 rejeté : opérande non sourcé : 0.113",
-       "Le passage « La contrainte sur le transport du brut russe peut créer une prime de risque haussière sur le Brent, observable via l’écart Brent‑WTI spot qui s’élève à 5,6 $/b [D3] et l’écart à terme de 8,25 $/b [D4] » associe des spreads de marché globaux à un événement spécifique sans prouver de causalité directe, ce qui pourrait induire en erreur sur l'origine de ces écarts."
+       "corrigé : L'affirmation « atteignant 1,4 million b/d entre mars et novembre 2026, soit 260 000 b/d de plus » introduit des volumes absolus et une période précise qui ne sont pas soutenus par le fait [F13], qui ne mentionne que l'augmentation de 22 % en 2026 par rapport à 2025.",
+       "Le calcul « 1,53 fois la chute des exportations russes de moins de 170 000 b/d » est trompeur car il compare une augmentation nette (260 000 b/d) à un niveau de flux (170 000 b/d) plutôt qu'à la variation absolue des exportations russes, qui n'est pas fournie dans les faits."
       ]
      },
      {
-      "evenement": "Prix du carburant aux États-Unis en baisse",
-      "valide": false,
-      "erreurs": [
-       "une puce du résumé n'est pas sourcée"
-      ],
+      "evenement": "Attaques de drones et impact sur l'approvisionnement pétrolier",
+      "valide": true,
+      "erreurs": [],
       "remarques": [
-       "Le calcul « 29,75 jours de production américaine » est arithmétiquement inexact (422,5 / 14,2 ≈ 29,7535), mais l'erreur est négligeable et ne rend pas le texte trompeur."
+       "corrigé : Le passage « Ces navires transportent du brut destiné à l’exportation, un segment clé du flux de transport du Golfe [F9] » est trompeur car le fait [F9] concerne les exportations totales du Golfe et non spécifiquement le flux de Basra, et le fait [F6] ne précise pas que les navires attaquaient du brut (ils transportaient du carburant selon le texte lui-même plus bas).",
+       "Le calcul « soit 0,51 des exportations du Golfe » est arithmétiquement correct (9,1/17,8 ≈ 0,51) mais la comparaison entre un flux trimestriel (Ormuz) et un flux mensuel (exportations totales) mériterait une nuance temporelle pour éviter de suggérer une proportion structurelle fixe."
       ]
      }
     ]
@@ -69,33 +66,39 @@
    }
   ],
   "llm_calls": {
-   "groq": 27
+   "groq": 22
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F4",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Doubling-Oil-Exports-Could-Add-837000-Jobs-and-Boost-Canadas-GDP-by-73.html",
-    "claim": "Le projet de pipeline West Coast Oil Pipeline de 1 million de barils par jour est censé accroître les exportations canadiennes vers l’Asie, diminuant la dépendance vis‑à‑vis des États‑Unis.",
-    "reason": "chiffres absents de la citation : [1.0]"
+    "id": "F7",
+    "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
+    "claim": "Le prix du Brent a atteint près de 88 USD le 17 décembre 2026.",
+    "reason": "chiffres absents de la citation : [17.0, 2026.0]"
    },
    {
-    "id": "F19",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Glut-Forecasts-Face-a-Major-Wild-Card-in-2027.html",
-    "claim": "Selon ING, le Brent pourrait atteindre en moyenne 77 $ le baril en 2027, car l’offre dépasse la demande de plus de 3 millions de barils par jour.",
-    "reason": "chiffres absents de la citation : [2027.0]"
+    "id": "F14",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
+    "claim": "Le prix du Brent a chuté de 13,29 % en une séance le 8 avril après l’annonce d’un cessez‑l’armes de deux semaines par le président Trump.",
+    "reason": "chiffres absents de la citation : [8.0]"
    },
    {
-    "id": "F22",
-    "url": "https://www.rigzone.com/news/nnpc_advances_refinery_partnership_revives_12b_olokola_lng-16-dec-2026-185327-article/?rss=true",
-    "claim": "NNPC a annoncé un objectif de décision d'investissement final pour le projet Olokola LNG en 2028, visant un coût de 10 à 12 milliards de dollars.",
-    "reason": "chiffres absents de la citation : [10.0, 12.0]"
+    "id": "F15",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
+    "claim": "Le Brent physique a franchi un record de 144,42 USD le 7 avril, dépassant de plus de 25 USD le contrat à terme du même mois.",
+    "reason": "chiffres absents de la citation : [25.0]"
    },
    {
-    "id": "F23",
-    "url": "https://www.rigzone.com/news/nnpc_advances_refinery_partnership_revives_12b_olokola_lng-16-dec-2026-185327-article/?rss=true",
-    "claim": "Le projet Olokola LNG prévoit la construction de deux unités de traitement LNG, chacune d'une capacité de quatre MMtpa, nécessitant 1,2 milliards de standard cubic feet de gaz par jour.",
-    "reason": "chiffres absents de la citation : [1.2]"
+    "id": "F16",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
+    "claim": "Le détroit du Hormuz a été déclaré « complètement ouvert » par le ministre iranien des Affaires étrangères le 17 avril, mais les données de Kpler indiquaient qu’il restait effectivement fermé.",
+    "reason": "chiffres absents de la citation : [17.0]"
+   },
+   {
+    "id": "F17",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
+    "claim": "Les stocks de pétrole brut aux États-Unis ont augmenté de près du double de ce que les analystes prévoyaient le 11 décembre, contribuant à la baisse du Brent.",
+    "reason": "chiffres absents de la citation : [11.0]"
    }
   ]
  }
