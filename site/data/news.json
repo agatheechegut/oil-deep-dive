@@ -1,7 +1,1008 @@
 {
- "updated": "2026-12-18T01:01:30+00:00",
+ "updated": "2026-12-19T00:54:59+00:00",
  "mode": "live",
  "events": [
+  {
+   "event": {
+    "id": "E-356-basra",
+    "commodity": "oil",
+    "title": "Attaques sur pétroliers et exportations de pétrole continuent",
+    "date": "2026-12-17",
+    "site_id": null,
+    "country_iso": "356",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F7",
+     "F8",
+     "F9"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "stocks"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F7",
+     "claim": "Des drones ont attaqué des pétroliers chargés près du port de Basra, au Koweït, et un troisième navire a été touché à plus de 100 milles nautiques de la côte irakienne.",
+     "quote": "Drones struck tankers loading fuel near Iraq’s Basra port, and a third vessel carrying Iraqi crude was attacked more than 100 nautical miles from the city’s ports.",
+     "article_id": "A5d92b8e395",
+     "entities": [
+      "Iraq",
+      "Basra"
+     ],
+     "site_id": null,
+     "country_iso": "356",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "100"
+     ],
+     "evidence": [
+      {
+       "article_id": "A5d92b8e395",
+       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
+       "domain": "ghanamma.com",
+       "origin": "ghanamma.com",
+       "quote": "Drones struck tankers loading fuel near Iraq’s Basra port, and a third vessel carrying Iraqi crude was attacked more than 100 nautical miles from the city’s ports.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Les stocks de pétrole brut aux États‑Unis ont chuté de façon inattendue, contribuant à la hausse des prix.",
+     "quote": "A surprise fall in US crude stocks added to the buying.",
+     "article_id": "A5d92b8e395",
+     "entities": [
+      "US"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "stocks"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5d92b8e395",
+       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
+       "domain": "ghanamma.com",
+       "origin": "ghanamma.com",
+       "quote": "A surprise fall in US crude stocks added to the buying.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F9",
+     "claim": "Les expéditions de pétrole du Golfe continuent malgré les attaques, sans réduction immédiate du volume exporté.",
+     "quote": "So far, shipments have continued despite the risk to vessels.",
+     "article_id": "A5d92b8e395",
+     "entities": [
+      "Gulf"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5d92b8e395",
+       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
+       "domain": "ghanamma.com",
+       "origin": "ghanamma.com",
+       "quote": "So far, shipments have continued despite the risk to vessels.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A3bbb897016",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "There has been no confirmed disruption to Saudi oil production or exports from Friday's attacks.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-356-basra",
+    "title": "Attaques sur pétroliers et exportations de pétrole continuent",
+    "bullets": [
+     "Les expéditions de pétrole du Golfe continuent malgré les attaques, sans réduction immédiate du volume exporté. [F9]",
+     "Des drones ont attaqué des pétroliers chargés près du port de Basra, au Koweït, et un troisième navire a été touché à plus de 100 milles nautiques de la côte irakienne. [F7]",
+     "Les stocks de pétrole brut aux États‑Unis ont chuté de façon inattendue, contribuant à la hausse des prix. [F8]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-356-basra",
+    "flux_touche": "exportations de brut irakien depuis le port de Basra",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "Des drones ont attaqué des pétroliers chargés près du port de Basra et un troisième navire transportant du brut irakien a été touché à plus de 100 milles nautiques de la côte irakienne [F7]. Les expéditions de pétrole du Golfe ont continué malgré ces attaques, sans réduction immédiate du volume exporté [F9]."
+     },
+     {
+      "key": "ampleur",
+      "title": "ampleur",
+      "text": "Les faits ne précisent pas le volume des cargaisons touchées ; à titre de comparaison, le trafic moyen du détroit d'Ormuz est de 9,1 Mb/j [D34], ce qui montre que l’incident concerne une fraction bien moindre du flux global."
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "Hypothèse : la perturbation pourrait durer plusieurs jours si les attaques se poursuivent, aucune indication de durée précise n’étant fournie par les faits."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les faits ne précisent pas d’alternative pour compenser le flux touché ;"
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Le risque sur le transport du brut irakien peut se traduire par une prime sur le Brent, observable via l’écart Brent − WTI spot de 5,6 $/b [D3] et la backwardation Brent M1‑M6 de 8,78 $/b [D9]; ces indicateurs sont à surveiller."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.7
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 15 décembre 2026",
+     "value": 5.6,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D9",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 8.78,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-356-basra",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le texte affirme que « les exportateurs utilisent d’autres routes ou capacités non affectées » pour compenser le flux touché, alors que le fait [F9] indique simplement que les expéditions continuent sans réduction immédiate du volume, sans mentionner de changement de route ou de capacité alternative, ce qui constitue une interprétation non soutenue par les faits.",
+     "La phrase « Les faits ne précisent pas d’alternative pour compenser le flux touché ; les expéditions continuent toutefois, ce qui suggère que les exportateurs utilisent d’autres routes ou capacités non affectées, mais aucune donnée ne le confirme explicitement » pourrait être reformulée pour éviter de suggérer une substitution active non prouvée, en se limitant à l'absence de réduction des volumes."
+    ],
+    "pruned": [
+     "les expéditions continuent toutefois, ce qui suggère que les exportateurs utilisent d’autres routes ou capacités non affectées, mais aucune donnée ne le confirme explicitement."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-19T00:59:42.168128Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-643-etatsunis",
+    "commodity": "oil",
+    "title": "Flux de diesel maritime et exportations américaines 2026",
+    "date": "2026-12-17",
+    "site_id": null,
+    "country_iso": "643",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F10",
+     "F11",
+     "F12",
+     "F13"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F10",
+     "claim": "Les flux de diesel maritime ont augmenté en octobre et novembre après les perturbations au Moyen-Orient et en Russie.",
+     "quote": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia",
+     "article_id": "Ac909f3f64f",
+     "entities": [
+      "Moyen-Orient",
+      "Russie"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ac909f3f64f",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "Les raffineries du Moyen-Orient fonctionnent à faible taux d’utilisation en raison d’attaques et des contraintes de passage par le détroit du Hormuz.",
+     "quote": "Refineries in the Middle East are operating at low utilization rates because of attacks in the conflict with Iran and shipping constraints through the Strait of Hormuz",
+     "article_id": "Ac909f3f64f",
+     "entities": [
+      "Moyen-Orient"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ac909f3f64f",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Refineries in the Middle East are operating at low utilization rates because of attacks in the conflict with Iran and shipping constraints through the Strait of Hormuz",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F12",
+     "claim": "La Russie a réduit ses exportations de diesel en juillet 2026, faisant chuter les exportations maritimes en dessous de 170 000 b/d en septembre.",
+     "quote": "In July 2026, Russia began curbing exports of refined petroleum products to limit domestic shortfalls, and seaborne diesel exports fell below 170,000 b/d in September",
+     "article_id": "Ac909f3f64f",
+     "entities": [
+      "Russie"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 3,
+     "numbers": [
+      "2026",
+      "170000",
+      "170"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac909f3f64f",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "In July 2026, Russia began curbing exports of refined petroleum products to limit domestic shortfalls, and seaborne diesel exports fell below 170,000 b/d in September",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F13",
+     "claim": "Les exportations de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025, atteignant 1,4 million b/d entre mars et novembre.",
+     "quote": "The United States, the world’s largest seaborne exporter of diesel, exported 1.4 million b/d between March and November 2026, 22% (260,000 b/d) more than over the same period in 2025",
+     "article_id": "Ac909f3f64f",
+     "entities": [
+      "États‑Unis"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 3,
+     "numbers": [
+      "1.4",
+      "1.4e+06",
+      "2026",
+      "22",
+      "260000",
+      "260",
+      "2025"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac909f3f64f",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "The United States, the world’s largest seaborne exporter of diesel, exported 1.4 million b/d between March and November 2026, 22% (260,000 b/d) more than over the same period in 2025",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-643-etatsunis",
+    "title": "Flux de diesel maritime et exportations américaines 2026",
+    "bullets": [
+     "Les flux de diesel maritime ont augmenté en octobre et novembre après les perturbations au Moyen-Orient et en Russie. [F10]",
+     "Les raffineries du Moyen-Orient fonctionnent à faible taux d’utilisation en raison d’attaques et des contraintes de passage par le détroit du Hormuz. [F11]",
+     "La Russie a réduit ses exportations de diesel en juillet 2026, faisant chuter les exportations maritimes en dessous de 170 000 b/d en septembre. [F12]",
+     "Les exportations de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025, atteignant 1,4 million b/d entre mars et novembre. [F13]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-643-etatsunis",
+    "flux_touche": "exportations maritimes de diesel des États‑Unis",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "Les exportations maritimes de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025, atteignant 1,4 million b/d entre mars et novembre [F13]. Les flux mondiaux de diesel maritime ont également augmenté en octobre et novembre après les perturbations au Moyen‑Orient et en Russie [F10]."
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "L’augmentation des exportations américaines s’étend de mars à novembre 2026, soit une période de neuf mois [F13]."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les faits ne précisent pas d’alternative au flux touché."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Le risque se transmet sur les spreads de produits, notamment le crack 3‑2‑1 qui reflète la disponibilité relative du diesel par rapport au brut ; l’indicateur à surveiller est le crack 3‑2‑1 (NYMEX) au 18 décembre 2026 [D10]."
+     }
+    ],
+    "impact_direction": "baissier",
+    "horizon": "court",
+    "confidence": 0.8
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D10",
+     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 18 décembre 2026",
+     "value": 34.9,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
+    }
+   ],
+   "control": {
+    "event_id": "E-643-etatsunis",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le passage « Le volume exporté par les États‑Unis (1,4 million b/d) représente {C1} fois le volume des exportations russes tombées sous 170 000 b/d [F12] » est trompeur car il compare un flux mensuel moyen (1,4 million b/d) à un seuil ponctuel (« tombées sous 170 000 b/d ») sans que les faits ne précisent que 170 000 b/d soit le volume moyen ou le volume exact de référence pour la même période, rendant le calcul de ratio inexact ou non soutenu par les données fournies.",
+     "corrigé : C1 rejeté : opérande non sourcé : 0.17",
+     "Le passage « Les exportations maritimes de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025 » reprend l'information de [F13] qui parle des « exportations de diesel » sans spécifier explicitement le canal maritime, bien que le contexte global du texte porte sur le diesel maritime, ce qui constitue une légère inférence non explicitement confirmée par le fait brut."
+    ],
+    "pruned": [
+     "Le volume exporté par les États‑Unis (1,4 million b/d) représente {C1} fois le volume des exportations russes tombées sous 170 000 b/d [F12].",
+     "Les raffineries du Moyen‑Orient fonctionnent à faible taux d’utilisation à cause d’attaques et de contraintes de passage par le détroit d’Ormuz [F11], et la Russie a réduit ses exportations de diesel en juillet 2026, les exportations maritimes étant tombées sous 170 000 b/d en septembre [F12]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-19T01:00:42.442936Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-887-jazan",
+    "commodity": "oil",
+    "title": "Attaques et impacts sur les infrastructures de Jazan",
+    "date": "2026-12-18",
+    "site_id": null,
+    "country_iso": "887",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F14",
+     "F15",
+     "F16",
+     "F17"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F14",
+     "claim": "Les Houthis ont revendiqué des attaques sur deux raffineries saoudiennes, deux centrales électriques et une usine de gaz naturel.",
+     "quote": "Yemen's Houthis claimed attacks on two Saudi oil refineries, two power stations, and a natural gas plant on Friday.",
+     "article_id": "A3bbb897016",
+     "entities": [
+      "Yemen",
+      "Saudi Arabia"
+     ],
+     "site_id": null,
+     "country_iso": "887",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A3bbb897016",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Yemen's Houthis claimed attacks on two Saudi oil refineries, two power stations, and a natural gas plant on Friday.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F15",
+     "claim": "La Saudi Arabia a confirmé une attaque sur une station de distribution d'électricité à Jazan sans signaler de dommages aux raffineries ou à l'usine de gaz.",
+     "quote": "Saudi Arabia has confirmed an attack on an electricity distribution station in Jazan, but has not reported damage to either refinery or the gas plant.",
+     "article_id": "A3bbb897016",
+     "entities": [
+      "Saudi Arabia",
+      "Jazan"
+     ],
+     "site_id": null,
+     "country_iso": "682",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A3bbb897016",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Saudi Arabia has confirmed an attack on an electricity distribution station in Jazan, but has not reported damage to either refinery or the gas plant.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F16",
+     "claim": "La raffinerie de Jazan a une capacité nominale de 400 000 barils par jour et a déjà subi plusieurs interruptions cette année.",
+     "quote": "Jazan's refinery has a nameplate capacity of 400,000 barrels of crude oil per day, but it has already suffered multiple disruptions this year.",
+     "article_id": "A3bbb897016",
+     "entities": [
+      "Jazan"
+     ],
+     "site_id": null,
+     "country_iso": "682",
+     "modules": [
+      "offre"
+     ],
+     "impact": 1,
+     "numbers": [
+      "400000",
+      "400"
+     ],
+     "evidence": [
+      {
+       "article_id": "A3bbb897016",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Jazan's refinery has a nameplate capacity of 400,000 barrels of crude oil per day, but it has already suffered multiple disruptions this year.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F17",
+     "claim": "Le pipeline Est-Ouest, qui évite le détroit d'Hormuz, est affecté par le blocus de Bab el-Mandeb, obligeant la Saudi Arabia à rediriger la plupart de ses exportations vers le Golfe Persique.",
+     "quote": "The route bypasses the Strait of Hormuz, but tankers carrying Yanbu crude to Asia must still pass through Bab el-Mandeb, where a Houthi blockade has already prompted Saudi Arabia to redirect most of its crude exports back to the Persian Gulf.",
+     "article_id": "A3bbb897016",
+     "entities": [
+      "East-West Pipeline",
+      "Bab el-Mandeb",
+      "Saudi Arabia"
+     ],
+     "site_id": null,
+     "country_iso": "682",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A3bbb897016",
+       "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The route bypasses the Strait of Hormuz, but tankers carrying Yanbu crude to Asia must still pass through Bab el-Mandeb, where a Houthi blockade has already prompted Saudi Arabia to redirect most of i",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-887-jazan",
+    "title": "Attaques et impacts sur les infrastructures de Jazan",
+    "bullets": [
+     "Les Houthis ont revendiqué des attaques sur deux raffineries saoudiennes, deux centrales électriques et une usine de gaz naturel. [F14]",
+     "La Saudi Arabia a confirmé une attaque sur une station de distribution d'électricité à Jazan sans signaler de dommages aux raffineries ou à l'usine de gaz. [F15]",
+     "La raffinerie de Jazan a une capacité nominale de 400 000 barils par jour et a déjà subi plusieurs interruptions cette année. [F16]",
+     "Le pipeline Est-Ouest, qui évite le détroit d'Hormuz, est affecté par le blocus de Bab el-Mandeb, obligeant la Saudi Arabia à rediriger la plupart de ses exportations vers le Golfe Persique. [F17]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-887-jazan",
+    "flux_touche": "exportations de brut saoudien vers l'Asie via le détroit de Bab el-Mandeb",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "Les Houthis ont revendiqué des attaques sur deux raffineries saoudiennes, deux centrales électriques et une usine de gaz naturel [F14]. L'Arabie Saoudite a confirmé une attaque sur une station de distribution d'électricité à Jazan sans signaler de dommages aux raffineries ou à l'usine de gaz [F15]. Le pipeline Est‑Ouest, qui évite le détroit d'Hormuz, est affecté par le blocus de Bab el‑Mandeb, obligeant l'Arabie Saoudite à rediriger la plupart de ses exportations de brut vers le Golfe Persique [F17]."
+     },
+     {
+      "key": "ampleur",
+      "title": "ampleur",
+      "text": "La raffinerie de Jazan possède une capacité nominale de 400 000 barils de brut par jour [F16]."
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "L'attaque a été signalée le vendredi, mais les faits ne précisent pas la durée de l'interruption [F15]."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Selon les faits, l'Arabie Saoudite redirige la plupart de ses exportations de brut vers le Golfe Persique pour contourner le blocus de Bab el‑Mandeb, offrant ainsi une alternative au flux touché [F17]."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Le risque sur l'offre de brut saoudien vers l'Asie peut se traduire par une hausse du spread Brent‑WTI, il convient de surveiller le spread Brent‑WTI spot [D3] ainsi que le prix Brent spot [D1]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.9
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D1",
+     "label": "Brent spot au 15 décembre 2026",
+     "value": 83.33,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (RBRTE)",
+     "formula": null
+    },
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 15 décembre 2026",
+     "value": 5.6,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    }
+   ],
+   "control": {
+    "event_id": "E-887-jazan",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le texte affirme que « Ce volume représente {C1} du surplus mondial de production de 1,2 Mb/j prévu pour le quatrième trimestre 2026 [D27] », ce qui est faux car la capacité de la raffinerie (400 000 b/j) est une capacité de raffinage et non une production de brut, et le surplus [D27] est un écart entre production et consommation mondiale, rendant la comparaison sans objet et trompeuse.",
+     "corrigé : C1 rejeté : opérande non sourcé : 1.2e+06",
+     "Le passage « L'attaque a été signalée le vendredi, mais les faits ne précisent pas la durée de l'interruption [F15] » mentionne le jour « vendredi » qui n'apparaît dans aucun des faits fournis [F14-F17], il s'agit donc d'une information non sourcée dans le contexte fourni."
+    ],
+    "pruned": [
+     "Ce volume représente {C1} du surplus mondial de production de 1,2 Mb/j prévu pour le quatrième trimestre 2026 [D27]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-19T01:02:03.042224Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-768-cedi",
+    "commodity": "oil",
+    "title": "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse…",
+    "date": "2026-12-16",
+    "site_id": null,
+    "country_iso": "768",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "modules": [
+     "prix"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "claim": "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse malgré la baisse des coûts mondiaux.",
+     "quote": "Cedi depreciation to push up petrol, LPG prices despite lower global product costs",
+     "article_id": "A4c684795ad",
+     "entities": [
+      "Ghana",
+      "cedi"
+     ],
+     "site_id": null,
+     "country_iso": "768",
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A4c684795ad",
+       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
+       "domain": "ghanamma.com",
+       "origin": "ghanamma.com",
+       "quote": "Cedi depreciation to push up petrol, LPG prices despite lower global product costs",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F2",
+     "claim": "COMAC prévoit une hausse de 0,57 % des prix du carburant et de 0,85 % du GPL, et une baisse de 6,42 % du diesel.",
+     "quote": "COMAC, in its latest pricing outlook, projects a 0.57 per cent increase in petrol prices and a 0.85 per cent rise in LPG prices. Diesel prices, however, are expected to decline by 6.42 per cent",
+     "article_id": "A4c684795ad",
+     "entities": [
+      "COMAC"
+     ],
+     "site_id": null,
+     "country_iso": "768",
+     "modules": [
+      "prix"
+     ],
+     "impact": 2,
+     "numbers": [
+      "0.57",
+      "0.85",
+      "6.42"
+     ],
+     "evidence": [
+      {
+       "article_id": "A4c684795ad",
+       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
+       "domain": "ghanamma.com",
+       "origin": "ghanamma.com",
+       "quote": "COMAC, in its latest pricing outlook, projects a 0.57 per cent increase in petrol prices and a 0.85 per cent rise in LPG prices. Diesel prices, however, are expected to decline by 6.42 per cent",
+       "match_score": 99.48186528497409
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F3",
+     "claim": "Les prix du pétrole brut international ont augmenté de 7,44 % pour atteindre 99,74 USD le baril.",
+     "quote": "international crude oil prices increased by 7.44 per cent to US$99.74 per barrel during the review period",
+     "article_id": "A4c684795ad",
+     "entities": [
+      "crude oil"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "7.44",
+      "99.74"
+     ],
+     "evidence": [
+      {
+       "article_id": "A4c684795ad",
+       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
+       "domain": "ghanamma.com",
+       "origin": "ghanamma.com",
+       "quote": "international crude oil prices increased by 7.44 per cent to US$99.74 per barrel during the review period",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": "contredit par sandiegosun.com - à arbitrer"
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-768-cedi",
+    "title": "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse…",
+    "bullets": [
+     "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse malgré la baisse des coûts mondiaux. [F1]",
+     "COMAC prévoit une hausse de 0,57 % des prix du carburant et de 0,85 % du GPL, et une baisse de 6,42 % du diesel. [F2]",
+     "Les prix du pétrole brut international ont augmenté de 7,44 % pour atteindre 99,74 USD le baril. [F3]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-un-accord-prive-pour-envoyer",
+    "commodity": "oil",
+    "title": "Un accord privé pour envoyer du pétrole brut américain vers la Chine pour le raffinage…",
+    "date": "2026-12-18",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F18",
+     "F19",
+     "F20"
+    ],
+    "modules": [
+     "flux",
+     "offre",
+     "raffinage"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F18",
+     "claim": "Un accord privé pour envoyer du pétrole brut américain vers la Chine pour le raffinage est en discussion.",
+     "quote": "A potential deal to send US oil to China for refining involves private businesses, not governments",
+     "article_id": "A8583ed1d51",
+     "entities": [
+      "United States",
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A8583ed1d51",
+       "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "A potential deal to send US oil to China for refining involves private businesses, not governments",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F19",
+     "claim": "Les raffineries américaines fonctionnent déjà à un rythme proche du record pour cette période de l’année.",
+     "quote": "US refiners have already been running near a record pace for this time of year",
+     "article_id": "A8583ed1d51",
+     "entities": [
+      "United States"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "raffinage"
+     ],
+     "impact": 1,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A8583ed1d51",
+       "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "US refiners have already been running near a record pace for this time of year",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F20",
+     "claim": "Le transport du brut américain vers la Chine implique de longues traversées et des taux de transport élevés.",
+     "quote": "Shipping US crude to the Asian nation involves long voyages at a time when tanker rates are elevated",
+     "article_id": "A8583ed1d51",
+     "entities": [
+      "United States",
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A8583ed1d51",
+       "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Shipping US crude to the Asian nation involves long voyages at a time when tanker rates are elevated",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-840-un-accord-prive-pour-envoyer",
+    "title": "Un accord privé pour envoyer du pétrole brut américain vers la Chine pour le raffinage…",
+    "bullets": [
+     "Un accord privé pour envoyer du pétrole brut américain vers la Chine pour le raffinage est en discussion. [F18]",
+     "Les raffineries américaines fonctionnent déjà à un rythme proche du record pour cette période de l’année. [F19]",
+     "Le transport du brut américain vers la Chine implique de longues traversées et des taux de transport élevés. [F20]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-xx-le-prix-du-brent-a",
+    "commodity": "oil",
+    "title": "Le prix du Brent a chuté à 83,97 USD le baril.",
+    "date": "2026-12-16",
+    "site_id": null,
+    "country_iso": null,
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F5"
+    ],
+    "modules": [
+     "prix"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F5",
+     "claim": "Le prix du Brent a chuté à 83,97 USD le baril.",
+     "quote": "Brent crude oil prices continued their downward trend, declining to USD 83.97 per barrel at the time of reporting.",
+     "article_id": "Af29eb133b8",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 2,
+     "numbers": [
+      "83.97"
+     ],
+     "evidence": [
+      {
+       "article_id": "Af29eb133b8",
+       "url": "http://www.sandiegosun.com/news/279506575/indian-indices-open-lower-amid-weak-global-cues-nifty-slips-042-sensex-down-335-points",
+       "domain": "sandiegosun.com",
+       "origin": "sandiegosun.com",
+       "quote": "Brent crude oil prices continued their downward trend, declining to USD 83.97 per barrel at the time of reporting.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-xx-le-prix-du-brent-a",
+    "title": "Le prix du Brent a chuté à 83,97 USD le baril.",
+    "bullets": [
+     "Le prix du Brent a chuté à 83,97 USD le baril. [F5]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
   {
    "event": {
     "id": "E-840-oman",
@@ -220,726 +1221,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-18T01:06:53.732262Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-643-etatsunis",
-    "commodity": "oil",
-    "title": "Flux de diesel maritime et exportations américaines 2026",
-    "date": "2026-12-17",
-    "site_id": null,
-    "country_iso": "643",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F10",
-     "F11",
-     "F12",
-     "F13"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "offre"
-    ],
-    "status": "source_unique"
    },
-   "facts": [
-    {
-     "id": "F10",
-     "claim": "Les flux de diesel maritime ont augmenté en octobre et novembre après les perturbations au Moyen-Orient et en Russie.",
-     "quote": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia",
-     "article_id": "Ac909f3f64f",
-     "entities": [
-      "Moyen-Orient",
-      "Russie"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ac909f3f64f",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F11",
-     "claim": "Les raffineries du Moyen-Orient fonctionnent à faible taux d’utilisation en raison d’attaques et des contraintes de passage par le détroit du Hormuz.",
-     "quote": "Refineries in the Middle East are operating at low utilization rates because of attacks in the conflict with Iran and shipping constraints through the Strait of Hormuz",
-     "article_id": "Ac909f3f64f",
-     "entities": [
-      "Moyen-Orient"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ac909f3f64f",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "Refineries in the Middle East are operating at low utilization rates because of attacks in the conflict with Iran and shipping constraints through the Strait of Hormuz",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F12",
-     "claim": "La Russie a réduit ses exportations de diesel en juillet 2026, faisant chuter les exportations maritimes en dessous de 170 000 barils/jour en septembre.",
-     "quote": "In July 2026, Russia began curbing exports of refined petroleum products to limit domestic shortfalls, and seaborne diesel exports fell below 170,000 b/d in September",
-     "article_id": "Ac909f3f64f",
-     "entities": [
-      "Russie"
-     ],
-     "site_id": null,
-     "country_iso": "643",
-     "modules": [
-      "flux",
-      "offre"
-     ],
-     "impact": 3,
-     "numbers": [
-      "2026",
-      "170000",
-      "170"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac909f3f64f",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "In July 2026, Russia began curbing exports of refined petroleum products to limit domestic shortfalls, and seaborne diesel exports fell below 170,000 b/d in September",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F13",
-     "claim": "Les exportations de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025.",
-     "quote": "The United States, the world’s largest seaborne exporter of diesel, exported 1.4 million b/d between March and November 2026, 22% (260,000 b/d) more than over the same period in 2025",
-     "article_id": "Ac909f3f64f",
-     "entities": [
-      "États‑Unis"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "flux",
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "1.4",
-      "1.4e+06",
-      "2026",
-      "22",
-      "260000",
-      "260",
-      "2025"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ac909f3f64f",
-       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
-       "domain": "eia.gov",
-       "origin": "eia.gov",
-       "quote": "The United States, the world’s largest seaborne exporter of diesel, exported 1.4 million b/d between March and November 2026, 22% (260,000 b/d) more than over the same period in 2025",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-643-etatsunis",
-    "title": "Flux de diesel maritime et exportations américaines 2026",
-    "bullets": [
-     "Les flux de diesel maritime ont augmenté en octobre et novembre après les perturbations au Moyen-Orient et en Russie. [F10]",
-     "Les raffineries du Moyen-Orient fonctionnent à faible taux d’utilisation en raison d’attaques et des contraintes de passage par le détroit du Hormuz. [F11]",
-     "La Russie a réduit ses exportations de diesel en juillet 2026, faisant chuter les exportations maritimes en dessous de 170 000 barils/jour en septembre. [F12]",
-     "Les exportations de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025. [F13]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-643-etatsunis",
-    "flux_touche": "exportations maritimes de diesel des États‑Unis",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Les flux mondiaux de diesel maritime ont augmenté en octobre et novembre après les perturbations au Moyen‑Orient et en Russie [F10]. Les raffineries du Moyen‑Orient fonctionnent à faible taux d’utilisation à cause d’attaques et de contraintes de passage par le détroit d’Ormuz [F11]. La Russie a réduit ses exportations de diesel en juillet 2026, les exportations maritimes étant descendues sous 170 000 b/d en septembre [F12]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "L’augmentation américaine représente 260 000 b/d supplémentaires, soit 1,53 fois la chute des exportations russes de moins de 170 000 b/d [F12] (calcul [C1]). Cette hausse s’ajoute aux flux mondiaux qui ont rebondi en octobre‑novembre, mais aucun volume exact n’est fourni pour ces flux [F10]."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "L’augmentation des exportations américaines s’étale de mars à novembre 2026 [F13]. La hausse des flux mondiaux de diesel maritime a été observée en octobre‑novembre 2026 [F10]."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d’alternative au flux touché."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le risque de prix se transmet via le crack 3‑2‑1, qui s’élève à 34,85 $/b le 17 décembre 2026 [D10]; il faut surveiller cet indicateur. Le spread Brent‑WTI de 5,6 $/b [D3] indique également la tension sur le marché du brut."
-     }
-    ],
-    "impact_direction": "neutre",
-    "horizon": "court",
-    "confidence": 0.8
-   },
-   "analysis_withheld_reason": null,
-   "computed": [
-    {
-     "id": "C1",
-     "label": "ratio augmentation US / chute Russie",
-     "value": 1.53,
-     "unit": "ratio",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "260000/170000"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 15 décembre 2026",
-     "value": 5.6,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D10",
-     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 17 décembre 2026",
-     "value": 34.85,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
-    }
-   ],
-   "control": {
-    "event_id": "E-643-etatsunis",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : L'affirmation « atteignant 1,4 million b/d entre mars et novembre 2026, soit 260 000 b/d de plus » introduit des volumes absolus et une période précise qui ne sont pas soutenus par le fait [F13], qui ne mentionne que l'augmentation de 22 % en 2026 par rapport à 2025.",
-     "Le calcul « 1,53 fois la chute des exportations russes de moins de 170 000 b/d » est trompeur car il compare une augmentation nette (260 000 b/d) à un niveau de flux (170 000 b/d) plutôt qu'à la variation absolue des exportations russes, qui n'est pas fournie dans les faits."
-    ],
-    "pruned": [
-     "Les exportations maritimes de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025, atteignant 1,4 million b/d entre mars et novembre 2026, soit 260 000 b/d de plus [F13]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-18T01:07:54.597194Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-356-basra",
-    "commodity": "oil",
-    "title": "Attaques de drones et impact sur l'approvisionnement pétrolier",
-    "date": "2026-12-17",
-    "site_id": null,
-    "country_iso": "356",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F6",
-     "F8",
-     "F9"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "offre",
-     "stocks"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F6",
-     "claim": "Des attaques de drones sur des pétroliers près de Basra, en Irak, ont ravivé les inquiétudes concernant l'approvisionnement du Golfe.",
-     "quote": "Drones struck tankers loading fuel near Iraq’s Basra port",
-     "article_id": "A5d92b8e395",
-     "entities": [
-      "Iraq",
-      "Basra"
-     ],
-     "site_id": null,
-     "country_iso": "356",
-     "modules": [
-      "geopolitique",
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A5d92b8e395",
-       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "Drones struck tankers loading fuel near Iraq’s Basra port",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F8",
-     "claim": "Les stocks de pétrole brut aux États‑Unis ont chuté de façon inattendue.",
-     "quote": "A surprise fall in US crude stocks added to the buying",
-     "article_id": "A5d92b8e395",
-     "entities": [
-      "US"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "stocks"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A5d92b8e395",
-       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "A surprise fall in US crude stocks added to the buying",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F9",
-     "claim": "Les exportations totales de pétrole du Golfe étaient de 17,8 millions de barils par jour en novembre, selon l’IEA.",
-     "quote": "International Energy Agency put total Gulf oil exports at 17.8 million barrels a day in November",
-     "article_id": "A5d92b8e395",
-     "entities": [
-      "IEA",
-      "Gulf"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre",
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [
-      "17.8",
-      "1.78e+07"
-     ],
-     "evidence": [
-      {
-       "article_id": "A5d92b8e395",
-       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "International Energy Agency put total Gulf oil exports at 17.8 million barrels a day in November",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-356-basra",
-    "title": "Attaques de drones et impact sur l'approvisionnement pétrolier",
-    "bullets": [
-     "Des attaques de drones sur des pétroliers près de Basra, en Irak, ont ravivé les inquiétudes concernant l'approvisionnement du Golfe. [F6]",
-     "Les stocks de pétrole brut aux États‑Unis ont chuté de façon inattendue. [F8]",
-     "Les exportations totales de pétrole du Golfe étaient de 17,8 millions de barils par jour en novembre, selon l’IEA. [F9]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-356-basra",
-    "flux_touche": "exportations de brut du Golfe via les pétroliers au départ de Basra",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Des attaques de drones ont visé des pétroliers chargeant du carburant près du port de Basra en Irak [F6]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Les exportations totales de pétrole du Golfe s’élevaient à 17,8 million b/j en novembre [F9]. Le transit par le détroit d’Ormuz était de 9,1 million b/j au troisième trimestre 2026 [D34], soit 0,51 des exportations du Golfe."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Hypothèse : les attaques sont ponctuelles et pourraient durer quelques jours, selon les rapports disponibles."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Hypothèse : les exportations pourraient être redirigées via d’autres ports du Golfe non affectés, comme Abu Dhabi ou Ras Tanura, mais les faits ne précisent pas d’alternative. Les stocks commerciaux de brut aux États‑Unis s’élèvent à 422,5 Mb [D11], ce qui pourrait temporairement compenser une partie des livraisons manquantes."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix_risque",
-      "text": "Le risque d’interruption du transport de brut alimente une prime de risque haussière sur le Brent, observable via le prix spot du Brent [D1] et l’écart Brent‑WTI de 5,6 $/b [D3]."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "court",
-    "confidence": 0.8
-   },
-   "analysis_withheld_reason": null,
-   "computed": [
-    {
-     "id": "C1",
-     "label": "proportion du transit d'Ormuz sur les exportations du Golfe",
-     "value": 0.51,
-     "unit": "fraction",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "9.1/17.8"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 15 décembre 2026",
-     "value": 83.33,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 15 décembre 2026",
-     "value": 5.6,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D11",
-     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 11 décembre 2026",
-     "value": 422.5,
-     "unit": "Mb",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCESTUS1)",
-     "formula": null
-    },
-    {
-     "id": "D34",
-     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
-     "value": 9.1,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "source_label": "EIA, Global Energy Security",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-356-basra",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : Le passage « Ces navires transportent du brut destiné à l’exportation, un segment clé du flux de transport du Golfe [F9] » est trompeur car le fait [F9] concerne les exportations totales du Golfe et non spécifiquement le flux de Basra, et le fait [F6] ne précise pas que les navires attaquaient du brut (ils transportaient du carburant selon le texte lui-même plus bas).",
-     "Le calcul « soit 0,51 des exportations du Golfe » est arithmétiquement correct (9,1/17,8 ≈ 0,51) mais la comparaison entre un flux trimestriel (Ormuz) et un flux mensuel (exportations totales) mériterait une nuance temporelle pour éviter de suggérer une proportion structurelle fixe."
-    ],
-    "pruned": [
-     "Ces navires transportent du brut destiné à l’exportation, un segment clé du flux de transport du Golfe [F9]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-18T01:08:53.644788Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-768-ghana",
-    "commodity": "oil",
-    "title": "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse…",
-    "date": "2026-12-16",
-    "site_id": null,
-    "country_iso": "768",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1",
-     "F2",
-     "F3",
-     "F4"
-    ],
-    "modules": [
-     "geopolitique",
-     "politique",
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse malgré la baisse des coûts mondiaux.",
-     "quote": "Cedi depreciation to push up petrol, LPG prices despite lower global product costs",
-     "article_id": "A4c684795ad",
-     "entities": [
-      "Ghana"
-     ],
-     "site_id": null,
-     "country_iso": "768",
-     "modules": [
-      "prix",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A4c684795ad",
-       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "Cedi depreciation to push up petrol, LPG prices despite lower global product costs",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F2",
-     "claim": "COMAC prévoit une hausse de 0,57 % des prix du carburant et de 0,85 % du GPL, et une baisse de 6,42 % du diesel durant la deuxième fenêtre de tarification de décembre.",
-     "quote": "COMAC, in its latest pricing outlook, projects a 0.57 per cent increase in petrol prices and a 0.85 per cent rise in LPG prices. Diesel prices, however, are expected to decline by 6.42 per cent",
-     "article_id": "A4c684795ad",
-     "entities": [
-      "Ghana"
-     ],
-     "site_id": null,
-     "country_iso": "768",
-     "modules": [
-      "prix"
-     ],
-     "impact": 2,
-     "numbers": [
-      "0.57",
-      "0.85",
-      "6.42"
-     ],
-     "evidence": [
-      {
-       "article_id": "A4c684795ad",
-       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "COMAC, in its latest pricing outlook, projects a 0.57 per cent increase in petrol prices and a 0.85 per cent rise in LPG prices. Diesel prices, however, are expected to decline by 6.42 per cent",
-       "match_score": 99.48186528497409
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F3",
-     "claim": "Les prix du pétrole brut international ont augmenté de 7,44 % pour atteindre 99,74 USD le baril durant la période de revue.",
-     "quote": "international crude oil prices increased by 7.44 per cent to US$99.74 per barrel during the review period",
-     "article_id": "A4c684795ad",
-     "entities": [
-      "Ghana"
-     ],
-     "site_id": null,
-     "country_iso": "768",
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "7.44",
-      "99.74"
-     ],
-     "evidence": [
-      {
-       "article_id": "A4c684795ad",
-       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "international crude oil prices increased by 7.44 per cent to US$99.74 per barrel during the review period",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F4",
-     "claim": "L’Autorité nationale du pétrole a réduit le seuil de prix du diesel de 1,15 GH¢ par litre et augmenté les seuils du carburant et du GPL de 0,08 GH¢ et 0,18 GH¢ respectivement.",
-     "quote": "The diesel price floor has been reduced by GH¢1.15 per litre, from GH¢17.12 in the first pricing window of December to GH¢15.97. Petrol’s minimum selling price has increased by GH¢0.08, from GH¢12.36 to GH¢12.44 per litre, while the LPG price floor has risen by GH¢0.18, from GH¢12.89 to GH¢13.07 per kilogramme",
-     "article_id": "A4c684795ad",
-     "entities": [
-      "Ghana"
-     ],
-     "site_id": null,
-     "country_iso": "768",
-     "modules": [
-      "prix",
-      "politique"
-     ],
-     "impact": 2,
-     "numbers": [
-      "1.15",
-      "17.12",
-      "15.97",
-      "0.08",
-      "12.36",
-      "12.44",
-      "0.18",
-      "12.89",
-      "13.07"
-     ],
-     "evidence": [
-      {
-       "article_id": "A4c684795ad",
-       "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
-       "domain": "ghanamma.com",
-       "origin": "ghanamma.com",
-       "quote": "The diesel price floor has been reduced by GH¢1.15 per litre, from GH¢17.12 in the first pricing window of December to GH¢15.97. Petrol’s minimum selling price has increased by GH¢0.08, from GH¢12.36 ",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-768-ghana",
-    "title": "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse…",
-    "bullets": [
-     "La dépréciation du cedi pousse les prix du carburant et du GPL à la pompe à la hausse malgré la baisse des coûts mondiaux. [F1]",
-     "COMAC prévoit une hausse de 0,57 % des prix du carburant et de 0,85 % du GPL, et une baisse de 6,42 % du diesel durant la deuxième fenêtre de tarification de décembre. [F2]",
-     "Les prix du pétrole brut international ont augmenté de 7,44 % pour atteindre 99,74 USD le baril durant la période de revue. [F3]",
-     "L’Autorité nationale du pétrole a réduit le seuil de prix du diesel de 1,15 GH¢ par litre et augmenté les seuils du carburant et du GPL de 0,08 GH¢ et 0,18 GH¢ respectivement. [F4]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-le-prix-du-brent-a",
-    "commodity": "oil",
-    "title": "Le prix du Brent a chuté à 83,97 USD le baril.",
-    "date": "2026-12-16",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F5"
-    ],
-    "modules": [
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F5",
-     "claim": "Le prix du Brent a chuté à 83,97 USD le baril.",
-     "quote": "Brent crude oil prices continued their downward trend, declining to USD 83.97 per barrel at the time of reporting.",
-     "article_id": "Af29eb133b8",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "83.97"
-     ],
-     "evidence": [
-      {
-       "article_id": "Af29eb133b8",
-       "url": "http://www.sandiegosun.com/news/279506575/indian-indices-open-lower-amid-weak-global-cues-nifty-slips-042-sensex-down-335-points",
-       "domain": "sandiegosun.com",
-       "origin": "sandiegosun.com",
-       "quote": "Brent crude oil prices continued their downward trend, declining to USD 83.97 per barrel at the time of reporting.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-xx-le-prix-du-brent-a",
-    "title": "Le prix du Brent a chuté à 83,97 USD le baril.",
-    "bullets": [
-     "Le prix du Brent a chuté à 83,97 USD le baril. [F5]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
+   "carried_over": "2026-12-18T01:01:30+00:00"
   },
   {
    "event": {
@@ -1497,242 +1780,6 @@
     "checked_at": "2026-12-17T02:09:40.978592Z"
    },
    "carried_over": "2026-12-17T02:00:48+00:00"
-  },
-  {
-   "event": {
-    "id": "E-xx-le-prix-du-west-texas",
-    "commodity": "oil",
-    "title": "Prix du West Texas et du Brent en baisse",
-    "date": "2026-12-15",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F5",
-     "F6",
-     "F7",
-     "F8"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F5",
-     "claim": "Le prix du West Texas Intermediate a chuté de près de 2 % pour se clôturer à 76,08 $ le baril.",
-     "quote": "West Texas Intermediate slipped nearly 2% to settle just over $76 a barrel",
-     "article_id": "A73cc655d57",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "2",
-      "76"
-     ],
-     "evidence": [
-      {
-       "article_id": "A73cc655d57",
-       "url": "https://www.rigzone.com/news/wire/oil_slides_as_glut_fears_eclipse_tanker_attacks-15-dec-2026-185322-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "West Texas Intermediate slipped nearly 2% to settle just over $76 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F6",
-     "claim": "Le prix du Brent a diminué de 1,9 % pour se terminer à 83,17 $ le baril.",
-     "quote": "Brent for February slipped 1.9% to settle at $83.17 a barrel",
-     "article_id": "A73cc655d57",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "1.9",
-      "83.17"
-     ],
-     "evidence": [
-      {
-       "article_id": "A73cc655d57",
-       "url": "https://www.rigzone.com/news/wire/oil_slides_as_glut_fears_eclipse_tanker_attacks-15-dec-2026-185322-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Brent for February slipped 1.9% to settle at $83.17 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F7",
-     "claim": "Les inquiétudes concernant un surplus de pétrole en 2027 ont renforcé la pression sur les prix.",
-     "quote": "Oil remains under pressure as traders continue to price out geopolitical risk premium and price in the potential for excessive supply in 2027",
-     "article_id": "A73cc655d57",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix",
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [
-      "2027"
-     ],
-     "evidence": [
-      {
-       "article_id": "A73cc655d57",
-       "url": "https://www.rigzone.com/news/wire/oil_slides_as_glut_fears_eclipse_tanker_attacks-15-dec-2026-185322-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Oil remains under pressure as traders continue to price out geopolitical risk premium and price in the potential for excessive supply in 2027",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F8",
-     "claim": "Les tarifs des pétroliers sur la route du Golfe d’Oman vers la Chine ont atteint un creux de trois mois.",
-     "quote": "tanker rates on a major shipping route between the Gulf of Oman and China extended their slide to a three-month low",
-     "article_id": "A73cc655d57",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A73cc655d57",
-       "url": "https://www.rigzone.com/news/wire/oil_slides_as_glut_fears_eclipse_tanker_attacks-15-dec-2026-185322-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "tanker rates on a major shipping route between the Gulf of Oman and China extended their slide to a three-month low",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-xx-le-prix-du-west-texas",
-    "title": "Prix du West Texas et du Brent en baisse",
-    "bullets": [
-     "Le prix du West Texas Intermediate a chuté de près de 2 % pour se clôturer à 76,08 $ le baril. [F5]",
-     "Le prix du Brent a diminué de 1,9 % pour se terminer à 83,17 $ le baril. [F6]",
-     "Les inquiétudes concernant un surplus de pétrole en 2027 ont renforcé la pression sur les prix. [F7]",
-     "Les tarifs des pétroliers sur la route du Golfe d’Oman vers la Chine ont atteint un creux de trois mois. [F8]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-xx-le-prix-du-west-texas",
-    "flux_touche": "prix du WTI et du Brent (brut)",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Le prix du West Texas Intermediate a chuté de près de 2 % pour se clôturer à 76,08 $ le baril [F5]. Le prix du Brent a diminué de 1,9 % pour se terminer à 83,17 $ le baril [F6]. Les inquiétudes concernant un surplus de pétrole en 2027 ont renforcé la pression sur les prix [F7]. Les tarifs des pétroliers sur la route du Golfe d’Oman vers la Chine ont atteint un creux de trois mois [F8]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Le Brent est passé de 101,36 $ / b (spot 8 déc."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Les faits portent sur la clôture du jour et ne précisent aucune durée de persistance du mouvement de prix."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d'alternative pour compenser le mouvement de prix."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le canal de transmission est l'écart Brent‑WTI, qui reflète la pression sur l'offre hors États‑Unis ; l'indicateur à surveiller est l'écart Brent‑WTI spot {[D3]} ainsi que la backwardation M1‑M6 du WTI {[D7]} et du Brent {[D9]}."
-     }
-    ],
-    "impact_direction": "baissier",
-    "horizon": "court",
-    "confidence": 0.9
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 8 décembre 2026",
-     "value": 17.15,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D7",
-     "label": "WTI (NYMEX) : écart M1 − M6",
-     "value": 2.93,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    },
-    {
-     "id": "D9",
-     "label": "Brent (NYMEX, financier) : écart M1 − M6",
-     "value": 5.73,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    }
-   ],
-   "control": {
-    "event_id": "E-xx-le-prix-du-west-texas",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : Le texte affirme que « Le prix du WTI est passé de 84,21 $ / b (spot 8 déc. 2026) à 76,08 $ / b », ce qui est faux car le fait [F5] indique une clôture à 76,08 $ suite à une baisse de 2 %, ce qui implique un prix de départ d'environ 77,58 $ et non 84,21 $ (qui correspond à la donnée [D2] d'un autre jour).",
-     "corrigé : C1 rejeté : expression non autorisée",
-     "corrigé : C2 rejeté : expression non autorisée",
-     "La phrase « Le canal de transmission est l'écart Brent‑WTI, qui reflète la pression sur l'offre hors États‑Unis » est une interprétation analytique non directement soutenue par les faits [F5] à [F8], qui mentionnent un surplus global et des tarifs de transport, sans spécifier la géographie de la pression sur l'offre."
-    ],
-    "pruned": [
-     "Le prix du WTI est passé de 84,21 $ / b (spot 8 déc.",
-     "2026) à 76,08 $ / b, soit une baisse de {C1} $/b [D2].",
-     "2026) à 83,17 $ / b, soit une baisse de {C2} $/b [D1]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-16T09:48:24.523629Z"
-   },
-   "carried_over": "2026-12-16T09:40:30+00:00"
   }
  ],
  "datapoints": [
@@ -1766,7 +1813,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 8.69,
+   "value": 9.43,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1784,7 +1831,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLF27.NYM)",
-   "value": 81.26,
+   "value": 81.6,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1793,7 +1840,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 4.45,
+   "value": 4.52,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1802,7 +1849,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 89.33,
+   "value": 90.48,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1811,7 +1858,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 7.99,
+   "value": 8.78,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1819,8 +1866,8 @@
   },
   {
    "id": "D10",
-   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 17 décembre 2026",
-   "value": 34.85,
+   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 18 décembre 2026",
+   "value": 34.9,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1900,8 +1947,8 @@
   },
   {
    "id": "D19",
-   "label": "Prix moyen du Gazole en France (18 décembre 2026)",
-   "value": 1.948,
+   "label": "Prix moyen du Gazole en France (19 décembre 2026)",
+   "value": 1.941,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1910,7 +1957,7 @@
   {
    "id": "D20",
    "label": "Part des taxes dans le prix du Gazole",
-   "value": 47.8,
+   "value": 48.0,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1918,8 +1965,8 @@
   },
   {
    "id": "D21",
-   "label": "Prix moyen du SP95-E10 en France (18 décembre 2026)",
-   "value": 1.89,
+   "label": "Prix moyen du SP95-E10 en France (19 décembre 2026)",
+   "value": 1.887,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1928,7 +1975,7 @@
   {
    "id": "D22",
    "label": "Part des taxes dans le prix du SP95-E10",
-   "value": 52.1,
+   "value": 52.2,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1936,8 +1983,8 @@
   },
   {
    "id": "D23",
-   "label": "Prix moyen du SP95 en France (18 décembre 2026)",
-   "value": 1.965,
+   "label": "Prix moyen du SP95 en France (19 décembre 2026)",
+   "value": 1.963,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1954,8 +2001,8 @@
   },
   {
    "id": "D25",
-   "label": "Prix moyen du SP98 en France (18 décembre 2026)",
-   "value": 1.999,
+   "label": "Prix moyen du SP98 en France (19 décembre 2026)",
+   "value": 1.996,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1990,8 +2037,8 @@
   },
   {
    "id": "D29",
-   "label": "Position nette des money managers, WTI (NYMEX), semaine au 14 décembre 2026",
-   "value": -7675.0,
+   "label": "Position nette des money managers, WTI (NYMEX), semaine au 16 décembre 2026",
+   "value": -645.0,
    "unit": "contrats",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_label": "Commitments of Traders, calcul",
@@ -2000,7 +2047,7 @@
   {
    "id": "D30",
    "label": "Rang de cette position nette sur 3 ans (WTI (NYMEX))",
-   "value": 5.7,
+   "value": 7.0,
    "unit": "%",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_label": "Commitments of Traders, calcul",
@@ -2044,8 +2091,8 @@
   },
   {
    "id": "D35",
-   "label": "Variation du Brent premier mois (BZ=F) le 17 décembre 2026",
-   "value": 1.18,
+   "label": "Variation du Brent premier mois (BZ=F) le 18 décembre 2026",
+   "value": -1.43,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2054,7 +2101,7 @@
   {
    "id": "D36",
    "label": "Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)",
-   "value": -3.54,
+   "value": -0.65,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, régression sur 250 séances",
@@ -2063,7 +2110,7 @@
   {
    "id": "D37",
    "label": "Part de cette variation propre au pétrole",
-   "value": 4.72,
+   "value": -0.78,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -2071,8 +2118,8 @@
   },
   {
    "id": "D38",
-   "label": "Volatilité implicite du pétrole (OVX) au 17 décembre 2026",
-   "value": 40.3,
+   "label": "Volatilité implicite du pétrole (OVX) au 18 décembre 2026",
+   "value": 37.9,
    "unit": "%",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance (^OVX)",

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T01:01:29+00:00",
+ "updated": "2026-12-19T00:54:59+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-18T01:01:30+00:00",
+  "updated": "2026-12-19T00:54:59+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,32 +12,32 @@
    },
    {
     "agent": "extracteur",
-    "out": 20
+    "out": 21
    },
    {
     "agent": "verificateur",
     "confirmes": 1,
-    "source_unique": 14,
-    "rejetes": 5,
+    "source_unique": 17,
+    "rejetes": 3,
     "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 5,
+    "evenements": 6,
     "analyses": 3,
-    "breves": 2
+    "breves": 3
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Blocage maritime et déplacement du pétrolier Elmo",
+      "evenement": "Attaques sur pétroliers et exportations de pétrole continuent",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme « Le 20 juillet 2026, les États‑Unis ont réinstauré un blocus maritime des ports iraniens » alors que le fait [F20] ne mentionne aucune date, rendant cette affirmation non soutenue par les sources.",
-       "La phrase « Le détroit d’Hormuz transite environ 9,1 Mb/j de pétrole au troisième trimestre 2026, volume qui représente le principal corridor d’exportation du brut iranien [D34]. 7,46. » contient une donnée orpheline « 7,46. » qui n'est ni expliquée ni reliée au reste du texte."
+       "corrigé : Le texte affirme que « les exportateurs utilisent d’autres routes ou capacités non affectées » pour compenser le flux touché, alors que le fait [F9] indique simplement que les expéditions continuent sans réduction immédiate du volume, sans mentionner de changement de route ou de capacité alternative, ce qui constitue une interprétation non soutenue par les faits.",
+       "La phrase « Les faits ne précisent pas d’alternative pour compenser le flux touché ; les expéditions continuent toutefois, ce qui suggère que les exportateurs utilisent d’autres routes ou capacités non affectées, mais aucune donnée ne le confirme explicitement » pourrait être reformulée pour éviter de suggérer une substitution active non prouvée, en se limitant à l'absence de réduction des volumes."
       ]
      },
      {
@@ -45,17 +45,19 @@
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « atteignant 1,4 million b/d entre mars et novembre 2026, soit 260 000 b/d de plus » introduit des volumes absolus et une période précise qui ne sont pas soutenus par le fait [F13], qui ne mentionne que l'augmentation de 22 % en 2026 par rapport à 2025.",
-       "Le calcul « 1,53 fois la chute des exportations russes de moins de 170 000 b/d » est trompeur car il compare une augmentation nette (260 000 b/d) à un niveau de flux (170 000 b/d) plutôt qu'à la variation absolue des exportations russes, qui n'est pas fournie dans les faits."
+       "corrigé : Le passage « Le volume exporté par les États‑Unis (1,4 million b/d) représente {C1} fois le volume des exportations russes tombées sous 170 000 b/d [F12] » est trompeur car il compare un flux mensuel moyen (1,4 million b/d) à un seuil ponctuel (« tombées sous 170 000 b/d ») sans que les faits ne précisent que 170 000 b/d soit le volume moyen ou le volume exact de référence pour la même période, rendant le calcul de ratio inexact ou non soutenu par les données fournies.",
+       "corrigé : C1 rejeté : opérande non sourcé : 0.17",
+       "Le passage « Les exportations maritimes de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025 » reprend l'information de [F13] qui parle des « exportations de diesel » sans spécifier explicitement le canal maritime, bien que le contexte global du texte porte sur le diesel maritime, ce qui constitue une légère inférence non explicitement confirmée par le fait brut."
       ]
      },
      {
-      "evenement": "Attaques de drones et impact sur l'approvisionnement pétrolier",
+      "evenement": "Attaques et impacts sur les infrastructures de Jazan",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « Ces navires transportent du brut destiné à l’exportation, un segment clé du flux de transport du Golfe [F9] » est trompeur car le fait [F9] concerne les exportations totales du Golfe et non spécifiquement le flux de Basra, et le fait [F6] ne précise pas que les navires attaquaient du brut (ils transportaient du carburant selon le texte lui-même plus bas).",
-       "Le calcul « soit 0,51 des exportations du Golfe » est arithmétiquement correct (9,1/17,8 ≈ 0,51) mais la comparaison entre un flux trimestriel (Ormuz) et un flux mensuel (exportations totales) mériterait une nuance temporelle pour éviter de suggérer une proportion structurelle fixe."
+       "corrigé : Le texte affirme que « Ce volume représente {C1} du surplus mondial de production de 1,2 Mb/j prévu pour le quatrième trimestre 2026 [D27] », ce qui est faux car la capacité de la raffinerie (400 000 b/j) est une capacité de raffinage et non une production de brut, et le surplus [D27] est un écart entre production et consommation mondiale, rendant la comparaison sans objet et trompeuse.",
+       "corrigé : C1 rejeté : opérande non sourcé : 1.2e+06",
+       "Le passage « L'attaque a été signalée le vendredi, mais les faits ne précisent pas la durée de l'interruption [F15] » mentionne le jour « vendredi » qui n'apparaît dans aucun des faits fournis [F14-F17], il s'agit donc d'une information non sourcée dans le contexte fourni."
       ]
      }
     ]
@@ -66,39 +68,27 @@
    }
   ],
   "llm_calls": {
-   "groq": 22
+   "groq": 21
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F7",
+    "id": "F4",
+    "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
+    "claim": "L’Autorité nationale du pétrole a abaissé le seuil de prix du diesel et augmenté les seuils du carburant et du GPL.",
+    "reason": "citation introuvable dans la source (score 79)"
+   },
+   {
+    "id": "F6",
     "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-    "claim": "Le prix du Brent a atteint près de 88 USD le 17 décembre 2026.",
-    "reason": "chiffres absents de la citation : [17.0, 2026.0]"
+    "claim": "Les prix du pétrole brut ont augmenté, Brent se rapprochant de 88 USD le 17 décembre 2026.",
+    "reason": "chiffres absents de la citation : [88.0, 2026.0]"
    },
    {
-    "id": "F14",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
-    "claim": "Le prix du Brent a chuté de 13,29 % en une séance le 8 avril après l’annonce d’un cessez‑l’armes de deux semaines par le président Trump.",
-    "reason": "chiffres absents de la citation : [8.0]"
-   },
-   {
-    "id": "F15",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
-    "claim": "Le Brent physique a franchi un record de 144,42 USD le 7 avril, dépassant de plus de 25 USD le contrat à terme du même mois.",
-    "reason": "chiffres absents de la citation : [25.0]"
-   },
-   {
-    "id": "F16",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
-    "claim": "Le détroit du Hormuz a été déclaré « complètement ouvert » par le ministre iranien des Affaires étrangères le 17 avril, mais les données de Kpler indiquaient qu’il restait effectivement fermé.",
-    "reason": "chiffres absents de la citation : [17.0]"
-   },
-   {
-    "id": "F17",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
-    "claim": "Les stocks de pétrole brut aux États-Unis ont augmenté de près du double de ce que les analystes prévoyaient le 11 décembre, contribuant à la baisse du Brent.",
-    "reason": "chiffres absents de la citation : [11.0]"
+    "id": "F21",
+    "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
+    "claim": "Le brut américain est moins adapté aux besoins des raffineries chinoises et coûterait 5 à 6 dollars de plus par baril que le Murban d’Abu Dhabi.",
+    "reason": "chiffres absents de la citation : [5.0, 6.0]"
    }
   ]
  }
