@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19T00:54:59+00:00",
+ "updated": "2026-12-22T02:54:59+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-19T00:54:59+00:00",
+  "updated": "2026-12-22T02:54:59+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,83 +12,73 @@
    },
    {
     "agent": "extracteur",
-    "out": 21
+    "out": 32
    },
    {
     "agent": "verificateur",
-    "confirmes": 1,
-    "source_unique": 17,
-    "rejetes": 3,
+    "confirmes": 4,
+    "source_unique": 26,
+    "rejetes": 2,
     "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 6,
+    "evenements": 7,
     "analyses": 3,
-    "breves": 3
+    "breves": 4
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Attaques sur pétroliers et exportations de pétrole continuent",
+      "evenement": "Trafic et attaques dans le détroit du Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « les exportateurs utilisent d’autres routes ou capacités non affectées » pour compenser le flux touché, alors que le fait [F9] indique simplement que les expéditions continuent sans réduction immédiate du volume, sans mentionner de changement de route ou de capacité alternative, ce qui constitue une interprétation non soutenue par les faits.",
-       "La phrase « Les faits ne précisent pas d’alternative pour compenser le flux touché ; les expéditions continuent toutefois, ce qui suggère que les exportateurs utilisent d’autres routes ou capacités non affectées, mais aucune donnée ne le confirme explicitement » pourrait être reformulée pour éviter de suggérer une substitution active non prouvée, en se limitant à l'absence de réduction des volumes."
+       "corrigé : Le texte affirme que « les attaques ont eu lieu au cours du week-end », affirmation non soutenue par les faits [F13], [F14], [F25], [F26] ou [F27] qui ne précisent pas la date exacte des incidents, seulement la période de référence (72 dernières heures, depuis le 1er décembre).",
+       "Le passage « indiquant que la perturbation dure au moins trois jours » est une interprétation logique de la durée de la facilitation des traversées [F14], mais les faits ne confirment pas explicitement la durée de la perturbation elle-même, seulement la réponse opérationnelle."
       ]
      },
      {
-      "evenement": "Flux de diesel maritime et exportations américaines 2026",
+      "evenement": "Attaques maritimes et incidents pétroliers en Méditerranée",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « Le volume exporté par les États‑Unis (1,4 million b/d) représente {C1} fois le volume des exportations russes tombées sous 170 000 b/d [F12] » est trompeur car il compare un flux mensuel moyen (1,4 million b/d) à un seuil ponctuel (« tombées sous 170 000 b/d ») sans que les faits ne précisent que 170 000 b/d soit le volume moyen ou le volume exact de référence pour la même période, rendant le calcul de ratio inexact ou non soutenu par les données fournies.",
-       "corrigé : C1 rejeté : opérande non sourcé : 0.17",
-       "Le passage « Les exportations maritimes de diesel des États‑Unis ont augmenté de 22 % en 2026 par rapport à 2025 » reprend l'information de [F13] qui parle des « exportations de diesel » sans spécifier explicitement le canal maritime, bien que le contexte global du texte porte sur le diesel maritime, ce qui constitue une légère inférence non explicitement confirmée par le fait brut."
+       "corrigé : Le texte affirme que « L’incident concerne un seul navire », alors que les faits [F21] et [F22] décrivent l'endommagement de deux pétroliers distincts (SHT2/OPHELIA1 et un autre au sud d'Al Faw), ce qui rend l'affirmation fausse.",
+       "La phrase « Les faits ne précisent pas d’alternative » est une méta-observation sur les sources plutôt qu'une analyse de marché, mais elle est factuellement correcte au regard des faits fournis."
       ]
      },
      {
-      "evenement": "Attaques et impacts sur les infrastructures de Jazan",
+      "evenement": "Diminution de la production quotidienne de pétrole russe",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « Ce volume représente {C1} du surplus mondial de production de 1,2 Mb/j prévu pour le quatrième trimestre 2026 [D27] », ce qui est faux car la capacité de la raffinerie (400 000 b/j) est une capacité de raffinage et non une production de brut, et le surplus [D27] est un écart entre production et consommation mondiale, rendant la comparaison sans objet et trompeuse.",
-       "corrigé : C1 rejeté : opérande non sourcé : 1.2e+06",
-       "Le passage « L'attaque a été signalée le vendredi, mais les faits ne précisent pas la durée de l'interruption [F15] » mentionne le jour « vendredi » qui n'apparaît dans aucun des faits fournis [F14-F17], il s'agit donc d'une information non sourcée dans le contexte fourni."
+       "corrigé : Le passage « offrant une capacité de substitution supplémentaire » attribue à la SPR une fonction de substitution qui n'est pas soutenue par les faits ni les données, la SPR étant une réserve stratégique et non une source de production alternative au flux touché.",
+       "corrigé : substitution invalide : « La réserve stratégique américaine (SPR) détient 263,1 Mb, offrant une capacité de substitution supplémentaire [D15]. » : La SPR n'est pas une alternative au flux touché (production de brut russe) mais une réserve de sécurité, et les faits ne la présentent pas comme une source de substitution.",
+       "corrigé : C1 rejeté : opérande non sourcé : 0.9",
+       "corrigé : C2 rejeté : opérande non sourcé : 0.9"
       ]
      }
     ]
-   },
-   {
-    "agent": "publication",
-    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 21
+   "groq": 23
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F4",
-    "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
-    "claim": "L’Autorité nationale du pétrole a abaissé le seuil de prix du diesel et augmenté les seuils du carburant et du GPL.",
-    "reason": "citation introuvable dans la source (score 79)"
+    "id": "F5",
+    "url": "https://www.rigzone.com/news/wire/refinery_attacks_push_russia_oil_output_to_23_year_low-21-dec-2026-185364-article/?rss=true",
+    "claim": "La production de pétrole brut russe a atteint son niveau le plus bas en 23 ans, en raison des attaques ukrainiennes sur ses raffineries.",
+    "reason": "chiffres absents de la citation : [23.0]"
    },
    {
-    "id": "F6",
-    "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-    "claim": "Les prix du pétrole brut ont augmenté, Brent se rapprochant de 88 USD le 17 décembre 2026.",
-    "reason": "chiffres absents de la citation : [88.0, 2026.0]"
-   },
-   {
-    "id": "F21",
-    "url": "https://www.rigzone.com/news/wire/wright_says_china_oil_deal_would_only_involve_private_business-18-dec-2026-185354-article/?rss=true",
-    "claim": "Le brut américain est moins adapté aux besoins des raffineries chinoises et coûterait 5 à 6 dollars de plus par baril que le Murban d’Abu Dhabi.",
-    "reason": "chiffres absents de la citation : [5.0, 6.0]"
+    "id": "F31",
+    "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Wins-Brazils-First-Bacalhau-Cargo-Since-Shutdown.html",
+    "claim": "Equinor a réduit ses prévisions de croissance de production pour 2026 à environ 3 % au lieu de 4 %.",
+    "reason": "citation introuvable dans la source (score 93)"
    }
   ]
  }
