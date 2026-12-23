@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22T02:54:59+00:00",
+ "updated": "2026-12-23T01:46:08+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-22T02:54:59+00:00",
+  "updated": "2026-12-23T01:46:08+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,55 +12,57 @@
    },
    {
     "agent": "extracteur",
-    "out": 32
+    "out": 20
    },
    {
     "agent": "verificateur",
-    "confirmes": 4,
-    "source_unique": 26,
-    "rejetes": 2,
-    "doublons_fusionnes": 0
+    "confirmes": 1,
+    "source_unique": 17,
+    "rejetes": 1,
+    "doublons_fusionnes": 1
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 7,
+    "evenements": 5,
     "analyses": 3,
-    "breves": 4
+    "breves": 2
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Trafic et attaques dans le détroit du Hormuz",
+      "evenement": "Attaques de projectiles près du détroit d'Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « les attaques ont eu lieu au cours du week-end », affirmation non soutenue par les faits [F13], [F14], [F25], [F26] ou [F27] qui ne précisent pas la date exacte des incidents, seulement la période de référence (72 dernières heures, depuis le 1er décembre).",
-       "Le passage « indiquant que la perturbation dure au moins trois jours » est une interprétation logique de la durée de la facilitation des traversées [F14], mais les faits ne confirment pas explicitement la durée de la perturbation elle-même, seulement la réponse opérationnelle."
+       "corrigé : Le texte affirme que les deux navires touchés transportaient « au total 33 marins indiens », chiffre qui n'apparaît dans aucun des faits cités [F8] ni [F9], qui indiquent seulement que les équipages indiens étaient en sécurité sans préciser le nombre.",
+       "Le fait [F17] concernant l'importation de pétrole russe par l'Iran via le Caucase est présenté sans lien explicite avec les incidents d'Hormuz, ce qui pourrait induire en erreur sur la causalité ou la pertinence immédiate pour le flux touché."
       ]
      },
      {
-      "evenement": "Attaques maritimes et incidents pétroliers en Méditerranée",
+      "evenement": "Prix du Brent et impact sur ConocoPhillips",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « L’incident concerne un seul navire », alors que les faits [F21] et [F22] décrivent l'endommagement de deux pétroliers distincts (SHT2/OPHELIA1 et un autre au sud d'Al Faw), ce qui rend l'affirmation fausse.",
-       "La phrase « Les faits ne précisent pas d’alternative » est une méta-observation sur les sources plutôt qu'une analyse de marché, mais elle est factuellement correcte au regard des faits fournis."
+       "corrigé : Le passage « L’écart entre le prix annoncé et le Brent futur premier mois est de 0,44 $/b, comparé au Brent spot de 83,33 $/b [D8] » est trompeur car il associe la donnée [D8] (qui ne contient que le prix du Brent financier à 93,46 $/b) à un « Brent spot de 83,33 $/b » qui n'apparaît dans aucun fait ni donnée fournie, créant une référence à une valeur inexistante dans le contexte.",
+       "Le passage « ConocoPhillips a gagné 2,2 % suite à la hausse du prix du Brent, selon reflector.com. [F3] » présente un fait en source unique avec une attribution explicite, ce qui est correct, mais la formulation « suite à » pourrait être nuancée par « en réaction à » pour éviter une causalité stricte non prouvée par les faits."
       ]
      },
      {
-      "evenement": "Diminution de la production quotidienne de pétrole russe",
+      "evenement": "Union européenne impose sanctions maritimes",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « offrant une capacité de substitution supplémentaire » attribue à la SPR une fonction de substitution qui n'est pas soutenue par les faits ni les données, la SPR étant une réserve stratégique et non une source de production alternative au flux touché.",
-       "corrigé : substitution invalide : « La réserve stratégique américaine (SPR) détient 263,1 Mb, offrant une capacité de substitution supplémentaire [D15]. » : La SPR n'est pas une alternative au flux touché (production de brut russe) mais une réserve de sécurité, et les faits ne la présentent pas comme une source de substitution.",
-       "corrigé : C1 rejeté : opérande non sourcé : 0.9",
-       "corrigé : C2 rejeté : opérande non sourcé : 0.9"
+       "corrigé : Le texte affirme que « le paquet de sanctions a ajouté 74 navires à la liste noire de la flotte fantôme, portant le total à 735 navires désignés individuellement [F20] », or le fait [F20] ne mentionne que l'ajout de 74 navires et ne fournit aucune information sur le total cumulé de 735 navires, ce qui constitue une affirmation non soutenue par les faits vérifiés.",
+       "Le passage « Les restrictions entreront en vigueur le 19 mars 2027 et aucune date de fin n’est annoncée [F18] » cite une date précise qui n'apparaît dans aucun des faits [F18], [F19] ou [F20] fournis, ce qui rend la référence factuelle inexacte même si le contenu général est cohérent."
       ]
      }
     ]
+   },
+   {
+    "agent": "publication",
+    "analyses_conservees": 1
    }
   ],
   "llm_calls": {
@@ -70,15 +72,9 @@
   "rejected": [
    {
     "id": "F5",
-    "url": "https://www.rigzone.com/news/wire/refinery_attacks_push_russia_oil_output_to_23_year_low-21-dec-2026-185364-article/?rss=true",
-    "claim": "La production de pétrole brut russe a atteint son niveau le plus bas en 23 ans, en raison des attaques ukrainiennes sur ses raffineries.",
-    "reason": "chiffres absents de la citation : [23.0]"
-   },
-   {
-    "id": "F31",
-    "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Wins-Brazils-First-Bacalhau-Cargo-Since-Shutdown.html",
-    "claim": "Equinor a réduit ses prévisions de croissance de production pour 2026 à environ 3 % au lieu de 4 %.",
-    "reason": "citation introuvable dans la source (score 93)"
+    "url": "https://www.freepressjournal.in/world/3-tankers-carrying-indian-seafarers-hit-by-projectiles-in-gulf-waters-india-closely-monitors-situation-amid-maritime-security-concerns",
+    "claim": "Un pétrolier lourd de San Marin, MT CHANG AN, a été frappé par un projectile à Basrah, en Irak, le 21 décembre.",
+    "reason": "chiffres absents de la citation : [21.0]"
    }
   ]
  }
