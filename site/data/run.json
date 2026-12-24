@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-23T01:46:08+00:00",
+ "updated": "2026-12-24T01:55:27+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-23T01:46:08+00:00",
+  "updated": "2026-12-24T01:55:27+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,69 +12,93 @@
    },
    {
     "agent": "extracteur",
-    "out": 20
+    "out": 22
    },
    {
     "agent": "verificateur",
     "confirmes": 1,
-    "source_unique": 17,
-    "rejetes": 1,
-    "doublons_fusionnes": 1
+    "source_unique": 16,
+    "rejetes": 5,
+    "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 5,
+    "evenements": 6,
     "analyses": 3,
-    "breves": 2
+    "breves": 3
    },
    {
     "agent": "controleur",
-    "analyses_validees": 3,
+    "analyses_validees": 2,
     "detail": [
      {
-      "evenement": "Attaques de projectiles près du détroit d'Hormuz",
+      "evenement": "Attaques LNG réduisent exportations Golfe Persique",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que les deux navires touchés transportaient « au total 33 marins indiens », chiffre qui n'apparaît dans aucun des faits cités [F8] ni [F9], qui indiquent seulement que les équipages indiens étaient en sécurité sans préciser le nombre.",
-       "Le fait [F17] concernant l'importation de pétrole russe par l'Iran via le Caucase est présenté sans lien explicite avec les incidents d'Hormuz, ce qui pourrait induire en erreur sur la causalité ou la pertinence immédiate pour le flux touché."
+       "corrigé : L'affirmation « Le risque d’interruption du transport LNG crée une prime haussière sur le brut, observable via l’écart Brent − WTI spot [D3] et la backwardation Brent M1−M6 [D9] » est fausse car les faits [F15-F18] concernent exclusivement le marché du gaz naturel liquéfié (LNG) et aucun élément ne soutient un lien de causalité direct entre les contraintes de transport de LNG et les spreads pétroliers (Brent-WTI ou structure Brent).",
+       "La phrase « Les faits ne précisent pas d’alternative au flux d’exportation de LNG du Golfe Persique » est une méta-observation sur l'absence de données plutôt qu'une analyse de marché, mais elle est factuellement correcte au regard des faits fournis."
       ]
      },
      {
-      "evenement": "Prix du Brent et impact sur ConocoPhillips",
+      "evenement": "Chute des contrats à terme sur pétrole brut",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « L’écart entre le prix annoncé et le Brent futur premier mois est de 0,44 $/b, comparé au Brent spot de 83,33 $/b [D8] » est trompeur car il associe la donnée [D8] (qui ne contient que le prix du Brent financier à 93,46 $/b) à un « Brent spot de 83,33 $/b » qui n'apparaît dans aucun fait ni donnée fournie, créant une référence à une valeur inexistante dans le contexte.",
-       "Le passage « ConocoPhillips a gagné 2,2 % suite à la hausse du prix du Brent, selon reflector.com. [F3] » présente un fait en source unique avec une attribution explicite, ce qui est correct, mais la formulation « suite à » pourrait être nuancée par « en réaction à » pour éviter une causalité stricte non prouvée par les faits."
+       "Le passage « La baisse de stocks représente 0,5% des stocks commerciaux de brut aux États‑Unis [F4][D11] » est une interprétation quantitative non explicitement fournie par les faits, bien que le calcul (2,1/423,3 ≈ 0,5%) soit correct."
       ]
      },
      {
-      "evenement": "Union européenne impose sanctions maritimes",
-      "valide": true,
-      "erreurs": [],
+      "evenement": "Incendies de pétroliers dans le détroit du Hormuz",
+      "valide": false,
+      "erreurs": [
+       "Le passage « Deux pétroliers ont pris feu après avoir heurté des mines marines dans le détroit du Hormuz, et quatre pétroliers ont pris feu dans le même détroit, tous deux engagés dans un transfert de pétrole illégal entre navires (STS) [F7][F8][F9] » est trompeur car il associe l'incident des mines [F7] et celui des quatre pétroliers [F8] à l'activité STS [F9], alors que les faits ne précisent pas que les navires de [F7] étaient engagés dans un STS, créant une confusion sur la nature des incidents."
+      ],
       "remarques": [
-       "corrigé : Le texte affirme que « le paquet de sanctions a ajouté 74 navires à la liste noire de la flotte fantôme, portant le total à 735 navires désignés individuellement [F20] », or le fait [F20] ne mentionne que l'ajout de 74 navires et ne fournit aucune information sur le total cumulé de 735 navires, ce qui constitue une affirmation non soutenue par les faits vérifiés.",
-       "Le passage « Les restrictions entreront en vigueur le 19 mars 2027 et aucune date de fin n’est annoncée [F18] » cite une date précise qui n'apparaît dans aucun des faits [F18], [F19] ou [F20] fournis, ce qui rend la référence factuelle inexacte même si le contenu général est cohérent."
+       "Le calcul « soit environ 3,65 fois les importations nettes de brut des États‑Unis » est une comparaison de volumes sans lien direct avec la capacité de substitution ou l'impact sur le marché américain, ce qui pourrait induire en erreur sur la pertinence de cette métrique pour l'analyse du risque Hormuz."
       ]
      }
     ]
    },
    {
     "agent": "publication",
-    "analyses_conservees": 1
+    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 23
+   "groq": 26
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F5",
-    "url": "https://www.freepressjournal.in/world/3-tankers-carrying-indian-seafarers-hit-by-projectiles-in-gulf-waters-india-closely-monitors-situation-amid-maritime-security-concerns",
-    "claim": "Un pétrolier lourd de San Marin, MT CHANG AN, a été frappé par un projectile à Basrah, en Irak, le 21 décembre.",
-    "reason": "chiffres absents de la citation : [21.0]"
+    "id": "F10",
+    "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
+    "claim": "L'IRGC avertit que les navires utilisant des routes non autorisées dans le détroit feront face à une réponse décisive.",
+    "reason": "citation introuvable dans la source (score 73)"
+   },
+   {
+    "id": "F19",
+    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+    "claim": "Le trafic commercial à travers le détroit du Golfe d’Hormuz, qui représente environ 37 % du commerce mondial de pétrole brut, a pratiquement disparu après le début des hostilités le 28 février 2026.",
+    "reason": "chiffres absents de la citation : [2026.0]"
+   },
+   {
+    "id": "F20",
+    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+    "claim": "Entre le 1er et le 10 décembre 2026, 4 500 navires commerciaux ont traversé le détroit d’Hormuz sous protection américaine, transportant plus de deux milliards de barils de pétrole.",
+    "reason": "chiffres absents de la citation : [1.0, 2026.0]"
+   },
+   {
+    "id": "F21",
+    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+    "claim": "Le 20 décembre 2026, le Centre d’information maritime conjointe a enregistré 233 incidents de navires confirmés depuis le 1er mars, avec sept attaques supplémentaires les deux jours suivants.",
+    "reason": "chiffres absents de la citation : [2026.0]"
+   },
+   {
+    "id": "F22",
+    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+    "claim": "En décembre 2026, la liste noire des flottes ombres de l’UE comprenait 735 navires, après l’introduction de nouvelles restrictions par Bruxelles.",
+    "reason": "chiffres absents de la citation : [2026.0]"
    }
   ]
  }
