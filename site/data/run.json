@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24T01:55:27+00:00",
+ "updated": "2026-12-25T01:50:28+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-24T01:55:27+00:00",
+  "updated": "2026-12-25T01:50:28+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,50 +12,49 @@
    },
    {
     "agent": "extracteur",
-    "out": 22
+    "out": 28
    },
    {
     "agent": "verificateur",
-    "confirmes": 1,
+    "confirmes": 6,
     "source_unique": 16,
-    "rejetes": 5,
+    "rejetes": 6,
     "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 6,
+    "evenements": 3,
     "analyses": 3,
-    "breves": 3
+    "breves": 0
    },
    {
     "agent": "controleur",
-    "analyses_validees": 2,
+    "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Attaques LNG réduisent exportations Golfe Persique",
+      "evenement": "Flux pétroliers et attaques dans le détroit d'Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « Le risque d’interruption du transport LNG crée une prime haussière sur le brut, observable via l’écart Brent − WTI spot [D3] et la backwardation Brent M1−M6 [D9] » est fausse car les faits [F15-F18] concernent exclusivement le marché du gaz naturel liquéfié (LNG) et aucun élément ne soutient un lien de causalité direct entre les contraintes de transport de LNG et les spreads pétroliers (Brent-WTI ou structure Brent).",
-       "La phrase « Les faits ne précisent pas d’alternative au flux d’exportation de LNG du Golfe Persique » est une méta-observation sur l'absence de données plutôt qu'une analyse de marché, mais elle est factuellement correcte au regard des faits fournis."
+       "corrigé : L'affirmation « cela représente 0,64 de la production quotidienne de brut des États‑Unis » est fausse, car le rapport entre le transit d'Hormuz (9,1 Mb/j) et la production américaine (14,19 Mb/j) est d'environ 0,64, mais le texte compare implicitement des flux de transit à une production nationale sans que les faits [Fx] ou les données [Dx] ne soutiennent cette équivalence de volume comme une mesure de capacité de substitution directe, et surtout, le calcul 9.1/14.19 = 0.641 est correct mathématiquement, mais l'interprétation « représente 0,64 de la production » est trompeuse car le transit d'Hormuz n'est pas une composante de la production américaine, c'est une erreur de raisonnement de marché (confusion entre flux de transit et production domestique).",
+       "La phrase « Les stocks commerciaux de brut aux États‑Unis, 423,3 Mb, offrent une capacité de compensation en cas de réduction du transit via Hormuz » est une interprétation analytique non directement soutenue par les faits [Fx] qui ne mentionnent pas de lien causal entre les stocks US et le transit d'Hormuz, mais elle relève d'une nuance utile plutôt que d'une erreur factuelle."
       ]
      },
      {
-      "evenement": "Chute des contrats à terme sur pétrole brut",
+      "evenement": "Attaques Houthis réactivent risque transport Golfe",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « La baisse de stocks représente 0,5% des stocks commerciaux de brut aux États‑Unis [F4][D11] » est une interprétation quantitative non explicitement fournie par les faits, bien que le calcul (2,1/423,3 ≈ 0,5%) soit correct."
+       "Le passage « offrant une capacité de compensation du flux touché » est une interprétation analytique qui ne découle pas directement des faits [F1] ni des données [D11] et [D15], qui ne mentionnent aucune action de libération de stocks ou de compensation."
       ]
      },
      {
-      "evenement": "Incendies de pétroliers dans le détroit du Hormuz",
-      "valide": false,
-      "erreurs": [
-       "Le passage « Deux pétroliers ont pris feu après avoir heurté des mines marines dans le détroit du Hormuz, et quatre pétroliers ont pris feu dans le même détroit, tous deux engagés dans un transfert de pétrole illégal entre navires (STS) [F7][F8][F9] » est trompeur car il associe l'incident des mines [F7] et celui des quatre pétroliers [F8] à l'activité STS [F9], alors que les faits ne précisent pas que les navires de [F7] étaient engagés dans un STS, créant une confusion sur la nature des incidents."
-      ],
+      "evenement": "KMG signe accord consortium exploration Caspien",
+      "valide": true,
+      "erreurs": [],
       "remarques": [
-       "Le calcul « soit environ 3,65 fois les importations nettes de brut des États‑Unis » est une comparaison de volumes sans lien direct avec la capacité de substitution ou l'impact sur le marché américain, ce qui pourrait induire en erreur sur la pertinence de cette métrique pour l'analyse du risque Hormuz."
+       "corrigé : Le passage « Le programme prévoit 60 000 km de relevés sismiques, soit 50 du total des parts du consortium [F18][F19] » est factuellement faux et incohérent, car il associe une distance (km) à une part de capital (50 %), ce que les faits [F18] et [F19] ne soutiennent pas.",
+       "Le texte contient une répétition quasi intégrale des trois premiers paragraphes (faits [F17], [F18], [F19]) avant de les reformuler, ce qui alourdit inutilement la lecture."
       ]
      }
     ]
@@ -66,39 +65,45 @@
    }
   ],
   "llm_calls": {
-   "groq": 26
+   "groq": 30
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F10",
-    "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
-    "claim": "L'IRGC avertit que les navires utilisant des routes non autorisées dans le détroit feront face à une réponse décisive.",
-    "reason": "citation introuvable dans la source (score 73)"
+    "id": "F2",
+    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
+    "claim": "Les déclarations de Donald Trump indiquant qu’aux États-Unis n’y a pas de plan immédiat d’action militaire contre l’Iran ont fait chuter les prix du pétrole brut de plus de 3 % en un jour.",
+    "reason": "chiffres absents de la citation : [3.0]"
    },
    {
-    "id": "F19",
-    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
-    "claim": "Le trafic commercial à travers le détroit du Golfe d’Hormuz, qui représente environ 37 % du commerce mondial de pétrole brut, a pratiquement disparu après le début des hostilités le 28 février 2026.",
-    "reason": "chiffres absents de la citation : [2026.0]"
+    "id": "F3",
+    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
+    "claim": "Les stocks de pétrole brut aux États-Unis ont augmenté de 828 000 barils, contre une baisse attendue de 764 000 barils, ajoutant une pression de vente sur les prix.",
+    "reason": "chiffres absents de la citation : [764000.0]"
+   },
+   {
+    "id": "F4",
+    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
+    "claim": "Les prix du WTI ont rebondi de plus de 3 % après les attaques, atteignant 81,42 $ le baril, avant de redescendre après les commentaires de Trump.",
+    "reason": "chiffres absents de la citation : [81.42]"
    },
    {
     "id": "F20",
-    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
-    "claim": "Entre le 1er et le 10 décembre 2026, 4 500 navires commerciaux ont traversé le détroit d’Hormuz sous protection américaine, transportant plus de deux milliards de barils de pétrole.",
-    "reason": "chiffres absents de la citation : [1.0, 2026.0]"
-   },
-   {
-    "id": "F21",
-    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
-    "claim": "Le 20 décembre 2026, le Centre d’information maritime conjointe a enregistré 233 incidents de navires confirmés depuis le 1er mars, avec sept attaques supplémentaires les deux jours suivants.",
+    "url": "https://www.rigzone.com/news/kmg_brings_chevron_shell_china_oil_majors_to_probe_precaspian_potential-24-dec-2026-185398-article/?rss=true",
+    "claim": "Les investissements dans la recherche et l'exploration ont augmenté de 42 % au premier trimestre 2026, atteignant 113,5 milliards de tenge.",
     "reason": "chiffres absents de la citation : [2026.0]"
    },
    {
-    "id": "F22",
-    "url": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
-    "claim": "En décembre 2026, la liste noire des flottes ombres de l’UE comprenait 735 navires, après l’introduction de nouvelles restrictions par Bruxelles.",
-    "reason": "chiffres absents de la citation : [2026.0]"
+    "id": "F26",
+    "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
+    "claim": "Les stocks de gaz naturel en Europe seront à moins de 20 % d'ici le printemps 2027.",
+    "reason": "chiffres absents de la citation : [2027.0]"
+   },
+   {
+    "id": "F28",
+    "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
+    "claim": "La production mondiale de GNL devrait augmenter d’environ 66 millions de tonnes en 2027.",
+    "reason": "chiffres absents de la citation : [2027.0]"
    }
   ]
  }

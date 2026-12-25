@@ -1,39 +1,451 @@
 {
- "updated": "2026-12-24T01:55:27+00:00",
+ "updated": "2026-12-25T01:50:28+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-634-persian-gulf",
+    "id": "E-364-hormuz",
     "commodity": "oil",
-    "title": "Attaques LNG réduisent exportations Golfe Persique",
-    "date": "2026-12-23",
+    "title": "Flux pétroliers et attaques dans le détroit d'Hormuz",
+    "date": "2026-12-24",
     "site_id": null,
-    "country_iso": "634",
+    "country_iso": "364",
     "lat": null,
     "lon": null,
     "fact_ids": [
+     "F5",
+     "F6",
+     "F7",
+     "F8",
+     "F9",
+     "F10",
+     "F11",
+     "F12",
+     "F13",
+     "F14",
      "F15",
      "F16",
-     "F17",
-     "F18"
+     "F21",
+     "F22",
+     "F23",
+     "F24",
+     "F25",
+     "F27"
     ],
     "modules": [
      "flux",
      "geopolitique",
-     "offre"
+     "offre",
+     "prix",
+     "raffinage",
+     "stocks"
     ],
     "status": "confirme"
    },
    "facts": [
     {
-     "id": "F15",
-     "claim": "Des attaques sur des pétroliers LNG dans le Golfe Persique réduisent la capacité d’exportation.",
-     "quote": "Two LNG tankers were attacked on Tuesday, bringing the number of vessels struck this month to at least five.",
-     "article_id": "Aeebb00c84e",
+     "id": "F5",
+     "claim": "Les flux de pétrole à travers le détroit d'Hormuz restent constants malgré les attaques iraniennes.",
+     "quote": "Oil wavered, with Iran's ongoing attacks on merchant shipping doing little to derail the flow of crude through the Strait of Hormuz.",
+     "article_id": "Afa1d63ed1a",
      "entities": [
-      "Middle East",
-      "Persian Gulf"
+      "Iran",
+      "Strait of Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Oil wavered, with Iran's ongoing attacks on merchant shipping doing little to derail the flow of crude through the Strait of Hormuz.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A871e9abedb",
+       "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "While crude oil flows through the Strait of Hormuz have recovered since September to nearly pre-war levels",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F6",
+     "claim": "Les contrats à terme West Texas Intermediate se négocient juste au-dessus de 80 dollars le baril.",
+     "quote": "West Texas Intermediate futures traded just above $80 a barrel ahead of the Christmas break, having dropped 3.6% in the prior session.",
+     "article_id": "Afa1d63ed1a",
+     "entities": [
+      "West Texas Intermediate"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "80",
+      "3.6"
+     ],
+     "evidence": [
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "West Texas Intermediate futures traded just above $80 a barrel ahead of the Christmas break, having dropped 3.6% in the prior session.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F7",
+     "claim": "Les réserves américaines de pétrole brut ont augmenté pour la sixième fois sur sept semaines.",
+     "quote": "Weekly data from the US Energy Information Administration on Wednesday showed US crude stockpiles rose for the sixth time in seven weeks, adding another layer of insulation against supply disruptions.",
+     "article_id": "Afa1d63ed1a",
+     "entities": [
+      "US Energy Information Administration"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "stocks"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Weekly data from the US Energy Information Administration on Wednesday showed US crude stockpiles rose for the sixth time in seven weeks, adding another layer of insulation against supply disruptions.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Le ministre russe prévoit une hausse de la production de pétrole en décembre après une baisse en novembre.",
+     "quote": "Russian Deputy Prime Minister Alexander Novak said this week he expected the country's oil output to rise in December after it plummeted in November as Ukraine struck multiple refineries.",
+     "article_id": "Afa1d63ed1a",
+     "entities": [
+      "Russian Deputy Prime Minister",
+      "Ukraine"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Russian Deputy Prime Minister Alexander Novak said this week he expected the country's oil output to rise in December after it plummeted in November as Ukraine struck multiple refineries.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F9",
+     "claim": "Deux pétroliers ont été attaqués au large d'Oman, entraînant plusieurs victimes.",
+     "quote": "Two tankers were attacked off Oman, with one strike resulting in multiple casualties",
+     "article_id": "Abe761b05e6",
+     "entities": [
+      "Oman"
+     ],
+     "site_id": null,
+     "country_iso": "512",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Abe761b05e6",
+       "url": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Two tankers were attacked off Oman, with one strike resulting in multiple casualties",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Two tankers were hit Thursday near the Omani coast",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F10",
+     "claim": "Les attaques sur les navires commerciaux ont augmenté la semaine précédente.",
+     "quote": "The number of attacks on commercial vessels has increased in the past week",
+     "article_id": "Abe761b05e6",
+     "entities": [
+      "Oman"
+     ],
+     "site_id": null,
+     "country_iso": "512",
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Abe761b05e6",
+       "url": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The number of attacks on commercial vessels has increased in the past week",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Strikes on vessels are nevertheless mounting in and around Hormuz",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "Les attaques n'ont causé aucun impact environnemental.",
+     "quote": "no environmental impact",
+     "article_id": "Abe761b05e6",
+     "entities": [
+      "Oman"
+     ],
+     "site_id": null,
+     "country_iso": "512",
+     "modules": [
+      "flux"
+     ],
+     "impact": 0,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Abe761b05e6",
+       "url": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "no environmental impact",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F12",
+     "claim": "La guerre a fait monter les prix de l'énergie en restreignant le transport via les voies stratégiques du Moyen-Orient.",
+     "quote": "The war has driven up energy prices by restricting the transport of supplies through strategic waterways in the Middle East",
+     "article_id": "Abe761b05e6",
+     "entities": [
+      "Iran"
+     ],
+     "site_id": null,
+     "country_iso": "364",
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Abe761b05e6",
+       "url": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The war has driven up energy prices by restricting the transport of supplies through strategic waterways in the Middle East",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Afa1d63ed1a",
+       "url": "https://www.rigzone.com/news/wire/oil_wavers_as_hormuz_flows_hold_steady-24-dec-2026-185405-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Iran war, which triggered a supply shock that challenged producers in the region",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F13",
+     "claim": "Le prix du gaz liquéfié sur le marché asiatique a atteint plus de 30 dollars par million de BTU en octobre, reflétant les perturbations d'approvisionnement liées à la guerre.",
+     "quote": "the price of a ton of LNG in Asia surged past $30 per mmBtu for the first time since the end of 2022 amid reports about LNG carriers becoming targets of attacks in the Strait of Hormuz and the Red Sea",
+     "article_id": "A2a2e6a6556",
+     "entities": [
+      "Asia",
+      "LNG",
+      "Strait of Hormuz",
+      "Red Sea"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "30",
+      "2022"
+     ],
+     "evidence": [
+      {
+       "article_id": "A2a2e6a6556",
+       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "the price of a ton of LNG in Asia surged past $30 per mmBtu for the first time since the end of 2022 amid reports about LNG carriers becoming targets of attacks in the Strait of Hormuz and the Red Sea",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F14",
+     "claim": "Un investissement total de 320 milliards de dollars en nouvelles capacités de liquéfaction LNG est prévu d’être mis en service dans les prochaines années.",
+     "quote": "an estimated $320 billion worth of new liquefaction capacity is coming online in the next few years, according to Bloomberg",
+     "article_id": "A2a2e6a6556",
+     "entities": [
+      "LNG"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "320",
+      "3.2e+11"
+     ],
+     "evidence": [
+      {
+       "article_id": "A2a2e6a6556",
+       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "an estimated $320 billion worth of new liquefaction capacity is coming online in the next few years, according to Bloomberg",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F15",
+     "claim": "La société australienne Santos a donné son accord pour le projet de 13,85 milliards de dollars de Papua LNG en Papouasie-Nouvelle-Guinée.",
+     "quote": "Australian oil and gas major Santos and its partners gave the green light to the $13.85-billion Papua LNG project in Papua New Guinea",
+     "article_id": "A2a2e6a6556",
+     "entities": [
+      "Santos",
+      "Papua New Guinea",
+      "LNG"
+     ],
+     "site_id": null,
+     "country_iso": "598",
+     "modules": [
+      "offre",
+      "raffinage"
+     ],
+     "impact": 2,
+     "numbers": [
+      "13.85"
+     ],
+     "evidence": [
+      {
+       "article_id": "A2a2e6a6556",
+       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Australian oil and gas major Santos and its partners gave the green light to the $13.85-billion Papua LNG project in Papua New Guinea",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F16",
+     "claim": "Le Nigeria a approuvé un projet flottant de 2,5 milliards de dollars pour exporter du gaz qui serait autrement brûlé.",
+     "quote": "Nigeria approved a $2.5 billion floating LNG project to export gas that would otherwise be flared",
+     "article_id": "A2a2e6a6556",
+     "entities": [
+      "Nigeria",
+      "LNG"
+     ],
+     "site_id": null,
+     "country_iso": "566",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "2.5",
+      "2.5e+09"
+     ],
+     "evidence": [
+      {
+       "article_id": "A2a2e6a6556",
+       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Nigeria approved a $2.5 billion floating LNG project to export gas that would otherwise be flared",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F21",
+     "claim": "Des attaques sur des pétroliers LNG dans le Golfe Persique compliquent la reprise des exportations.",
+     "quote": "An increase in attacks on liquefied natural gas tankers in the Middle East is complicating efforts to restore exports from the region",
+     "article_id": "A1de1c85d6f",
+     "entities": [
+      "LNG",
+      "Middle East"
      ],
      "site_id": null,
      "country_iso": null,
@@ -45,19 +457,19 @@
      "numbers": [],
      "evidence": [
       {
-       "article_id": "Aeebb00c84e",
-       "url": "https://www.rigzone.com/news/wire/mideast_lng_export_recovery_hinges_on_aging_fleet-23-dec-2026-185384-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Two LNG tankers were attacked on Tuesday, bringing the number of vessels struck this month to at least five.",
+       "article_id": "A1de1c85d6f",
+       "url": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "An increase in attacks on liquefied natural gas tankers in the Middle East is complicating efforts to restore exports from the region",
        "match_score": 100.0
       },
       {
-       "article_id": "A2a2e6a6556",
-       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
+       "article_id": "A871e9abedb",
+       "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
        "domain": "oilprice.com",
        "origin": "oilprice",
-       "quote": "LNG carriers becoming targets of attacks in the Strait of Hormuz",
+       "quote": "threats to shipping intensify with attacks on LNG tankers",
        "match_score": 100.0
       }
      ],
@@ -65,12 +477,13 @@
      "reject_reason": null
     },
     {
-     "id": "F16",
-     "claim": "La flotte de LNG utilisée pour les exportations est majoritairement vieillissante, avec un âge moyen d’environ 19 ans.",
-     "quote": "The tankers currently involved in the Hormuz trade average about 19 years old, according to an analysis of data from Bloomberg and Kpler.",
-     "article_id": "Aeebb00c84e",
+     "id": "F22",
+     "claim": "La flotte de LNG utilisée pour les exportations du Golfe Persique a un âge moyen d’environ 19 ans.",
+     "quote": "The tankers currently involved in the Hormuz trade average about 19 years old",
+     "article_id": "A1de1c85d6f",
      "entities": [
-      "LNG carriers"
+      "LNG",
+      "Hormuz"
      ],
      "site_id": null,
      "country_iso": null,
@@ -83,11 +496,11 @@
      ],
      "evidence": [
       {
-       "article_id": "Aeebb00c84e",
-       "url": "https://www.rigzone.com/news/wire/mideast_lng_export_recovery_hinges_on_aging_fleet-23-dec-2026-185384-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "The tankers currently involved in the Hormuz trade average about 19 years old, according to an analysis of data from Bloomberg and Kpler.",
+       "article_id": "A1de1c85d6f",
+       "url": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The tankers currently involved in the Hormuz trade average about 19 years old",
        "match_score": 100.0
       }
      ],
@@ -95,13 +508,13 @@
      "reject_reason": null
     },
     {
-     "id": "F17",
-     "claim": "Il faudrait environ 90 navires LNG pour ramener les exportations du Golfe Persique aux niveaux pré-guerre.",
-     "quote": "About 90 ships would be needed to restore Persian Gulf LNG exports to pre-war levels, according to an analysis by Bloomberg News, assuming an average round-trip journey of 27 days.",
-     "article_id": "Aeebb00c84e",
+     "id": "F23",
+     "claim": "Il faudrait environ 90 navires LNG pour ramener les exportations du Golfe Persique à leurs niveaux pré-guerre.",
+     "quote": "About 90 ships would be needed to restore Persian Gulf LNG exports to pre-war levels",
+     "article_id": "A1de1c85d6f",
      "entities": [
-      "Persian Gulf",
-      "LNG"
+      "LNG",
+      "Persian Gulf"
      ],
      "site_id": null,
      "country_iso": null,
@@ -111,16 +524,15 @@
      ],
      "impact": 2,
      "numbers": [
-      "90",
-      "27"
+      "90"
      ],
      "evidence": [
       {
-       "article_id": "Aeebb00c84e",
-       "url": "https://www.rigzone.com/news/wire/mideast_lng_export_recovery_hinges_on_aging_fleet-23-dec-2026-185384-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "About 90 ships would be needed to restore Persian Gulf LNG exports to pre-war levels, according to an analysis by Bloomberg News, assuming an average round-trip journey of 27 days.",
+       "article_id": "A1de1c85d6f",
+       "url": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "About 90 ships would be needed to restore Persian Gulf LNG exports to pre-war levels",
        "match_score": 100.0
       }
      ],
@@ -128,13 +540,82 @@
      "reject_reason": null
     },
     {
-     "id": "F18",
-     "claim": "Les contraintes de transport LNG limitent la traduction de la reprise de la production en approvisionnement international.",
-     "quote": "Even if liquefaction activity continues to improve, shipping constraints could prevent that recovery from translating into additional supply reaching international markets.",
-     "article_id": "Aeebb00c84e",
+     "id": "F24",
+     "claim": "Les réparations de navires LNG prennent en moyenne plus de 100 jours, soit plus du double du temps moyen de réparation des pétroliers.",
+     "quote": "Major repairs to LNG vessels often take 100 days or more, compared with about 47 days on average for damaged oil tankers",
+     "article_id": "A1de1c85d6f",
      "entities": [
-      "Qatar",
-      "LNG"
+      "LNG",
+      "repair"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre"
+     ],
+     "impact": 1,
+     "numbers": [
+      "100",
+      "47"
+     ],
+     "evidence": [
+      {
+       "article_id": "A1de1c85d6f",
+       "url": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Major repairs to LNG vessels often take 100 days or more, compared with about 47 days on average for damaged oil tankers",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F25",
+     "claim": "Les flux de GNL via le détroit d'Hormuz restent bien en dessous des volumes pré-guerre.",
+     "quote": "LNG flows remain well below pre-war volumes, barely up to half of the transits seen before the Iran war.",
+     "article_id": "A871e9abedb",
+     "entities": [
+      "GNL",
+      "Hormuz"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A871e9abedb",
+       "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "LNG flows remain well below pre-war volumes, barely up to half of the transits seen before the Iran war.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A1de1c85d6f",
+       "url": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "helped exports of the super-chilled fuel from the Gulf to recover to about half of pre-war levels",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": "contredit par rigzone.com - à arbitrer"
+    },
+    {
+     "id": "F27",
+     "claim": "QatarEnergy a prolongé la période de force majeure jusqu’en mai 2027 pour 13 cargaisons.",
+     "quote": "QatarEnergy last week notified Italian energy firm Edison that it is extending the force majeure period until early May 2027, covering an additional 13 shipments between January and April.",
+     "article_id": "A871e9abedb",
+     "entities": [
+      "QatarEnergy",
+      "Edison"
      ],
      "site_id": null,
      "country_iso": "634",
@@ -143,14 +624,183 @@
       "geopolitique"
      ],
      "impact": 3,
+     "numbers": [
+      "2027",
+      "13"
+     ],
+     "evidence": [
+      {
+       "article_id": "A871e9abedb",
+       "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "QatarEnergy last week notified Italian energy firm Edison that it is extending the force majeure period until early May 2027, covering an additional 13 shipments between January and April.",
+       "match_score": 96.27659574468085
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-364-hormuz",
+    "title": "Flux pétroliers et attaques dans le détroit d'Hormuz",
+    "bullets": [
+     "Les flux de pétrole à travers le détroit d'Hormuz restent constants malgré les attaques iraniennes. [F5]",
+     "Deux pétroliers ont été attaqués au large d'Oman, entraînant plusieurs victimes. [F9]",
+     "Les attaques sur les navires commerciaux ont augmenté la semaine précédente. [F10]",
+     "La guerre a fait monter les prix de l'énergie en restreignant le transport via les voies stratégiques du Moyen-Orient. [F12]",
+     "Des attaques sur des pétroliers LNG dans le Golfe Persique compliquent la reprise des exportations. [F21]",
+     "Les flux de GNL via le détroit d'Hormuz restent bien en dessous des volumes pré-guerre. [F25]",
+     "Les contrats à terme West Texas Intermediate se négocient juste au-dessus de 80 dollars le baril. [F6]",
+     "Les réserves américaines de pétrole brut ont augmenté pour la sixième fois sur sept semaines. [F7]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-364-hormuz",
+    "flux_touche": "transport de pétrole brut via le détroit d'Hormuz",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "Deux pétroliers ont été attaqués au large d'Oman, entraînant plusieurs victimes [F9] ; le nombre d'attaques contre les navires commerciaux a augmenté la semaine précédente [F10] ; la guerre a fait monter les prix de l'énergie en restreignant le transport via les voies stratégiques du Moyen-Orient [F12] ; toutefois, les flux de pétrole à travers le détroit d'Hormuz restent constants malgré ces attaques [F5]."
+     },
+     {
+      "key": "ampleur",
+      "title": "ampleur",
+      "text": "Le transit de pétrole brut par le détroit d'Hormuz s'élevait à 9,1 Mb/j au troisième trimestre 2026 [D34] ;"
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "Hypothèse : la hausse des attaques pourrait se maintenir pendant plusieurs semaines si les tensions persistent."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les stocks commerciaux de brut aux États‑Unis, 423,3 Mb, offrent une capacité de compensation en cas de réduction du transit via Hormuz [D11] ; la réserve stratégique américaine de 259,4 Mb constitue également une source de secours [D15]."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Le risque sur le transport via Hormuz se transmet principalement sur l'écart Brent − WTI, qui était de 6,41 $/b le 22 décembre 2026 [D3] ; la backwardation du Brent (écart M1−M6 de 8,85 $/b) signale une tension immédiate [D9] et doit être surveillée."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.85
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 22 décembre 2026",
+     "value": 6.41,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D9",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 8.85,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 18 décembre 2026",
+     "value": 423.3,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D15",
+     "label": "Réserve stratégique américaine (SPR), semaine au 18 décembre 2026",
+     "value": 259.4,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCSSTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-364-hormuz",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : L'affirmation « cela représente 0,64 de la production quotidienne de brut des États‑Unis » est fausse, car le rapport entre le transit d'Hormuz (9,1 Mb/j) et la production américaine (14,19 Mb/j) est d'environ 0,64, mais le texte compare implicitement des flux de transit à une production nationale sans que les faits [Fx] ou les données [Dx] ne soutiennent cette équivalence de volume comme une mesure de capacité de substitution directe, et surtout, le calcul 9.1/14.19 = 0.641 est correct mathématiquement, mais l'interprétation « représente 0,64 de la production » est trompeuse car le transit d'Hormuz n'est pas une composante de la production américaine, c'est une erreur de raisonnement de marché (confusion entre flux de transit et production domestique).",
+     "La phrase « Les stocks commerciaux de brut aux États‑Unis, 423,3 Mb, offrent une capacité de compensation en cas de réduction du transit via Hormuz » est une interprétation analytique non directement soutenue par les faits [Fx] qui ne mentionnent pas de lien causal entre les stocks US et le transit d'Hormuz, mais elle relève d'une nuance utile plutôt que d'une erreur factuelle."
+    ],
+    "pruned": [
+     "cela représente 0,64 de la production quotidienne de brut des États‑Unis, qui était de 14,19 Mb/j la même semaine [D18]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-25T01:58:39.121157Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-887-yemen",
+    "commodity": "oil",
+    "title": "Attaques Houthis réactivent risque transport Golfe",
+    "date": "2026-12-24",
+    "site_id": null,
+    "country_iso": "887",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F1"
+    ],
+    "modules": [
+     "geopolitique",
+     "prix"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "claim": "Les attaques de Houthis sur le port de Jazan, la centrale de gaz Uthmaniyah et les installations d’Aramco ont réactivé le risque de transport dans le Golfe, poussant les prix du pétrole brut à la hausse.",
+     "quote": "Yemen’s Houthis claimed strikes on Saudi Arabia’s Jazan port, the Uthmaniyah gas plant and Saudi Aramco facilities in Riyadh.",
+     "article_id": "Abfbdef3619",
+     "entities": [
+      "Yemen",
+      "Saudi Arabia"
+     ],
+     "site_id": null,
+     "country_iso": "887",
+     "modules": [
+      "geopolitique",
+      "prix"
+     ],
+     "impact": 3,
      "numbers": [],
      "evidence": [
       {
-       "article_id": "Aeebb00c84e",
-       "url": "https://www.rigzone.com/news/wire/mideast_lng_export_recovery_hinges_on_aging_fleet-23-dec-2026-185384-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Even if liquefaction activity continues to improve, shipping constraints could prevent that recovery from translating into additional supply reaching international markets.",
+       "article_id": "Abfbdef3619",
+       "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Yemen’s Houthis claimed strikes on Saudi Arabia’s Jazan port, the Uthmaniyah gas plant and Saudi Aramco facilities in Riyadh.",
        "match_score": 100.0
       }
      ],
@@ -160,62 +810,323 @@
    ],
    "brief": false,
    "summary": {
-    "event_id": "E-634-persian-gulf",
-    "title": "Attaques LNG réduisent exportations Golfe Persique",
+    "event_id": "E-887-yemen",
+    "title": "Attaques Houthis réactivent risque transport Golfe",
     "bullets": [
-     "Des attaques sur des pétroliers LNG dans le Golfe Persique réduisent la capacité d’exportation. [F15]",
-     "La flotte de LNG utilisée pour les exportations est majoritairement vieillissante, avec un âge moyen d’environ 19 ans. [F16]",
-     "Il faudrait environ 90 navires LNG pour ramener les exportations du Golfe Persique aux niveaux pré-guerre. [F17]",
-     "Les contraintes de transport LNG limitent la traduction de la reprise de la production en approvisionnement international. [F18]"
+     "Les attaques de Houthis sur le port de Jazan, la centrale de gaz Uthmaniyah et les installations d’Aramco ont réactivé le risque de transport dans le Golfe, poussant les prix du pétrole brut à la hausse. [F1]"
     ]
    },
    "analysis": {
-    "event_id": "E-634-persian-gulf",
-    "flux_touche": "exportations de LNG du Golfe Persique",
+    "event_id": "E-887-yemen",
+    "flux_touche": "transport maritime du brut saoudien depuis le port de Jazan (et via le détroit d'Ormuz)",
     "sections": [
      {
       "key": "quoi",
-      "title": "Quoi",
-      "text": "Des attaques sur des pétroliers LNG dans le Golfe Persique ont réduit la capacité d’exportation [F15]."
+      "title": "quoi",
+      "text": "Les Houthis du Yémen ont revendiqué des frappes contre le port saoudien de Jazan, la centrale de gaz Uthmaniyah et des installations d’Aramco, réactivant le risque de transport dans le Golfe, ce qui a poussé les prix du brut à la hausse [F1]."
      },
      {
       "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Les faits ne précisent pas le volume quotidien affecté ; ils indiquent qu’environ 90 navires seraient nécessaires pour ramener les exportations à leurs niveaux d’avant-guerre [F17]."
+      "title": "ampleur",
+      "text": "Le volume de brut transitant par le détroit d’Ormuz s’élève à 9,1 Mb/j [D34], correspondant à la quantité potentiellement exposée aux perturbations du transport."
      },
      {
       "key": "duree",
-      "title": "Durée",
-      "text": "Les faits ne précisent pas la durée des perturbations."
+      "title": "duree",
+      "text": "Hypothèse : la perturbation pourrait durer plusieurs jours, selon la persistance des attaques."
      },
      {
       "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d’alternative au flux d’exportation de LNG du Golfe Persique."
+      "title": "substitution",
+      "text": "Les stocks commerciaux de brut aux États‑Unis s’élèvent à 423,3 Mb [D11] et la réserve stratégique américaine à 259,4 Mb [D15], offrant une capacité de compensation du flux touché."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Le risque se transmet via le prix spot du Brent, qui était de 93,05 $/b le 22 décembre 2026 [D1], et via l’écart Brent‑WTI de 6,41 $/b [D3]; la volatilité implicite (OVX) à 36,8 % [D38] constitue également un indicateur à suivre."
      }
     ],
     "impact_direction": "haussier",
     "horizon": "court",
-    "confidence": 0.85
+    "confidence": 0.9
    },
    "analysis_withheld_reason": null,
    "computed": [],
-   "data_snapshot": [],
+   "data_snapshot": [
+    {
+     "id": "D1",
+     "label": "Brent spot au 22 décembre 2026",
+     "value": 93.05,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (RBRTE)",
+     "formula": null
+    },
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 22 décembre 2026",
+     "value": 6.41,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D11",
+     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 18 décembre 2026",
+     "value": 423.3,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCESTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D15",
+     "label": "Réserve stratégique américaine (SPR), semaine au 18 décembre 2026",
+     "value": 259.4,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCSSTUS1)",
+     "formula": null
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    },
+    {
+     "id": "D38",
+     "label": "Volatilité implicite du pétrole (OVX) au 24 décembre 2026",
+     "value": 36.8,
+     "unit": "%",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance (^OVX)",
+     "formula": null
+    }
+   ],
    "control": {
-    "event_id": "E-634-persian-gulf",
+    "event_id": "E-887-yemen",
     "passed": true,
     "issues": [],
     "notes": [
-     "corrigé : L'affirmation « Le risque d’interruption du transport LNG crée une prime haussière sur le brut, observable via l’écart Brent − WTI spot [D3] et la backwardation Brent M1−M6 [D9] » est fausse car les faits [F15-F18] concernent exclusivement le marché du gaz naturel liquéfié (LNG) et aucun élément ne soutient un lien de causalité direct entre les contraintes de transport de LNG et les spreads pétroliers (Brent-WTI ou structure Brent).",
-     "La phrase « Les faits ne précisent pas d’alternative au flux d’exportation de LNG du Golfe Persique » est une méta-observation sur l'absence de données plutôt qu'une analyse de marché, mais elle est factuellement correcte au regard des faits fournis."
+     "Le passage « offrant une capacité de compensation du flux touché » est une interprétation analytique qui ne découle pas directement des faits [F1] ni des données [D11] et [D15], qui ne mentionnent aucune action de libération de stocks ou de compensation."
+    ],
+    "pruned": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-25T02:00:38.825789Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-398-kmg-a-signe-un-accord",
+    "commodity": "oil",
+    "title": "KMG signe accord consortium exploration Caspien",
+    "date": "2026-12-24",
+    "site_id": null,
+    "country_iso": "398",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F17",
+     "F18",
+     "F19"
+    ],
+    "modules": [
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F17",
+     "claim": "KMG a signé un accord préliminaire avec Chevron, Shell, CNOC et CNOOC pour former un consortium d'exploration du bassin pré-caspien.",
+     "quote": "Kazakhstan's state-owned JSC NC KazMunayGas (KMG) has signed a preliminary agreement with Chevron Corp, Shell PLC, China National Offshore Oil Corp and China Petroleum and Chemical Corp to form a consortium to study the hydrocarbon potential of Paleozoic formations in the Pre-Caspian Sedimentary Basin.",
+     "article_id": "A3757f45dcc",
+     "entities": [
+      "Kazakhstan"
+     ],
+     "site_id": null,
+     "country_iso": "398",
+     "modules": [
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A3757f45dcc",
+       "url": "https://www.rigzone.com/news/kmg_brings_chevron_shell_china_oil_majors_to_probe_precaspian_potential-24-dec-2026-185398-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Kazakhstan's state-owned JSC NC KazMunayGas (KMG) has signed a preliminary agreement with Chevron Corp, Shell PLC, China National Offshore Oil Corp and China Petroleum and Chemical Corp to form a cons",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F18",
+     "claim": "Le consortium prévoit l'acquisition de 60 000 km de données sismiques 2D pour explorer des formations sous-salées jusqu'à 10 000 mètres.",
+     "quote": "The heads of agreement (HOA) document executed in Astana includes the acquisition of 60,000 kilometers (about 37,300 miles) of 2D seismic data, with exploration depths of up to 10,000 meters (over 32,800 feet), toward a \"comprehensive study\" of deep‑seated sub‑salt formations in the basin, KMG said in a press release Wednesday.",
+     "article_id": "A3757f45dcc",
+     "entities": [
+      "Kazakhstan"
+     ],
+     "site_id": null,
+     "country_iso": "398",
+     "modules": [
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [
+      "60000",
+      "60",
+      "37300",
+      "37.3",
+      "2",
+      "10000",
+      "10",
+      "32800",
+      "32.8"
+     ],
+     "evidence": [
+      {
+       "article_id": "A3757f45dcc",
+       "url": "https://www.rigzone.com/news/kmg_brings_chevron_shell_china_oil_majors_to_probe_precaspian_potential-24-dec-2026-185398-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "The heads of agreement (HOA) document executed in Astana includes the acquisition of 60,000 kilometers (about 37,300 miles) of 2D seismic data, with exploration depths of up to 10,000 meters (over 32,",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F19",
+     "claim": "KMG détiendra 50 % du consortium, les quatre partenaires internationaux détenant chacun 12,5 %.",
+     "quote": "KMG will own a 50 percent stake in the consortium. Its four international partners will each hold 12.5 percent.",
+     "article_id": "A3757f45dcc",
+     "entities": [
+      "Kazakhstan"
+     ],
+     "site_id": null,
+     "country_iso": "398",
+     "modules": [
+      "offre"
+     ],
+     "impact": 1,
+     "numbers": [
+      "50",
+      "12.5"
+     ],
+     "evidence": [
+      {
+       "article_id": "A3757f45dcc",
+       "url": "https://www.rigzone.com/news/kmg_brings_chevron_shell_china_oil_majors_to_probe_precaspian_potential-24-dec-2026-185398-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "KMG will own a 50 percent stake in the consortium. Its four international partners will each hold 12.5 percent.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-398-kmg-a-signe-un-accord",
+    "title": "KMG signe accord consortium exploration Caspien",
+    "bullets": [
+     "KMG a signé un accord préliminaire avec Chevron, Shell, CNOC et CNOOC pour former un consortium d'exploration du bassin pré-caspien. [F17]",
+     "Le consortium prévoit l'acquisition de 60 000 km de données sismiques 2D pour explorer des formations sous-salées jusqu'à 10 000 mètres. [F18]",
+     "KMG détiendra 50 % du consortium, les quatre partenaires internationaux détenant chacun 12,5 %. [F19]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-398-kmg-a-signe-un-accord",
+    "flux_touche": "exploration du bassin pré-caspien (acquisition sismique, futur potentiel de production)",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "KMG a signé un accord préliminaire avec Chevron, Shell, CNOC et CNOOC pour former un consortium d'exploration du bassin pré-caspien [F17]. Le consortium prévoit l'acquisition de 60 000 km de données sismiques 2D pour explorer des formations sous-salées jusqu'à 10 000 m de profondeur [F18]. KMG détiendra 50 % du consortium, chaque partenaire international 12,5 % [F19]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Hypothèse : la campagne sismique et l’étude du potentiel pourraient s’étaler sur plusieurs années, sans précision de durée dans les faits."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les faits ne précisent pas d’alternative au flux touché."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix / Risque",
+      "text": "Le risque se transmet via les anticipations d’offre future, pouvant influencer le spread Brent‑WTI et la courbe à terme du Brent ; l’indicateur à surveiller est l’écart Brent‑WTI à terme février 2027 [D4] ainsi que le spread spot Brent‑WTI [D3]."
+     }
+    ],
+    "impact_direction": "neutre",
+    "horizon": "long terme",
+    "confidence": 0.85
+   },
+   "analysis_withheld_reason": null,
+   "computed": [
+    {
+     "id": "C1",
+     "label": "Total des parts des partenaires internationaux",
+     "value": 50.0,
+     "unit": "%",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "4*12.5"
+    }
+   ],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 22 décembre 2026",
+     "value": 6.41,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D4",
+     "label": "Écart Brent − WTI à terme, échéance février 2027",
+     "value": 9.87,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "BZG27.NYM − CLG27.NYM"
+    }
+   ],
+   "control": {
+    "event_id": "E-398-kmg-a-signe-un-accord",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le passage « Le programme prévoit 60 000 km de relevés sismiques, soit 50 du total des parts du consortium [F18][F19] » est factuellement faux et incohérent, car il associe une distance (km) à une part de capital (50 %), ce que les faits [F18] et [F19] ne soutiennent pas.",
+     "Le texte contient une répétition quasi intégrale des trois premiers paragraphes (faits [F17], [F18], [F19]) avant de les reformuler, ce qui alourdit inutilement la lecture."
     ],
     "pruned": [
-     "Le risque d’interruption du transport LNG crée une prime haussière sur le brut, observable via l’écart Brent − WTI spot [D3] et la backwardation Brent M1−M6 [D9]."
+     "Le programme prévoit 60 000 km de relevés sismiques, soit 50 du total des parts du consortium [F18][F19]."
     ],
     "ungrounded_numbers": [],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-24T02:00:16.256094Z"
+    "checked_at": "2026-12-25T02:01:39.323805Z"
    }
   },
   {
@@ -443,550 +1354,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-24T02:02:16.136163Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-364-hormuz",
-    "commodity": "oil",
-    "title": "Incendies de pétroliers dans le détroit du Hormuz",
-    "date": "2026-12-23",
-    "site_id": null,
-    "country_iso": "364",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F7",
-     "F8",
-     "F9"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique"
-    ],
-    "status": "source_unique"
    },
-   "facts": [
-    {
-     "id": "F7",
-     "claim": "Deux pétroliers ont pris feu après avoir heurté des mines marines dans le détroit du Hormuz.",
-     "quote": "two more oil tankers have caught fire after hitting sea mines in the Strait of Hormuz",
-     "article_id": "A7729cd2f16",
-     "entities": [
-      "Strait of Hormuz"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A7729cd2f16",
-       "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
-       "domain": "presstv.co.uk",
-       "origin": "presstv.co.uk",
-       "quote": "two more oil tankers have caught fire after hitting sea mines in the Strait of Hormuz",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F8",
-     "claim": "Quatre pétroliers ont pris feu dans le détroit du Hormuz ce mercredi.",
-     "quote": "four tankers suffered explosions in the waterway on Wednesday",
-     "article_id": "A7729cd2f16",
-     "entities": [
-      "Strait of Hormuz"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A7729cd2f16",
-       "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
-       "domain": "presstv.co.uk",
-       "origin": "presstv.co.uk",
-       "quote": "four tankers suffered explosions in the waterway on Wednesday",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F9",
-     "claim": "Les pétroliers étaient engagés dans un transfert de pétrole illégal entre navires (STS).",
-     "quote": "They were taking part in an “illegal” ship-to-ship (STS) transfer of crude oil",
-     "article_id": "A7729cd2f16",
-     "entities": [
-      "Strait of Hormuz"
-     ],
-     "site_id": null,
-     "country_iso": "364",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A7729cd2f16",
-       "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
-       "domain": "presstv.co.uk",
-       "origin": "presstv.co.uk",
-       "quote": "They were taking part in an “illegal” ship-to-ship (STS) transfer of crude oil",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-364-hormuz",
-    "title": "Incendies de pétroliers dans le détroit du Hormuz",
-    "bullets": [
-     "Deux pétroliers ont pris feu après avoir heurté des mines marines dans le détroit du Hormuz. [F7]",
-     "Quatre pétroliers ont pris feu dans le détroit du Hormuz ce mercredi. [F8]",
-     "Les pétroliers étaient engagés dans un transfert de pétrole illégal entre navires (STS). [F9]"
-    ]
-   },
-   "analysis": null,
-   "analysis_withheld_reason": "Analyse retirée par le contrôleur : - Le passage « Deux pétroliers ont pris feu après avoir heurté des mines marines dans le détroit du Hormuz, et quatre pétroliers ont pris feu dans le même détroit, tous deux engagés dans un transfert de pétrole illégal entre navires (STS) [F7][F8][F9] » est trompeur car il associe l'incident des mines [F7] et celui des quatre pétroliers [F8] à l'activité STS [F9], alors que les faits ne précisent pas que les navires de [F7] étaient engagés dans un STS, créant une confusion sur la nature des incidents.",
-   "computed": [
-    {
-     "id": "C1",
-     "label": "ratio transit brut / importations nettes US",
-     "value": 3.65,
-     "unit": "fois",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "9.1/2.49"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 22 décembre 2026",
-     "value": 93.05,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 22 décembre 2026",
-     "value": 6.41,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D9",
-     "label": "Brent (NYMEX, financier) : écart M1 − M6",
-     "value": 8.51,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    },
-    {
-     "id": "D11",
-     "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 18 décembre 2026",
-     "value": 423.3,
-     "unit": "Mb",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCESTUS1)",
-     "formula": null
-    },
-    {
-     "id": "D15",
-     "label": "Réserve stratégique américaine (SPR), semaine au 18 décembre 2026",
-     "value": 259.4,
-     "unit": "Mb",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCSSTUS1)",
-     "formula": null
-    },
-    {
-     "id": "D33",
-     "label": "Importations nettes de brut des États-Unis, semaine au 18 décembre 2026",
-     "value": 2.49,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCRNTUS2)",
-     "formula": null
-    },
-    {
-     "id": "D34",
-     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
-     "value": 9.1,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "source_label": "EIA, Global Energy Security",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-364-hormuz",
-    "passed": false,
-    "issues": [
-     "Le passage « Deux pétroliers ont pris feu après avoir heurté des mines marines dans le détroit du Hormuz, et quatre pétroliers ont pris feu dans le même détroit, tous deux engagés dans un transfert de pétrole illégal entre navires (STS) [F7][F8][F9] » est trompeur car il associe l'incident des mines [F7] et celui des quatre pétroliers [F8] à l'activité STS [F9], alors que les faits ne précisent pas que les navires de [F7] étaient engagés dans un STS, créant une confusion sur la nature des incidents."
-    ],
-    "notes": [
-     "Le calcul « soit environ 3,65 fois les importations nettes de brut des États‑Unis » est une comparaison de volumes sans lien direct avec la capacité de substitution ou l'impact sur le marché américain, ce qui pourrait induire en erreur sur la pertinence de cette métrique pour l'analyse du risque Hormuz."
-    ],
-    "pruned": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-24T02:04:15.808896Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-le-prix-du-petrole-brut",
-    "commodity": "oil",
-    "title": "Le prix du pétrole brut a augmenté.",
-    "date": "2026-12-22",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F5",
-     "F6"
-    ],
-    "modules": [
-     "flux",
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F5",
-     "claim": "Le prix du pétrole brut a augmenté.",
-     "quote": "Crude oil moves higher.",
-     "article_id": "Ae8677b4ef8",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ae8677b4ef8",
-       "url": "https://investinglive.com/stocks/european-stocks-close-higher-as-ai-and-chip-stocks-move-lower-in-the-us/",
-       "domain": "investinglive.com",
-       "origin": "investinglive.com",
-       "quote": "Crude oil moves higher.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F6",
-     "claim": "La baisse modeste du dollar américain soutient le prix du pétrole.",
-     "quote": "The higher price of crude oil is helping to underpin the Canadian dollar.",
-     "article_id": "Ae8677b4ef8",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix",
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ae8677b4ef8",
-       "url": "https://investinglive.com/stocks/european-stocks-close-higher-as-ai-and-chip-stocks-move-lower-in-the-us/",
-       "domain": "investinglive.com",
-       "origin": "investinglive.com",
-       "quote": "The higher price of crude oil is helping to underpin the Canadian dollar.",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-xx-le-prix-du-petrole-brut",
-    "title": "Le prix du pétrole brut a augmenté.",
-    "bullets": [
-     "Le prix du pétrole brut a augmenté. [F5]",
-     "La baisse modeste du dollar américain soutient le prix du pétrole. [F6]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-le-prix-du-baril-de",
-    "commodity": "oil",
-    "title": "Le prix du baril de Brent a augmenté de 3,6 % pour atteindre 93,90 $.",
-    "date": "2026-12-22",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1"
-    ],
-    "modules": [
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "Le prix du baril de Brent a augmenté de 3,6 % pour atteindre 93,90 $.",
-     "quote": "price for a barrel of Brent crude jumped 3.6% to $93.90",
-     "article_id": "A7e5450c996",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "3.6",
-      "93.9"
-     ],
-     "evidence": [
-      {
-       "article_id": "A7e5450c996",
-       "url": "http://www.reflector.com/news/national/drops-for-nvidia-and-other-chip-stocks-threaten-wall-streets-4-day-winning-streak/article_2eda43b2-b926-58af-b704-021bdd4b6321.html",
-       "domain": "reflector.com",
-       "origin": "reflector.com",
-       "quote": "price for a barrel of Brent crude jumped 3.6% to $93.90",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-xx-le-prix-du-baril-de",
-    "title": "Le prix du baril de Brent a augmenté de 3,6 % pour atteindre 93,90 $.",
-    "bullets": [
-     "Le prix du baril de Brent a augmenté de 3,6 % pour atteindre 93,90 $. [F1]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-598-bloomberg",
-    "commodity": "oil",
-    "title": "Un total de 320 milliards de dollars d’une nouvelle capacité de liquéfaction du gaz…",
-    "date": "2026-12-23",
-    "site_id": null,
-    "country_iso": "598",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F11",
-     "F12",
-     "F13",
-     "F14"
-    ],
-    "modules": [
-     "offre"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F11",
-     "claim": "Un total de 320 milliards de dollars d’une nouvelle capacité de liquéfaction du gaz est prévu pour être mise en service dans les prochaines années.",
-     "quote": "an estimated $320 billion worth of new liquefaction capacity is coming online in the next few years",
-     "article_id": "A2a2e6a6556",
-     "entities": [
-      "Bloomberg"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "320",
-      "3.2e+11"
-     ],
-     "evidence": [
-      {
-       "article_id": "A2a2e6a6556",
-       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "an estimated $320 billion worth of new liquefaction capacity is coming online in the next few years",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F12",
-     "claim": "Santos et ses partenaires ont donné son feu vert au projet de liquéfaction de gaz de 13,85 milliards de dollars à Papouasie-Nouvelle-Guinée.",
-     "quote": "Santos and its partners gave the green light to the $13.85-billion Papua LNG project in Papua New Guinea",
-     "article_id": "A2a2e6a6556",
-     "entities": [
-      "Santos",
-      "Papouasie-Nouvelle-Guinée"
-     ],
-     "site_id": null,
-     "country_iso": "598",
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "13.85"
-     ],
-     "evidence": [
-      {
-       "article_id": "A2a2e6a6556",
-       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Santos and its partners gave the green light to the $13.85-billion Papua LNG project in Papua New Guinea",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F13",
-     "claim": "Le Nigeria a approuvé un projet de LNG flottant de 2,5 milliards de dollars pour exporter du gaz autrement brûlé.",
-     "quote": "Nigeria approved a $2.5 billion floating LNG project to export gas that would otherwise be flared",
-     "article_id": "A2a2e6a6556",
-     "entities": [
-      "Nigeria"
-     ],
-     "site_id": null,
-     "country_iso": "566",
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "2.5",
-      "2.5e+09"
-     ],
-     "evidence": [
-      {
-       "article_id": "A2a2e6a6556",
-       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Nigeria approved a $2.5 billion floating LNG project to export gas that would otherwise be flared",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F14",
-     "claim": "Bloomberg estime qu’une augmentation de 50 % de la capacité d’exportation de LNG est attendue d’ici 2032.",
-     "quote": "Bloomberg analysis points to a 50% increase in export capacity by 2032",
-     "article_id": "A2a2e6a6556",
-     "entities": [
-      "Bloomberg"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "offre"
-     ],
-     "impact": 2,
-     "numbers": [
-      "50",
-      "2032"
-     ],
-     "evidence": [
-      {
-       "article_id": "A2a2e6a6556",
-       "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "Bloomberg analysis points to a 50% increase in export capacity by 2032",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-598-bloomberg",
-    "title": "Un total de 320 milliards de dollars d’une nouvelle capacité de liquéfaction du gaz…",
-    "bullets": [
-     "Un total de 320 milliards de dollars d’une nouvelle capacité de liquéfaction du gaz est prévu pour être mise en service dans les prochaines années. [F11]",
-     "Santos et ses partenaires ont donné son feu vert au projet de liquéfaction de gaz de 13,85 milliards de dollars à Papouasie-Nouvelle-Guinée. [F12]",
-     "Le Nigeria a approuvé un projet de LNG flottant de 2,5 milliards de dollars pour exporter du gaz autrement brûlé. [F13]",
-     "Bloomberg estime qu’une augmentation de 50 % de la capacité d’exportation de LNG est attendue d’ici 2032. [F14]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
+   "carried_over": "2026-12-24T01:55:27+00:00"
   },
   {
    "event": {
@@ -1397,227 +1766,6 @@
     "checked_at": "2026-12-23T01:55:03.436433Z"
    },
    "carried_over": "2026-12-23T01:46:08+00:00"
-  },
-  {
-   "event": {
-    "id": "E-643-la-production-quotidienne-a-diminue",
-    "commodity": "oil",
-    "title": "Diminution de la production quotidienne de pétrole russe",
-    "date": "2026-12-21",
-    "site_id": null,
-    "country_iso": "643",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F6",
-     "F7",
-     "F8"
-    ],
-    "modules": [
-     "geopolitique",
-     "offre",
-     "spreads",
-     "stocks"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F6",
-     "claim": "La production quotidienne a diminué d’environ 900 000 barils par rapport à l’année précédente, atteignant 8,48 millions de barils par jour en novembre, le plus bas depuis 2003.",
-     "quote": "Output slid about 900,000 barrels over the past year, and totaled 8.48 million barrels a day in November, the lowest since 2003, according to data from the Organization of the Petroleum Exporting Countries and the Joint Organizations Data Initiative.",
-     "article_id": "A0de4d15be9",
-     "entities": [
-      "Russia"
-     ],
-     "site_id": null,
-     "country_iso": "643",
-     "modules": [
-      "offre",
-      "stocks"
-     ],
-     "impact": 3,
-     "numbers": [
-      "900000",
-      "900",
-      "8.48",
-      "8.48e+06",
-      "2003"
-     ],
-     "evidence": [
-      {
-       "article_id": "A0de4d15be9",
-       "url": "https://www.rigzone.com/news/wire/refinery_attacks_push_russia_oil_output_to_23_year_low-21-dec-2026-185364-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Output slid about 900,000 barrels over the past year, and totaled 8.48 million barrels a day in November, the lowest since 2003, according to data from the Organization of the Petroleum Exporting Coun",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F7",
-     "claim": "Les taux de traitement des raffineries russes ont chuté à des niveaux record depuis l’époque soviétique, avec des estimations de 3,2 à 3,7 millions de barils par jour en novembre.",
-     "quote": "Refining rates collapsed to post-Soviet era lows last month and led to fuel shortages across the country, according to the International Energy Agency. Kpler and Energy Aspects estimate November average daily crude-processing rates at 3.2 million and 3.7 million barrels, respectively, significantly below what Russia seasonally processed in previous years.",
-     "article_id": "A0de4d15be9",
-     "entities": [
-      "Russia"
-     ],
-     "site_id": null,
-     "country_iso": "643",
-     "modules": [
-      "offre",
-      "spreads"
-     ],
-     "impact": 3,
-     "numbers": [
-      "3.2",
-      "3.2e+06",
-      "3.7",
-      "3.7e+06"
-     ],
-     "evidence": [
-      {
-       "article_id": "A0de4d15be9",
-       "url": "https://www.rigzone.com/news/wire/refinery_attacks_push_russia_oil_output_to_23_year_low-21-dec-2026-185364-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Refining rates collapsed to post-Soviet era lows last month and led to fuel shortages across the country, according to the International Energy Agency. Kpler and Energy Aspects estimate November avera",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F8",
-     "claim": "Ukraine a mené au moins 230 attaques sur les installations pétrolières russes cette année, dont près de deux tiers ciblés sur les raffineries.",
-     "quote": "Ukraine has carried out at least 230 attacks on Russian oil facilities so far this year, almost double 2025’s figure. Nearly two-thirds targeted fuel-producing plants, a Bloomberg tally of statements from officials in both countries shows.",
-     "article_id": "A0de4d15be9",
-     "entities": [
-      "Ukraine",
-      "Russia"
-     ],
-     "site_id": null,
-     "country_iso": "804",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [
-      "230",
-      "2025"
-     ],
-     "evidence": [
-      {
-       "article_id": "A0de4d15be9",
-       "url": "https://www.rigzone.com/news/wire/refinery_attacks_push_russia_oil_output_to_23_year_low-21-dec-2026-185364-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Ukraine has carried out at least 230 attacks on Russian oil facilities so far this year, almost double 2025’s figure. Nearly two-thirds targeted fuel-producing plants, a Bloomberg tally of statements ",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-643-la-production-quotidienne-a-diminue",
-    "title": "Diminution de la production quotidienne de pétrole russe",
-    "bullets": [
-     "La production quotidienne a diminué d’environ 900 000 barils par rapport à l’année précédente, atteignant 8,48 millions de barils par jour en novembre, le plus bas depuis 2003. [F6]",
-     "Les taux de traitement des raffineries russes ont chuté à des niveaux record depuis l’époque soviétique, avec des estimations de 3,2 à 3,7 millions de barils par jour en novembre. [F7]",
-     "Ukraine a mené au moins 230 attaques sur les installations pétrolières russes cette année, dont près de deux tiers ciblés sur les raffineries. [F8]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-643-la-production-quotidienne-a-diminue",
-    "flux_touche": "production de brut russe",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "La production quotidienne de brut a baissé d’environ 900 000 barils par jour, atteignant 8,48 millions de barils/jour en novembre, le niveau le plus bas depuis 2003 [F6]. Les taux de traitement des raffineries russes ont chuté à 3,2‑3,7 millions de barils/jour en novembre, un niveau record depuis l’ère soviétique [F7]. L’Ukraine a mené au moins 230 attaques contre des installations pétrolières russes, dont près de deux tiers ciblés sur les raffineries [F8]."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Les faits ne précisent pas la durée de la diminution de production."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits disponibles n'établissent pas d'alternative au flux touché."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix / Risque",
-      "text": "Le risque se transmet via le prix du Brent, dont le spot est à 83,33 $/b [D1], et via l’écart Brent‑WTI de 5,6 $/b [D3]. Le crack 3‑2‑1 à 35 $/b doit être suivi pour détecter une pression sur les produits raffinés [D10]."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "court",
-    "confidence": 0.9
-   },
-   "analysis_withheld_reason": null,
-   "computed": [],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 15 décembre 2026",
-     "value": 83.33,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 15 décembre 2026",
-     "value": 5.6,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D10",
-     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 21 décembre 2026",
-     "value": 35.0,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
-    }
-   ],
-   "control": {
-    "event_id": "E-643-la-production-quotidienne-a-diminue",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "corrigé : Le passage « offrant une capacité de substitution supplémentaire » attribue à la SPR une fonction de substitution qui n'est pas soutenue par les faits ni les données, la SPR étant une réserve stratégique et non une source de production alternative au flux touché.",
-     "corrigé : substitution invalide : « La réserve stratégique américaine (SPR) détient 263,1 Mb, offrant une capacité de substitution supplémentaire [D15]. » : La SPR n'est pas une alternative au flux touché (production de brut russe) mais une réserve de sécurité, et les faits ne la présentent pas comme une source de substitution.",
-     "corrigé : C1 rejeté : opérande non sourcé : 0.9",
-     "corrigé : C2 rejeté : opérande non sourcé : 0.9",
-     "Le passage « ce qui pourrait compenser partiellement la réduction de l’offre russe » est une interprétation possible mais non explicitement soutenue par les faits, qui ne mentionnent pas de lien direct entre les stocks US et la compensation de la perte russe."
-    ],
-    "pruned": [
-     "La réserve stratégique américaine (SPR) détient 263,1 Mb, offrant une capacité de substitution supplémentaire [D15].",
-     "Les stocks commerciaux de brut aux États‑Unis s’élèvent à 422,5 Mb, ce qui pourrait compenser partiellement la réduction de l’offre russe [D11].",
-     "La capacité de production disponible de l’OPEP est de 0,02 Mb/j, trop faible pour compenser la perte [D28].",
-     "La baisse de 0,9 Mb/j représente {C1} de la production américaine de 14,2 Mb/j [D18].",
-     "Comparée à la capacité de production disponible de l’OPEP de 0,02 Mb/j, la perte équivaut à {C2} fois cette capacité [D28]."
-    ],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-22T03:04:02.751774Z"
-   },
-   "carried_over": "2026-12-22T02:54:59+00:00"
   }
  ],
  "datapoints": [
@@ -1651,7 +1799,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 9.12,
+   "value": 9.87,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1669,7 +1817,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLG27.NYM)",
-   "value": 81.34,
+   "value": 80.93,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1678,7 +1826,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 5.39,
+   "value": 5.25,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1687,7 +1835,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 90.46,
+   "value": 90.8,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1696,7 +1844,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 8.51,
+   "value": 8.85,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1704,8 +1852,8 @@
   },
   {
    "id": "D10",
-   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 23 décembre 2026",
-   "value": 34.52,
+   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 24 décembre 2026",
+   "value": 31.29,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1785,8 +1933,8 @@
   },
   {
    "id": "D19",
-   "label": "Prix moyen du Gazole en France (24 décembre 2026)",
-   "value": 1.942,
+   "label": "Prix moyen du Gazole en France (25 décembre 2026)",
+   "value": 1.949,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1795,7 +1943,7 @@
   {
    "id": "D20",
    "label": "Part des taxes dans le prix du Gazole",
-   "value": 47.9,
+   "value": 47.8,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1803,8 +1951,8 @@
   },
   {
    "id": "D21",
-   "label": "Prix moyen du SP95-E10 en France (24 décembre 2026)",
-   "value": 1.894,
+   "label": "Prix moyen du SP95-E10 en France (25 décembre 2026)",
+   "value": 1.899,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1821,8 +1969,8 @@
   },
   {
    "id": "D23",
-   "label": "Prix moyen du SP95 en France (24 décembre 2026)",
-   "value": 1.964,
+   "label": "Prix moyen du SP95 en France (25 décembre 2026)",
+   "value": 1.966,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1839,8 +1987,8 @@
   },
   {
    "id": "D25",
-   "label": "Prix moyen du SP98 en France (24 décembre 2026)",
-   "value": 2.0,
+   "label": "Prix moyen du SP98 en France (25 décembre 2026)",
+   "value": 2.002,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1849,7 +1997,7 @@
   {
    "id": "D26",
    "label": "Part des taxes dans le prix du SP98",
-   "value": 51.2,
+   "value": 51.1,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1929,8 +2077,8 @@
   },
   {
    "id": "D35",
-   "label": "Variation du Brent premier mois (BZ=F) le 23 décembre 2026",
-   "value": -5.41,
+   "label": "Variation du Brent premier mois (BZ=F) le 24 décembre 2026",
+   "value": -2.43,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1939,7 +2087,7 @@
   {
    "id": "D36",
    "label": "Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)",
-   "value": -0.58,
+   "value": -1.03,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, régression sur 250 séances",
@@ -1948,7 +2096,7 @@
   {
    "id": "D37",
    "label": "Part de cette variation propre au pétrole",
-   "value": -4.83,
+   "value": -1.4,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1956,8 +2104,8 @@
   },
   {
    "id": "D38",
-   "label": "Volatilité implicite du pétrole (OVX) au 23 décembre 2026",
-   "value": 38.0,
+   "label": "Volatilité implicite du pétrole (OVX) au 24 décembre 2026",
+   "value": 36.8,
    "unit": "%",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance (^OVX)",
