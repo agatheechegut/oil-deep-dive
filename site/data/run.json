@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T01:50:28+00:00",
+ "updated": "2026-12-26T01:47:48+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-25T01:50:28+00:00",
+  "updated": "2026-12-26T01:47:48+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,13 +12,13 @@
    },
    {
     "agent": "extracteur",
-    "out": 28
+    "out": 23
    },
    {
     "agent": "verificateur",
-    "confirmes": 6,
-    "source_unique": 16,
-    "rejetes": 6,
+    "confirmes": 1,
+    "source_unique": 19,
+    "rejetes": 3,
     "doublons_fusionnes": 0
    },
    {
@@ -32,78 +32,61 @@
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Flux pétroliers et attaques dans le détroit d'Hormuz",
+      "evenement": "Attaque maritime au large de la côte d’Oman",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « cela représente 0,64 de la production quotidienne de brut des États‑Unis » est fausse, car le rapport entre le transit d'Hormuz (9,1 Mb/j) et la production américaine (14,19 Mb/j) est d'environ 0,64, mais le texte compare implicitement des flux de transit à une production nationale sans que les faits [Fx] ou les données [Dx] ne soutiennent cette équivalence de volume comme une mesure de capacité de substitution directe, et surtout, le calcul 9.1/14.19 = 0.641 est correct mathématiquement, mais l'interprétation « représente 0,64 de la production » est trompeuse car le transit d'Hormuz n'est pas une composante de la production américaine, c'est une erreur de raisonnement de marché (confusion entre flux de transit et production domestique).",
-       "La phrase « Les stocks commerciaux de brut aux États‑Unis, 423,3 Mb, offrent une capacité de compensation en cas de réduction du transit via Hormuz » est une interprétation analytique non directement soutenue par les faits [Fx] qui ne mentionnent pas de lien causal entre les stocks US et le transit d'Hormuz, mais elle relève d'une nuance utile plutôt que d'une erreur factuelle."
+       "corrigé : Le texte affirme que « l'écart Brent − WTI [...] mesure la prime de risque sur le brut hors États-Unis », ce qui est une erreur de raisonnement de marché car cet écart reflète principalement les déséquilibres d'offre et de demande entre les bassins de production (notamment le Moyen-Orient et l'Amérique du Nord) et les coûts de transport, et non une prime de risque spécifique au brut hors États-Unis.",
+       "La phrase « Les faits ne précisent pas d'alternative spécifique aux stocks ou à d'autres routes, mais l'absence de mention d'une perturbation du détroit suggère que la capacité restante reste disponible » est une interprétation déductive qui va au-delà des faits cités, qui indiquent simplement que les volumes continuent de sortir sous protection, sans conclure explicitement à la disponibilité de la capacité restante."
       ]
      },
      {
-      "evenement": "Attaques Houthis réactivent risque transport Golfe",
+      "evenement": "Condamnation et problèmes d’élimination d’eau de Devon Energy",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « offrant une capacité de compensation du flux touché » est une interprétation analytique qui ne découle pas directement des faits [F1] ni des données [D11] et [D15], qui ne mentionnent aucune action de libération de stocks ou de compensation."
+       "corrigé : L'affirmation « Le volume d'eau produite dans le Permian dépasse 20 millions de barils par jour [F14], soit environ 1,41 fois la production quotidienne de brut des États-Unis (14,19 Mb/j) [D18] » est trompeuse car elle compare un volume de saumure et de produits chimiques (F14) à une production de brut, créant une fausse équivalence de flux qui n'est pas soutenue par les faits et qui fausse la perception de l'impact sur le marché du pétrole.",
+       "La phrase « Le risque de réduction de production se transmet sur le Brent spot et l'écart Brent-WTI, indicateurs à surveiller [D1] et [D3] » présente une transmission de risque comme une certitude alors que les faits ne précisent pas la durée ni l'ampleur de la contrainte, ce qui devrait être nuancé par un conditionnel ou une hypothèse."
       ]
      },
      {
-      "evenement": "KMG signe accord consortium exploration Caspien",
+      "evenement": "Nigeria vise à attirer 30-50 milliards d'investissement",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « Le programme prévoit 60 000 km de relevés sismiques, soit 50 du total des parts du consortium [F18][F19] » est factuellement faux et incohérent, car il associe une distance (km) à une part de capital (50 %), ce que les faits [F18] et [F19] ne soutiennent pas.",
-       "Le texte contient une répétition quasi intégrale des trois premiers paragraphes (faits [F17], [F18], [F19]) avant de les reformuler, ce qui alourdit inutilement la lecture."
+       "corrigé : L'affirmation « L’investissement visé représente 27 milliards de dollars de moins que le total des plans approuvés depuis 2024 » est trompeuse car elle compare une fourchette d'objectifs d'investissement (30-50 Md$) à un total cumulé de plans approuvés (57 Md$) sans que les faits [F9] et [F10] ne soutiennent cette comparaison directe ni ne définissent ces montants comme des flux équivalents ou opposés.",
+       "La phrase « L’objectif de production de 3 000 000 b/j dépasse la capacité de la nouvelle raffinerie de 700 000 b/j de 2,3e+06 b/j » est une comparaison sans pertinence économique directe, car la production de brut et la capacité de raffinage sont des flux distincts qui ne se soustraient pas l'un à l'autre pour former un écart significatif."
       ]
      }
     ]
    },
    {
     "agent": "publication",
-    "analyses_conservees": 3
+    "analyses_conservees": 2
    }
   ],
   "llm_calls": {
-   "groq": 30
+   "groq": 24
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F2",
+    "id": "F18",
+    "url": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+    "claim": "Un autre pétrolier a été frappé par un projectile inconnu, mais l'impact a été porté par un remorqueur attaché à la cargaison, sans dommages environnementaux.",
+    "reason": "citation introuvable dans la source (score 74)"
+   },
+   {
+    "id": "F22",
     "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
     "claim": "Les déclarations de Donald Trump indiquant qu’aux États-Unis n’y a pas de plan immédiat d’action militaire contre l’Iran ont fait chuter les prix du pétrole brut de plus de 3 % en un jour.",
     "reason": "chiffres absents de la citation : [3.0]"
    },
    {
-    "id": "F3",
+    "id": "F23",
     "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-    "claim": "Les stocks de pétrole brut aux États-Unis ont augmenté de 828 000 barils, contre une baisse attendue de 764 000 barils, ajoutant une pression de vente sur les prix.",
+    "claim": "Un stock de pétrole brut aux États-Unis a augmenté de 828 000 barils, contre une baisse attendue de 764 000 barils, ce qui a ajouté une pression de vente sur les prix du pétrole brut.",
     "reason": "chiffres absents de la citation : [764000.0]"
-   },
-   {
-    "id": "F4",
-    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-    "claim": "Les prix du WTI ont rebondi de plus de 3 % après les attaques, atteignant 81,42 $ le baril, avant de redescendre après les commentaires de Trump.",
-    "reason": "chiffres absents de la citation : [81.42]"
-   },
-   {
-    "id": "F20",
-    "url": "https://www.rigzone.com/news/kmg_brings_chevron_shell_china_oil_majors_to_probe_precaspian_potential-24-dec-2026-185398-article/?rss=true",
-    "claim": "Les investissements dans la recherche et l'exploration ont augmenté de 42 % au premier trimestre 2026, atteignant 113,5 milliards de tenge.",
-    "reason": "chiffres absents de la citation : [2026.0]"
-   },
-   {
-    "id": "F26",
-    "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
-    "claim": "Les stocks de gaz naturel en Europe seront à moins de 20 % d'ici le printemps 2027.",
-    "reason": "chiffres absents de la citation : [2027.0]"
-   },
-   {
-    "id": "F28",
-    "url": "https://oilprice.com/Energy/Natural-Gas/LNG-Glut-Pushed-Back-as-Qatars-Export-Disruptions-Drag-Into-2027.html",
-    "claim": "La production mondiale de GNL devrait augmenter d’environ 66 millions de tonnes en 2027.",
-    "reason": "chiffres absents de la citation : [2027.0]"
    }
   ]
  }
