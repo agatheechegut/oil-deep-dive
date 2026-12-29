@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-26T01:47:48+00:00",
+ "updated": "2026-12-29T04:01:05+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-26T01:47:48+00:00",
+  "updated": "2026-12-29T04:01:06+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,81 +12,71 @@
    },
    {
     "agent": "extracteur",
-    "out": 23
+    "out": 20
    },
    {
     "agent": "verificateur",
-    "confirmes": 1,
-    "source_unique": 19,
-    "rejetes": 3,
-    "doublons_fusionnes": 0
+    "confirmes": 2,
+    "source_unique": 15,
+    "rejetes": 2,
+    "doublons_fusionnes": 1
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 3,
+    "evenements": 4,
     "analyses": 3,
-    "breves": 0
+    "breves": 1
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Attaque maritime au large de la côte d’Oman",
+      "evenement": "Impact géopolitique et prix du pétrole",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « l'écart Brent − WTI [...] mesure la prime de risque sur le brut hors États-Unis », ce qui est une erreur de raisonnement de marché car cet écart reflète principalement les déséquilibres d'offre et de demande entre les bassins de production (notamment le Moyen-Orient et l'Amérique du Nord) et les coûts de transport, et non une prime de risque spécifique au brut hors États-Unis.",
-       "La phrase « Les faits ne précisent pas d'alternative spécifique aux stocks ou à d'autres routes, mais l'absence de mention d'une perturbation du détroit suggère que la capacité restante reste disponible » est une interprétation déductive qui va au-delà des faits cités, qui indiquent simplement que les volumes continuent de sortir sous protection, sans conclure explicitement à la disponibilité de la capacité restante."
+       "corrigé : L'affirmation « Le risque géopolitique se transmet principalement via l'écart Brent − WTI » est une interprétation causale non soutenue par les faits [F2], [F4] ou les données [D3], qui ne décrivent que la coexistence de tensions et d'un écart, sans établir de mécanisme de transmission principal.",
+       "La phrase « Attaque américaine sur Cuba introduit un risque géopolitique supplémentaire » est grammaticalement incorrecte (manque du sujet ou de l'article), ce qui peut nuire à la clarté pour le lecteur."
       ]
      },
      {
-      "evenement": "Condamnation et problèmes d’élimination d’eau de Devon Energy",
+      "evenement": "Iraq dépasse son quota de production en novembre",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « Le volume d'eau produite dans le Permian dépasse 20 millions de barils par jour [F14], soit environ 1,41 fois la production quotidienne de brut des États-Unis (14,19 Mb/j) [D18] » est trompeuse car elle compare un volume de saumure et de produits chimiques (F14) à une production de brut, créant une fausse équivalence de flux qui n'est pas soutenue par les faits et qui fausse la perception de l'impact sur le marché du pétrole.",
-       "La phrase « Le risque de réduction de production se transmet sur le Brent spot et l'écart Brent-WTI, indicateurs à surveiller [D1] et [D3] » présente une transmission de risque comme une certitude alors que les faits ne précisent pas la durée ni l'ampleur de la contrainte, ce qui devrait être nuancé par un conditionnel ou une hypothèse."
+       "corrigé : L'affirmation « trois pétroliers ont été touchés » n'est pas soutenue par les faits, [F8] indiquant uniquement que « plusieurs pétroliers » ont été frappés sans préciser le nombre.",
+       "corrigé : L'affirmation « les attaques de drones ont eu lieu les 15 et 16 décembre » n'est pas soutenue par les faits, [F8] ne précisant que le mois de décembre sans donner de dates exactes.",
+       "Le calcul « L'excédent de production représente 0,06 du quota irakien » est une interprétation mathématique (280 000 / 4 431 000 ≈ 0,063) qui n'est pas explicitement mentionnée dans les faits, bien que cohérente avec les données fournies."
       ]
      },
      {
-      "evenement": "Nigeria vise à attirer 30-50 milliards d'investissement",
+      "evenement": "Destruction d'un drone iranien dans le détroit du Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « L’investissement visé représente 27 milliards de dollars de moins que le total des plans approuvés depuis 2024 » est trompeuse car elle compare une fourchette d'objectifs d'investissement (30-50 Md$) à un total cumulé de plans approuvés (57 Md$) sans que les faits [F9] et [F10] ne soutiennent cette comparaison directe ni ne définissent ces montants comme des flux équivalents ou opposés.",
-       "La phrase « L’objectif de production de 3 000 000 b/j dépasse la capacité de la nouvelle raffinerie de 700 000 b/j de 2,3e+06 b/j » est une comparaison sans pertinence économique directe, car la production de brut et la capacité de raffinage sont des flux distincts qui ne se soustraient pas l'un à l'autre pour former un écart significatif."
+       "Le passage « 3,65 représente le rapport entre ce volume et les importations nettes de brut des États-Unis, soit 2,49 Mb/j [D33] » est une information dérivée non présente dans les faits ou données fournis, ce qui constitue une précision utile mais non vérifiée par les sources citées."
       ]
      }
     ]
-   },
-   {
-    "agent": "publication",
-    "analyses_conservees": 2
    }
   ],
   "llm_calls": {
-   "groq": 24
+   "groq": 25
   },
   "llm_incidents": [],
   "rejected": [
    {
     "id": "F18",
-    "url": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
-    "claim": "Un autre pétrolier a été frappé par un projectile inconnu, mais l'impact a été porté par un remorqueur attaché à la cargaison, sans dommages environnementaux.",
-    "reason": "citation introuvable dans la source (score 74)"
+    "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
+    "claim": "Le niveau de gaz en stockage de l'Union européenne était de 54,84 % le 27 décembre, le plus bas depuis 2021.",
+    "reason": "chiffres absents de la citation : [27.0, 2021.0]"
    },
    {
-    "id": "F22",
-    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-    "claim": "Les déclarations de Donald Trump indiquant qu’aux États-Unis n’y a pas de plan immédiat d’action militaire contre l’Iran ont fait chuter les prix du pétrole brut de plus de 3 % en un jour.",
-    "reason": "chiffres absents de la citation : [3.0]"
-   },
-   {
-    "id": "F23",
-    "url": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-    "claim": "Un stock de pétrole brut aux États-Unis a augmenté de 828 000 barils, contre une baisse attendue de 764 000 barils, ce qui a ajouté une pression de vente sur les prix du pétrole brut.",
-    "reason": "chiffres absents de la citation : [764000.0]"
+    "id": "F19",
+    "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
+    "claim": "En 2023, la Russie était le deuxième fournisseur d'LNG de l'Union européenne après les États‑Unis.",
+    "reason": "chiffres absents de la citation : [2023.0]"
    }
   ]
  }
