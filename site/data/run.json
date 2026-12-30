@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T04:01:05+00:00",
+ "updated": "2026-12-30T02:18:08+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2026-12-29T04:01:06+00:00",
+  "updated": "2026-12-30T02:18:08+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,71 +12,76 @@
    },
    {
     "agent": "extracteur",
-    "out": 20
+    "out": 22
    },
    {
     "agent": "verificateur",
-    "confirmes": 2,
-    "source_unique": 15,
+    "confirmes": 4,
+    "source_unique": 14,
     "rejetes": 2,
-    "doublons_fusionnes": 1
+    "doublons_fusionnes": 2
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 4,
+    "evenements": 6,
     "analyses": 3,
-    "breves": 1
+    "breves": 3
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Impact géopolitique et prix du pétrole",
+      "evenement": "Prix du pétrole, Fed et actions après attaques du Hormuz",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « Le risque géopolitique se transmet principalement via l'écart Brent − WTI » est une interprétation causale non soutenue par les faits [F2], [F4] ou les données [D3], qui ne décrivent que la coexistence de tensions et d'un écart, sans établir de mécanisme de transmission principal.",
-       "La phrase « Attaque américaine sur Cuba introduit un risque géopolitique supplémentaire » est grammaticalement incorrecte (manque du sujet ou de l'article), ce qui peut nuire à la clarté pour le lecteur."
+       "corrigé : Le texte affirme que « trois navires ont heurté des mines, entraînant explosions et incendies », or le fait [F20] ne mentionne que le fait que trois pétroliers ont frappé des mines, sans aucune référence à des explosions ou des incendies, ce qui constitue une réinterprétation ajoutant des conséquences non soutenues par les faits.",
+       "corrigé : C1 rejeté : expression non autorisée",
+       "La phrase « Cela représente environ {C1} fois le volume des importations nettes de brut des États‑Unis, qui était de 2,49 Mb/j la même semaine [D33] » contient une incohérence temporelle, car le volume du détroit est donné pour le 3e trimestre 2026 [D34] tandis que les importations américaines sont données pour la semaine au 18 décembre 2026, qui ne sont pas « la même semaine »."
       ]
      },
      {
-      "evenement": "Iraq dépasse son quota de production en novembre",
+      "evenement": "Prix du Brent chute, drone détruit, frappes ciblées",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : L'affirmation « trois pétroliers ont été touchés » n'est pas soutenue par les faits, [F8] indiquant uniquement que « plusieurs pétroliers » ont été frappés sans préciser le nombre.",
-       "corrigé : L'affirmation « les attaques de drones ont eu lieu les 15 et 16 décembre » n'est pas soutenue par les faits, [F8] ne précisant que le mois de décembre sans donner de dates exactes.",
-       "Le calcul « L'excédent de production représente 0,06 du quota irakien » est une interprétation mathématique (280 000 / 4 431 000 ≈ 0,063) qui n'est pas explicitement mentionnée dans les faits, bien que cohérente avec les données fournies."
+       "Le passage « Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient [F15]. Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz, menaçant la sécurité du transport maritime de pétrole [F14]. » répète presque mot pour mot les informations déjà présentées dans les deux paragraphes précédents, ce qui alourdit inutilement la lecture."
       ]
      },
      {
-      "evenement": "Destruction d'un drone iranien dans le détroit du Hormuz",
+      "evenement": "Contrôle des Houthis sur la côte du Red Sea",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « 3,65 représente le rapport entre ce volume et les importations nettes de brut des États-Unis, soit 2,49 Mb/j [D33] » est une information dérivée non présente dans les faits ou données fournis, ce qui constitue une précision utile mais non vérifiée par les sources citées."
+       "corrigé : Le texte affirme que « Les stocks commerciaux de brut aux États‑Unis (423,3 Mb) pourraient compenser partiellement une réduction des exportations saoudiennes », ce qui est économiquement faux car les stocks américains ne compensent pas une réduction de l'offre mondiale (ils ne remplacent pas le pétrole saoudien sur le marché global, ils ne font que lisser la demande locale ou servir de tampon temporaire sans annuler la perte d'offre).",
+       "corrigé : C1 rejeté : expression non autorisée",
+       "Le passage « Les Houthis contrôlent la côte du Red Sea du Yémen, menaçant les exportations pétrolières saoudiennes [F8]. La Chine a négocié un accord de passage sécurisé pour les pétroliers saoudiens vers la Chine [F9]. Les États‑Unis ont conclu un accord de cessez‑le‑feu avec les Houthis, garantissant la non‑attaque des navires américains [F10]. La Chine a accepté de protéger les cargaisons pétrolières saoudiennes en échange de la poursuite des livraisons de pièces militaires aux Houthis [F11]. » est une répétition mot pour mot du bloc de faits précédent, ce qui est redondant."
       ]
      }
     ]
+   },
+   {
+    "agent": "publication",
+    "analyses_conservees": 2
    }
   ],
   "llm_calls": {
-   "groq": 25
+   "groq": 23
   },
   "llm_incidents": [],
   "rejected": [
    {
-    "id": "F18",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
-    "claim": "Le niveau de gaz en stockage de l'Union européenne était de 54,84 % le 27 décembre, le plus bas depuis 2021.",
-    "reason": "chiffres absents de la citation : [27.0, 2021.0]"
+    "id": "F2",
+    "url": "https://www.theage.com.au/business/markets/asx-set-to-rise-stocks-drop-on-wall-street-big-tech-pulls-back-20261230-p61pb3.html",
+    "claim": "Le prix du Brent, standard international, a chuté de 0,9 % pour se situer à 89,37 USD le baril.",
+    "reason": "chiffres absents de la citation : [89.37]"
    },
    {
-    "id": "F19",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
-    "claim": "En 2023, la Russie était le deuxième fournisseur d'LNG de l'Union européenne après les États‑Unis.",
-    "reason": "chiffres absents de la citation : [2023.0]"
+    "id": "F18",
+    "url": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
+    "claim": "Une augmentation des coûts de transport pourrait entraîner une hausse des tarifs de fret et des primes d'assurance pour les cargaisons LNG.",
+    "reason": "citation introuvable dans la source (score 83)"
    }
   ]
  }

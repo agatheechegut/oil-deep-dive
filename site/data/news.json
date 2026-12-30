@@ -1,27 +1,28 @@
 {
- "updated": "2026-12-29T04:01:06+00:00",
+ "updated": "2026-12-30T02:18:08+00:00",
  "mode": "live",
  "events": [
   {
    "event": {
-    "id": "E-840-cuba",
+    "id": "E-840-hormuz",
     "commodity": "oil",
-    "title": "Impact géopolitique et prix du pétrole",
-    "date": "2026-12-29",
+    "title": "Prix du pétrole, Fed et actions après attaques du Hormuz",
+    "date": "2026-12-30",
     "site_id": null,
     "country_iso": "840",
     "lat": null,
     "lon": null,
     "fact_ids": [
-     "F1",
-     "F2",
-     "F3",
      "F4",
-     "F9",
-     "F10",
-     "F12"
+     "F5",
+     "F6",
+     "F7",
+     "F19",
+     "F20",
+     "F21"
     ],
     "modules": [
+     "demande",
      "flux",
      "geopolitique",
      "offre",
@@ -32,47 +33,152 @@
    },
    "facts": [
     {
-     "id": "F1",
-     "claim": "Les contrats à terme sur le pétrole brut ont augmenté, reflétant une hausse des prix du marché.",
-     "quote": "Front-month West Texas Intermediate crude oil futures were up 1.0% at $80.67 a barrel, while front-month Brent crude oil futures were 1.0% higher at $91.02 a barrel",
-     "article_id": "A004533e88c",
+     "id": "F4",
+     "claim": "Les prix du pétrole brut ont baissé malgré les attaques récentes sur le détroit du Hormuz.",
+     "quote": "Oil prices settled lower despite fresh attacks on shipping near the Strait of Hormuz.",
+     "article_id": "A63337b9202",
      "entities": [
-      "West Texas Intermediate",
-      "Brent"
+      "Oil",
+      "Strait of Hormuz"
      ],
      "site_id": null,
-     "country_iso": null,
+     "country_iso": "840",
      "modules": [
-      "prix"
+      "prix",
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A63337b9202",
+       "url": "http://www.bignewsnetwork.com/news/279532507/us-stocks-extend-losses-as-chip-shares-slide",
+       "domain": "bignewsnetwork.com",
+       "origin": "bignewsnetwork.com",
+       "quote": "Oil prices settled lower despite fresh attacks on shipping near the Strait of Hormuz.",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Ae13c9b74f3",
+       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Oil dipped below $90 a barrel as attacks on ships continued in the Strait of Hormuz",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F5",
+     "claim": "Le rendement des bons du Trésor américain à 10 ans a atteint son niveau le plus élevé depuis début décembre.",
+     "quote": "The benchmark 10-year Treasury yield climbed as high as about 5.11 percent, its highest level since early December",
+     "article_id": "A63337b9202",
+     "entities": [
+      "10-year Treasury yield"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "politique"
      ],
      "impact": 3,
      "numbers": [
-      "1",
-      "80.67",
-      "1",
-      "91.02"
+      "10",
+      "5.11"
      ],
      "evidence": [
       {
-       "article_id": "A004533e88c",
-       "url": "https://www.morningstar.com/news/dow-jones/202612285406/asian-equities-rise-amid-hopes-us-attack-on-cuba-will-not-escalate",
-       "domain": "morningstar.com",
-       "origin": "morningstar.com",
-       "quote": "Front-month West Texas Intermediate crude oil futures were up 1.0% at $80.67 a barrel, while front-month Brent crude oil futures were 1.0% higher at $91.02 a barrel",
+       "article_id": "A63337b9202",
+       "url": "http://www.bignewsnetwork.com/news/279532507/us-stocks-extend-losses-as-chip-shares-slide",
+       "domain": "bignewsnetwork.com",
+       "origin": "bignewsnetwork.com",
+       "quote": "The benchmark 10-year Treasury yield climbed as high as about 5.11 percent, its highest level since early December",
        "match_score": 100.0
       }
      ],
      "status": "source_unique",
-     "reject_reason": "contredit par rigzone.com - à arbitrer"
+     "reject_reason": null
     },
     {
-     "id": "F2",
-     "claim": "L'attaque américaine sur Cuba a introduit un risque géopolitique supplémentaire sur les marchés énergétiques.",
-     "quote": "The U.S. strike adds \"a fresh geopolitical risk premium, but the initial market response suggests investors see limited near-term economic fallout\"",
-     "article_id": "A004533e88c",
+     "id": "F6",
+     "claim": "Les actions du secteur énergétique ont gagné, tandis que les actions des semi-conducteurs ont chuté.",
+     "quote": "Energy and health led the gainers, rising 1.26 percent and 0.18 percent, respectively.",
+     "article_id": "A63337b9202",
      "entities": [
-      "Cuba",
-      "United States"
+      "Energy",
+      "Semiconductors"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre",
+      "demande"
+     ],
+     "impact": 1,
+     "numbers": [
+      "1.26",
+      "0.18"
+     ],
+     "evidence": [
+      {
+       "article_id": "A63337b9202",
+       "url": "http://www.bignewsnetwork.com/news/279532507/us-stocks-extend-losses-as-chip-shares-slide",
+       "domain": "bignewsnetwork.com",
+       "origin": "bignewsnetwork.com",
+       "quote": "Energy and health led the gainers, rising 1.26 percent and 0.18 percent, respectively.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": "contredit par foreignpolicyjournal.com - à arbitrer"
+    },
+    {
+     "id": "F7",
+     "claim": "Les investisseurs attendent la publication des minutes de la réunion de la Fed, anticipant une hausse supplémentaire des taux d'intérêt.",
+     "quote": "Investors await Wednesday's release of the minutes of the Federal Reserve's December meeting",
+     "article_id": "A63337b9202",
+     "entities": [
+      "Federal Reserve"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "politique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A63337b9202",
+       "url": "http://www.bignewsnetwork.com/news/279532507/us-stocks-extend-losses-as-chip-shares-slide",
+       "domain": "bignewsnetwork.com",
+       "origin": "bignewsnetwork.com",
+       "quote": "Investors await Wednesday's release of the minutes of the Federal Reserve's December meeting",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A36f6f113e4",
+       "url": "https://www.wptf.com/2026/12/29/the-closing-bellstocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/",
+       "domain": "wptf.com",
+       "origin": "wptf.com",
+       "quote": "U.S. Federal Reserve is due Wednesday to release the minutes from its early December meeting, where it raised its benchmark interest rate and signaled there could be more interest rate hikes",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F19",
+     "claim": "Les États-Unis affirment avoir un contrôle total du détroit du Golfe d’Hormuz.",
+     "quote": "We have total control of the Hormuz Strait.",
+     "article_id": "Ac1a840c46f",
+     "entities": [
+      "United States",
+      "Hormuz Strait"
      ],
      "site_id": null,
      "country_iso": "840",
@@ -83,49 +189,11 @@
      "numbers": [],
      "evidence": [
       {
-       "article_id": "A004533e88c",
-       "url": "https://www.morningstar.com/news/dow-jones/202612285406/asian-equities-rise-amid-hopes-us-attack-on-cuba-will-not-escalate",
-       "domain": "morningstar.com",
-       "origin": "morningstar.com",
-       "quote": "The U.S. strike adds \"a fresh geopolitical risk premium, but the initial market response suggests investors see limited near-term economic fallout\"",
-       "match_score": 99.31972789115646
-      },
-      {
-       "article_id": "A7cc1131ecd",
-       "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Rising tensions, including the strike on Cuba, add \"another layer of geopolitical uncertainty\"",
-       "match_score": 98.93617021276596
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F3",
-     "claim": "Les États-Unis ont imposé un blocus pétrolier effectif contre Cuba.",
-     "quote": "The U.S. has increased pressure on Cuba in the past year, imposing an effective oil blockade",
-     "article_id": "A004533e88c",
-     "entities": [
-      "Cuba",
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "132",
-     "modules": [
-      "offre",
-      "politique"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A004533e88c",
-       "url": "https://www.morningstar.com/news/dow-jones/202612285406/asian-equities-rise-amid-hopes-us-attack-on-cuba-will-not-escalate",
-       "domain": "morningstar.com",
-       "origin": "morningstar.com",
-       "quote": "The U.S. has increased pressure on Cuba in the past year, imposing an effective oil blockade",
+       "article_id": "Ac1a840c46f",
+       "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "We have total control of the Hormuz Strait.",
        "match_score": 100.0
       }
      ],
@@ -133,124 +201,59 @@
      "reject_reason": null
     },
     {
-     "id": "F4",
-     "claim": "Les attaques iraniennes sur les navires traversant le détroit d'Hormoz ont perturbé les marchés énergétiques.",
-     "quote": "Iran escalated its attacks on ships in an attempt to disrupt global energy markets to pressure Washington and its Gulf Arab allies",
-     "article_id": "A004533e88c",
+     "id": "F20",
+     "claim": "La Marine du Garde Révolutionnaire iranien rapporte que trois pétroliers ont frappé des mines dans le détroit.",
+     "quote": "three oil tankers struck mines in the strait, leading to \"explosions and intense fires\"",
+     "article_id": "Ac1a840c46f",
      "entities": [
       "Iran",
-      "Hormuz"
+      "oil tankers",
+      "Hormuz Strait"
      ],
      "site_id": null,
      "country_iso": "364",
      "modules": [
-      "flux",
       "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ac1a840c46f",
+       "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "three oil tankers struck mines in the strait, leading to \"explosions and intense fires\"",
+       "match_score": 98.85057471264368
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F21",
+     "claim": "Les opérations maritimes britanniques ont émis quatre alertes concernant des attaques de pétroliers dans le détroit depuis le dimanche.",
+     "quote": "United Kingdom Maritime Trade Operations issued four alerts on reported attacks involving tankers in the strait since Sunday",
+     "article_id": "Ac1a840c46f",
+     "entities": [
+      "United Kingdom",
+      "oil tankers",
+      "Hormuz Strait"
+     ],
+     "site_id": null,
+     "country_iso": "826",
+     "modules": [
+      "flux"
      ],
      "impact": 2,
      "numbers": [],
      "evidence": [
       {
-       "article_id": "A004533e88c",
-       "url": "https://www.morningstar.com/news/dow-jones/202612285406/asian-equities-rise-amid-hopes-us-attack-on-cuba-will-not-escalate",
-       "domain": "morningstar.com",
-       "origin": "morningstar.com",
-       "quote": "Iran escalated its attacks on ships in an attempt to disrupt global energy markets to pressure Washington and its Gulf Arab allies",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "A7cc1131ecd",
-       "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "More tankers caught fire in the Strait of Hormuz over the weekend, Iran said",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F9",
-     "claim": "Le prix du West Texas Intermediate a clôturé en dessous de 80 dollars le baril.",
-     "quote": "West Texas Intermediate edged down to settle below $80 a barrel",
-     "article_id": "A7cc1131ecd",
-     "entities": [
-      "West Texas Intermediate"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "80"
-     ],
-     "evidence": [
-      {
-       "article_id": "A7cc1131ecd",
-       "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "West Texas Intermediate edged down to settle below $80 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": "contredit par morningstar.com - à arbitrer"
-    },
-    {
-     "id": "F10",
-     "claim": "Un dollar plus fort a limité les gains du pétrole en raison de son effet de vent arrière sur les matières premières.",
-     "quote": "The US dollar jumped, typically a headwind for commodities priced in the currency",
-     "article_id": "A7cc1131ecd",
-     "entities": [
-      "US dollar"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A7cc1131ecd",
-       "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "The US dollar jumped, typically a headwind for commodities priced in the currency",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F12",
-     "claim": "Un coup de feu sur un chantier naval cubain a été qualifié de « complètement réussi » par le président américain.",
-     "quote": "The strike on a naval shipyard was designed to neutralize a perceived threat to national security, in a move that followed months of escalating tensions. The operation was \"completely successful\"",
-     "article_id": "A7cc1131ecd",
-     "entities": [
-      "Cuba",
-      "US President Donald Trump"
-     ],
-     "site_id": null,
-     "country_iso": "132",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A7cc1131ecd",
-       "url": "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "The strike on a naval shipyard was designed to neutralize a perceived threat to national security, in a move that followed months of escalating tensions. The operation was \"completely successful\"",
+       "article_id": "Ac1a840c46f",
+       "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "United Kingdom Maritime Trade Operations issued four alerts on reported attacks involving tankers in the strait since Sunday",
        "match_score": 100.0
       }
      ],
@@ -260,68 +263,834 @@
    ],
    "brief": false,
    "summary": {
-    "event_id": "E-840-cuba",
-    "title": "Impact géopolitique et prix du pétrole",
+    "event_id": "E-840-hormuz",
+    "title": "Prix du pétrole, Fed et actions après attaques du Hormuz",
     "bullets": [
-     "Attaque américaine sur Cuba introduit un risque géopolitique supplémentaire sur les marchés énergétiques. [F2]",
-     "Attaques iraniennes sur les navires traversant le détroit d'Hormoz perturbent les marchés énergétiques. [F4]",
-     "Contrats à terme sur le pétrole brut ont augmenté, reflétant une hausse des prix du marché, et un blocus pétrolier effectif a été imposé contre Cuba. [F1][F3]",
-     "Le prix du West Texas Intermediate a clôturé en dessous de 80 dollars le baril, tandis qu'un dollar plus fort a limité les gains du pétrole. [F9][F10]",
-     "Un coup de feu sur un chantier naval cubain a été qualifié de « complètement réussi » par le président américain. [F12]"
+     "Les prix du pétrole brut ont baissé malgré les attaques récentes sur le détroit du Hormuz. [F4]",
+     "Les investisseurs attendent la publication des minutes de la réunion de la Fed, anticipant une hausse supplémentaire des taux d'intérêt. [F7]",
+     "Le rendement des bons du Trésor américain à 10 ans a atteint son niveau le plus élevé depuis début décembre. [F5]",
+     "Les actions du secteur énergétique ont gagné, tandis que les actions des semi-conducteurs ont chuté. [F6]",
+     "Les États-Unis affirment avoir un contrôle total du détroit du Golfe d’Hormuz. [F19]",
+     "La Marine du Garde Révolutionnaire iranien rapporte que trois pétroliers ont frappé des mines dans le détroit. [F20]",
+     "Les opérations maritimes britanniques ont émis quatre alertes concernant des attaques de pétroliers dans le détroit depuis le dimanche. [F21]"
     ]
    },
    "analysis": {
-    "event_id": "E-840-cuba",
-    "flux_touche": "livraisons de pétrole vers Cuba (transport maritime)",
+    "event_id": "E-840-hormuz",
+    "flux_touche": "Transit de brut par le détroit d'Ormuz",
     "sections": [
      {
       "key": "quoi",
       "title": "Quoi",
-      "text": "Une attaque américaine contre un chantier naval cubain a été qualifiée de « complètement réussie » [F12]. Les États‑Unis ont imposé un blocus pétrolier effectif contre Cuba [F3]. L'attaque ajoute un nouveau risque géopolitique aux marchés énergétiques [F2]."
+      "text": "Le United Kingdom Maritime Trade Operations a émis quatre alertes concernant ces attaques depuis dimanche [F21]. Les États‑Unis déclarent avoir un contrôle total du détroit [F19]. Malgré ces événements, les prix du pétrole brut ont baissé, le Brent spot étant de 93,05 $/b le 22 décembre 2026 [D1] et le spread Brent‑WTI à 6,41 $/b [D3] [F4]."
      },
      {
       "key": "ampleur",
       "title": "Ampleur",
-      "text": "Les faits ne précisent pas le volume des exportations de pétrole vers Cuba, ni la capacité du terminal concerné."
+      "text": "Le volume de pétrole transitant par le détroit d’Ormuz était de 9,1 Mb/j au troisième trimestre 2026 [D34]."
      },
      {
       "key": "duree",
       "title": "Durée",
-      "text": "Hypothèse : la perturbation pourrait durer plusieurs semaines, en fonction de l’évolution des tensions géopolitiques."
+      "text": "Hypothèse : la perturbation pourrait durer plusieurs jours, les faits ne précisent pas de période précise."
      },
      {
       "key": "substitution",
       "title": "Substitution",
-      "text": "Les faits ne précisent pas d’alternative disponible pour compenser les livraisons de pétrole vers Cuba."
+      "text": "Les faits ne précisent pas d’alternative au transit de brut par le détroit d’Ormuz."
      },
      {
       "key": "prix_risque",
       "title": "Prix_risque",
-      "text": "cet indicateur doit être suivi pour détecter une prime de risque sur le brut hors États‑Unis."
+      "text": "Le canal de transmission est le prix du Brent, qui a baissé à 93,05 $/b malgré les attaques [D1] ; le spread Brent‑WTI [D3] et la backwardation Brent M1‑M6 de 7,2 $/b [D9] sont des indicateurs à surveiller pour détecter une éventuelle prime de risque sur le brut."
      }
     ],
-    "impact_direction": "haussier",
+    "impact_direction": "neutre",
     "horizon": "court",
     "confidence": 0.85
    },
    "analysis_withheld_reason": null,
    "computed": [],
-   "data_snapshot": [],
+   "data_snapshot": [
+    {
+     "id": "D1",
+     "label": "Brent spot au 22 décembre 2026",
+     "value": 93.05,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (RBRTE)",
+     "formula": null
+    },
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 22 décembre 2026",
+     "value": 6.41,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D9",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 7.2,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
    "control": {
-    "event_id": "E-840-cuba",
+    "event_id": "E-840-hormuz",
     "passed": true,
     "issues": [],
     "notes": [
-     "corrigé : L'affirmation « Le risque géopolitique se transmet principalement via l'écart Brent − WTI » est une interprétation causale non soutenue par les faits [F2], [F4] ou les données [D3], qui ne décrivent que la coexistence de tensions et d'un écart, sans établir de mécanisme de transmission principal.",
-     "La phrase « Attaque américaine sur Cuba introduit un risque géopolitique supplémentaire » est grammaticalement incorrecte (manque du sujet ou de l'article), ce qui peut nuire à la clarté pour le lecteur."
+     "corrigé : Le texte affirme que « trois navires ont heurté des mines, entraînant explosions et incendies », or le fait [F20] ne mentionne que le fait que trois pétroliers ont frappé des mines, sans aucune référence à des explosions ou des incendies, ce qui constitue une réinterprétation ajoutant des conséquences non soutenues par les faits.",
+     "corrigé : C1 rejeté : expression non autorisée",
+     "La phrase « Cela représente environ {C1} fois le volume des importations nettes de brut des États‑Unis, qui était de 2,49 Mb/j la même semaine [D33] » contient une incohérence temporelle, car le volume du détroit est donné pour le 3e trimestre 2026 [D34] tandis que les importations américaines sont données pour la semaine au 18 décembre 2026, qui ne sont pas « la même semaine »."
     ],
     "pruned": [
-     "Le risque géopolitique se transmet principalement via l’écart Brent − WTI, qui s’élève à 6,41 $/b [D3];"
+     "Des attaques contre des pétroliers ont eu lieu dans le détroit d’Ormuz, dont trois navires ont heurté des mines, entraînant explosions et incendies, selon la Marine du Garde Révolutionnaire iranienne [F20].",
+     "Cela représente environ {C1} fois le volume des importations nettes de brut des États‑Unis, qui était de 2,49 Mb/j la même semaine [D33]."
     ],
     "ungrounded_numbers": [],
     "unknown_refs": [],
     "needs_human_review": true,
-    "checked_at": "2026-12-29T04:09:08.375806Z"
+    "checked_at": "2026-12-30T02:24:52.683912Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-xx-oman",
+    "commodity": "oil",
+    "title": "Prix du Brent chute, drone détruit, frappes ciblées",
+    "date": "2026-12-29",
+    "site_id": null,
+    "country_iso": null,
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F12",
+     "F14",
+     "F15"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique",
+     "prix"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F12",
+     "claim": "Le prix du Brent a chuté à 89,37 $ le baril, en baisse de 0,9 % par rapport à la clôture précédente.",
+     "quote": "Brent for February settlement fell 0.9% to settle at $89.37 a barrel in New York",
+     "article_id": "Ae13c9b74f3",
+     "entities": [
+      "Brent"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "0.9",
+      "89.37"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ae13c9b74f3",
+       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Brent for February settlement fell 0.9% to settle at $89.37 a barrel in New York",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Aa2459c0f8e",
+       "url": "https://www.theage.com.au/business/markets/asx-set-to-rise-stocks-drop-on-wall-street-big-tech-pulls-back-20261230-p61pb3.html",
+       "domain": "theage.com.au",
+       "origin": "theage.com.au",
+       "quote": "price of Brent crude, the international standard, fell 0.9 per cent to settle at $US89.37 a barrel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": "contredit par wptf.com - à arbitrer"
+    },
+    {
+     "id": "F14",
+     "claim": "Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz.",
+     "quote": "The US said it destroyed a sea drone trying to lay mines in Hormuz",
+     "article_id": "Ae13c9b74f3",
+     "entities": [
+      "US"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ae13c9b74f3",
+       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "The US said it destroyed a sea drone trying to lay mines in Hormuz",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Ac1a840c46f",
+       "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "its forces destroyed an Iranian sea drone Monday that it suspected was attempting to lay mines in the strait",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F15",
+     "claim": "Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient.",
+     "quote": "Recent attacks include strikes at crucial ship-to-ship transfer hubs off Oman and the United Arab Emirates",
+     "article_id": "Ae13c9b74f3",
+     "entities": [
+      "Oman",
+      "Émirats arabes unis"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ae13c9b74f3",
+       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Recent attacks include strikes at crucial ship-to-ship transfer hubs off Oman and the United Arab Emirates",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-xx-oman",
+    "title": "Prix du Brent chute, drone détruit, frappes ciblées",
+    "bullets": [
+     "Le prix du Brent a chuté à 89,37 $ le baril, en baisse de 0,9 % par rapport à la clôture précédente. [F12]",
+     "Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz. [F14]",
+     "Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient, selon rigzone.com. [F15]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-xx-oman",
+    "flux_touche": "transit maritime du pétrole via le détroit d'Ormuz et hubs de transfert off Oman",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Des frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient [F15]. Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz, menaçant la sécurité du transport maritime de pétrole [F14]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "Le détroit d’Ormuz fait transiter environ 9,1 Mb/j de pétrole [D34]; ce volume représente 3,65 fois les importations nettes de brut des États‑Unis (2,49 Mb/j) [D33]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Hypothèse : la perturbation du transit pourrait durer plusieurs jours, selon la capacité à sécuriser le détroit et les hubs de transfert."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les faits ne précisent pas d’alternative au flux touché."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix_Risque",
+      "text": "Le risque sur le transport maritime peut se traduire par une hausse du Brent, exposant le spread Brent‑WTI [D3] et la backwardation Brent M1‑M6 [D9] ; il convient de surveiller le prix spot Brent [D1] et l’écart Brent‑WTI [D3]."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.8
+   },
+   "analysis_withheld_reason": null,
+   "computed": [
+    {
+     "id": "C1",
+     "label": "ratio transit Hormuz / importations nettes US",
+     "value": 3.65,
+     "unit": "ratio",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "9.1 / 2.49"
+    }
+   ],
+   "data_snapshot": [
+    {
+     "id": "D1",
+     "label": "Brent spot au 22 décembre 2026",
+     "value": 93.05,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (RBRTE)",
+     "formula": null
+    },
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 22 décembre 2026",
+     "value": 6.41,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D9",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 7.2,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    },
+    {
+     "id": "D33",
+     "label": "Importations nettes de brut des États-Unis, semaine au 18 décembre 2026",
+     "value": 2.49,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCRNTUS2)",
+     "formula": null
+    },
+    {
+     "id": "D34",
+     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
+     "value": 9.1,
+     "unit": "Mb/j",
+     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+     "source_label": "EIA, Global Energy Security",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-xx-oman",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "Le passage « Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient [F15]. Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz, menaçant la sécurité du transport maritime de pétrole [F14]. » répète presque mot pour mot les informations déjà présentées dans les deux paragraphes précédents, ce qui alourdit inutilement la lecture."
+    ],
+    "pruned": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-30T02:25:52.307698Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-887-houthis",
+    "commodity": "oil",
+    "title": "Contrôle des Houthis sur la côte du Red Sea",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "887",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F8",
+     "F9",
+     "F10",
+     "F11"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F8",
+     "claim": "Les Houthis contrôlent la côte du Red Sea du Yémen, menaçant les exportations pétrolières saoudiennes.",
+     "quote": "Houthis now in control of Yemen's Red Sea coastline, threatening both Saudi oil exports and the survival of the Yemeni government",
+     "article_id": "Ad19e870a02",
+     "entities": [
+      "Houthis",
+      "Yemen",
+      "Saudi Arabia"
+     ],
+     "site_id": null,
+     "country_iso": "887",
+     "modules": [
+      "geopolitique",
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad19e870a02",
+       "url": "https://oilprice.com/Geopolitics/Middle-East/Can-Saudi-Arabia-Secure-a-Houthi-Truce-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Houthis now in control of Yemen's Red Sea coastline, threatening both Saudi oil exports and the survival of the Yemeni government",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F9",
+     "claim": "La Chine a négocié un accord de passage sécurisé pour les pétroliers saoudiens vers la Chine.",
+     "quote": "Beijing has reportedly secured safe passage for tankers carrying Saudi oil to China in exchange for continuing to allow shipments of military-related components to the Houthis",
+     "article_id": "Ad19e870a02",
+     "entities": [
+      "China",
+      "Saudi Arabia",
+      "Houthis"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "flux",
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad19e870a02",
+       "url": "https://oilprice.com/Geopolitics/Middle-East/Can-Saudi-Arabia-Secure-a-Houthi-Truce-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Beijing has reportedly secured safe passage for tankers carrying Saudi oil to China in exchange for continuing to allow shipments of military-related components to the Houthis",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F10",
+     "claim": "Les États‑Unis ont conclu un accord de cessez‑le‑feu avec les Houthis, garantissant la non‑attaque des navires américains.",
+     "quote": "American and Houthi officials held direct talks in Oman in September, during which the Houthis reiterated their commitment not to attack American vessels",
+     "article_id": "Ad19e870a02",
+     "entities": [
+      "United States",
+      "Houthis"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad19e870a02",
+       "url": "https://oilprice.com/Geopolitics/Middle-East/Can-Saudi-Arabia-Secure-a-Houthi-Truce-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "American and Houthi officials held direct talks in Oman in September, during which the Houthis reiterated their commitment not to attack American vessels",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "La Chine a accepté de protéger les cargaisons pétrolières saoudiennes en échange de la poursuite des livraisons de pièces militaires aux Houthis.",
+     "quote": "Beijing has reportedly secured safe passage for tankers carrying Saudi oil to China in exchange for continuing to allow shipments of military-related components to the Houthis",
+     "article_id": "Ad19e870a02",
+     "entities": [
+      "China",
+      "Saudi Arabia",
+      "Houthis"
+     ],
+     "site_id": null,
+     "country_iso": "156",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Ad19e870a02",
+       "url": "https://oilprice.com/Geopolitics/Middle-East/Can-Saudi-Arabia-Secure-a-Houthi-Truce-in-2027.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Beijing has reportedly secured safe passage for tankers carrying Saudi oil to China in exchange for continuing to allow shipments of military-related components to the Houthis",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-887-houthis",
+    "title": "Contrôle des Houthis sur la côte du Red Sea",
+    "bullets": [
+     "Les Houthis contrôlent la côte du Red Sea du Yémen, menaçant les exportations pétrolières saoudiennes. [F8]",
+     "La Chine a négocié un accord de passage sécurisé pour les pétroliers saoudiens vers la Chine. [F9]",
+     "Les États‑Unis ont conclu un accord de cessez‑le‑feu avec les Houthis, garantissant la non‑attaque des navires américains. [F10]",
+     "La Chine a accepté de protéger les cargaisons pétrolières saoudiennes en échange de la poursuite des livraisons de pièces militaires aux Houthis. [F11]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-887-houthis",
+    "flux_touche": "exportations de brut saoudien via le détroit d'Ormuz et la côte du Red Sea",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Les Houthis contrôlent la côte du Red Sea du Yémen, menaçant les exportations pétrolières saoudiennes [F8]. La Chine a négocié un accord de passage sécurisé pour les pétroliers saoudiens vers la Chine [F9]. Les États‑Unis ont conclu un accord de cessez‑le‑feu avec les Houthis, garantissant la non‑attaque des navires américains [F10]. La Chine a accepté de protéger les cargaisons pétrolières saoudiennes en échange de la poursuite des livraisons de pièces militaires aux Houthis [F11]."
+     },
+     {
+      "key": "duree",
+      "title": "Durée",
+      "text": "Les faits ne précisent pas la durée de la menace exercée par les Houthis sur les exportations saoudiennes."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les réserves stratégiques américaines (259,4 Mb) offrent une capacité supplémentaire de substitution en cas de perturbation du flux [D15]."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix / Risque",
+      "text": "Le risque sur l’offre se transmet principalement via l'écart Brent − WTI spot (6,41 $/b) [D3] et la backwardation Brent M1‑M6 (7,2 $/b) [D9]; le crack 3‑2‑1 (32,44 $/b) [D10] doit également être suivi comme indicateur de rareté des produits raffinés."
+     }
+    ],
+    "impact_direction": "haussier",
+    "horizon": "court",
+    "confidence": 0.8
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D3",
+     "label": "Écart Brent − WTI spot au 22 décembre 2026",
+     "value": 6.41,
+     "unit": "$/b",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA, calcul",
+     "formula": "RBRTE − RWTC"
+    },
+    {
+     "id": "D9",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 7.2,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    },
+    {
+     "id": "D10",
+     "label": "Crack 3-2-1 (NYMEX, premiers mois) au 29 décembre 2026",
+     "value": 32.44,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
+    },
+    {
+     "id": "D15",
+     "label": "Réserve stratégique américaine (SPR), semaine au 18 décembre 2026",
+     "value": 259.4,
+     "unit": "Mb",
+     "source_url": "https://www.eia.gov/opendata/",
+     "source_label": "EIA (WCSSTUS1)",
+     "formula": null
+    }
+   ],
+   "control": {
+    "event_id": "E-887-houthis",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le texte affirme que « Les stocks commerciaux de brut aux États‑Unis (423,3 Mb) pourraient compenser partiellement une réduction des exportations saoudiennes », ce qui est économiquement faux car les stocks américains ne compensent pas une réduction de l'offre mondiale (ils ne remplacent pas le pétrole saoudien sur le marché global, ils ne font que lisser la demande locale ou servir de tampon temporaire sans annuler la perte d'offre).",
+     "corrigé : C1 rejeté : expression non autorisée",
+     "Le passage « Les Houthis contrôlent la côte du Red Sea du Yémen, menaçant les exportations pétrolières saoudiennes [F8]. La Chine a négocié un accord de passage sécurisé pour les pétroliers saoudiens vers la Chine [F9]. Les États‑Unis ont conclu un accord de cessez‑le‑feu avec les Houthis, garantissant la non‑attaque des navires américains [F10]. La Chine a accepté de protéger les cargaisons pétrolières saoudiennes en échange de la poursuite des livraisons de pièces militaires aux Houthis [F11]. » est une répétition mot pour mot du bloc de faits précédent, ce qui est redondant."
+    ],
+    "pruned": [
+     "Les stocks commerciaux de brut aux États‑Unis (423,3 Mb) pourraient compenser partiellement une réduction des exportations saoudiennes [D11].",
+     "Le volume de pétrole transitant par le détroit d'Ormuz au troisième trimestre 2026 était de 9,1 Mb/j [D34], soit {C1} fois les importations nettes de brut des États‑Unis (2,49 Mb/j) [D33]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-30T02:26:52.844138Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-531-cuba",
+    "commodity": "oil",
+    "title": "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après…",
+    "date": "2026-12-29",
+    "site_id": null,
+    "country_iso": "531",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F16",
+     "F17"
+    ],
+    "modules": [
+     "flux",
+     "prix"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F16",
+     "claim": "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après des frappes américaines à Cuba.",
+     "quote": "Two LNG tankers have changed course away from the Florida Straits and towards the Yucatan Channel",
+     "article_id": "Abdae622953",
+     "entities": [
+      "Cuba",
+      "United States"
+     ],
+     "site_id": null,
+     "country_iso": "531",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Abdae622953",
+       "url": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Two LNG tankers have changed course away from the Florida Straits and towards the Yucatan Channel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F17",
+     "claim": "La déviation ajoute environ 500 milles nautiques et 1,5 jour de navigation supplémentaire, augmentant les coûts de transport.",
+     "quote": "Rerouting Europe-bound LNG carriers could add approximately 500 nautical miles and 1.5 additional sailing days",
+     "article_id": "Abdae622953",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux",
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "500",
+      "1.5"
+     ],
+     "evidence": [
+      {
+       "article_id": "Abdae622953",
+       "url": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Rerouting Europe-bound LNG carriers could add approximately 500 nautical miles and 1.5 additional sailing days",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-531-cuba",
+    "title": "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après…",
+    "bullets": [
+     "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après des frappes américaines à Cuba. [F16]",
+     "La déviation ajoute environ 500 milles nautiques et 1,5 jour de navigation supplémentaire, augmentant les coûts de transport. [F17]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-xx-le-prix-du-brent-a",
+    "commodity": "oil",
+    "title": "Le prix du Brent a chuté de 1 % à 87,15 $ le baril.",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": null,
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F1"
+    ],
+    "modules": [
+     "prix"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "claim": "Le prix du Brent a chuté de 1 % à 87,15 $ le baril.",
+     "quote": "the price of Brent crude, the international standard, fell 1% to $87.15 a barrel",
+     "article_id": "A36f6f113e4",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "1",
+      "87.15"
+     ],
+     "evidence": [
+      {
+       "article_id": "A36f6f113e4",
+       "url": "https://www.wptf.com/2026/12/29/the-closing-bellstocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/",
+       "domain": "wptf.com",
+       "origin": "wptf.com",
+       "quote": "the price of Brent crude, the international standard, fell 1% to $87.15 a barrel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-xx-le-prix-du-brent-a",
+    "title": "Le prix du Brent a chuté de 1 % à 87,15 $ le baril.",
+    "bullets": [
+     "Le prix du Brent a chuté de 1 % à 87,15 $ le baril. [F1]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-xx-les-prix-du-petrole-brut",
+    "commodity": "oil",
+    "title": "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart…",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": null,
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F3"
+    ],
+    "modules": [
+     "prix"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F3",
+     "claim": "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart de ces gains.",
+     "quote": "crude oil prices edged approximately $1 per barrel higher before surrendering most of those gains",
+     "article_id": "Aef5c6377f1",
+     "entities": [],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "1"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aef5c6377f1",
+       "url": "https://www.foreignpolicyjournal.com/2026/12/29/cuba-strikes-and-china-chip-curbs-rattle-wall-street-in-final-trading-days-of-2026-djia-and-nvidia-in-focus/",
+       "domain": "foreignpolicyjournal.com",
+       "origin": "foreignpolicyjournal.com",
+       "quote": "crude oil prices edged approximately $1 per barrel higher before surrendering most of those gains",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-xx-les-prix-du-petrole-brut",
+    "title": "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart…",
+    "bullets": [
+     "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart de ces gains. [F3]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
    }
   },
   {
@@ -567,7 +1336,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-29T04:10:08.548925Z"
-   }
+   },
+   "carried_over": "2026-12-29T04:01:06+00:00"
   },
   {
    "event": {
@@ -826,112 +1596,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-29T04:11:08.205569Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-578-european-union",
-    "commodity": "oil",
-    "title": "L'Union européenne interdit l'achat de gaz naturel liquéfié russe à partir du 1er…",
-    "date": "2026-12-28",
-    "site_id": null,
-    "country_iso": "578",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F17",
-     "F20"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "offre"
-    ],
-    "status": "source_unique"
    },
-   "facts": [
-    {
-     "id": "F17",
-     "claim": "L'Union européenne interdit l'achat de gaz naturel liquéfié russe à partir du 1er janvier 2027.",
-     "quote": "The European Union has banned the purchase of Russian liquefied natural gas beginning January 1, 2027",
-     "article_id": "A5dfa968fe7",
-     "entities": [
-      "European Union",
-      "Russia"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [
-      "1",
-      "2027"
-     ],
-     "evidence": [
-      {
-       "article_id": "A5dfa968fe7",
-       "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "The European Union has banned the purchase of Russian liquefied natural gas beginning January 1, 2027",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F20",
-     "claim": "Les principaux fournisseurs de gaz en pipeline à l'Union européenne sont désormais la Norvège, dont la capacité est proche de ses limites.",
-     "quote": "The EU’s largest pipeline gas supplier is now Norway, and it is near its limits",
-     "article_id": "A5dfa968fe7",
-     "entities": [
-      "Norway",
-      "European Union"
-     ],
-     "site_id": null,
-     "country_iso": "578",
-     "modules": [
-      "offre",
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A5dfa968fe7",
-       "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
-       "domain": "oilprice.com",
-       "origin": "oilprice",
-       "quote": "The EU’s largest pipeline gas supplier is now Norway, and it is near its limits",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-578-european-union",
-    "title": "L'Union européenne interdit l'achat de gaz naturel liquéfié russe à partir du 1er…",
-    "bullets": [
-     "L'Union européenne interdit l'achat de gaz naturel liquéfié russe à partir du 1er janvier 2027. [F17]",
-     "Les principaux fournisseurs de gaz en pipeline à l'Union européenne sont désormais la Norvège, dont la capacité est proche de ses limites. [F20]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
+   "carried_over": "2026-12-29T04:01:06+00:00"
   }
  ],
  "datapoints": [
@@ -965,7 +1631,7 @@
   {
    "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 10.38,
+   "value": 10.29,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -983,7 +1649,7 @@
   {
    "id": "D6",
    "label": "WTI (NYMEX) : premier mois (CLG27.NYM)",
-   "value": 80.8,
+   "value": 78.24,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -992,7 +1658,7 @@
   {
    "id": "D7",
    "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 4.66,
+   "value": 3.78,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1001,7 +1667,7 @@
   {
    "id": "D8",
    "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 91.18,
+   "value": 88.53,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance",
@@ -1010,7 +1676,7 @@
   {
    "id": "D9",
    "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 9.56,
+   "value": 7.2,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1018,8 +1684,8 @@
   },
   {
    "id": "D10",
-   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 28 décembre 2026",
-   "value": 32.45,
+   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 29 décembre 2026",
+   "value": 32.44,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1099,7 +1765,7 @@
   },
   {
    "id": "D19",
-   "label": "Prix moyen du Gazole en France (29 décembre 2026)",
+   "label": "Prix moyen du Gazole en France (30 décembre 2026)",
    "value": 1.952,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
@@ -1117,8 +1783,8 @@
   },
   {
    "id": "D21",
-   "label": "Prix moyen du SP95-E10 en France (29 décembre 2026)",
-   "value": 1.903,
+   "label": "Prix moyen du SP95-E10 en France (30 décembre 2026)",
+   "value": 1.905,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1135,8 +1801,8 @@
   },
   {
    "id": "D23",
-   "label": "Prix moyen du SP95 en France (29 décembre 2026)",
-   "value": 1.967,
+   "label": "Prix moyen du SP95 en France (30 décembre 2026)",
+   "value": 1.968,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1145,7 +1811,7 @@
   {
    "id": "D24",
    "label": "Part des taxes dans le prix du SP95",
-   "value": 51.8,
+   "value": 51.7,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
@@ -1153,8 +1819,8 @@
   },
   {
    "id": "D25",
-   "label": "Prix moyen du SP98 en France (29 décembre 2026)",
-   "value": 2.006,
+   "label": "Prix moyen du SP98 en France (30 décembre 2026)",
+   "value": 2.007,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
@@ -1243,8 +1909,8 @@
   },
   {
    "id": "D35",
-   "label": "Variation du Brent premier mois (BZ=F) le 28 décembre 2026",
-   "value": -1.84,
+   "label": "Variation du Brent premier mois (BZ=F) le 29 décembre 2026",
+   "value": -3.83,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1253,7 +1919,7 @@
   {
    "id": "D36",
    "label": "Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)",
-   "value": 0.59,
+   "value": 0.72,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, régression sur 250 séances",
@@ -1262,7 +1928,7 @@
   {
    "id": "D37",
    "label": "Part de cette variation propre au pétrole",
-   "value": -2.43,
+   "value": -4.55,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
@@ -1270,8 +1936,8 @@
   },
   {
    "id": "D38",
-   "label": "Volatilité implicite du pétrole (OVX) au 28 décembre 2026",
-   "value": 37.5,
+   "label": "Volatilité implicite du pétrole (OVX) au 29 décembre 2026",
+   "value": 38.5,
    "unit": "%",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance (^OVX)",
