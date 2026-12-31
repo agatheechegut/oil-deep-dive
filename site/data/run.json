@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-30T02:18:08+00:00",
+ "updated": "2026-12-31T02:03:46+00:00",
  "mode": "live",
- "sources_en_erreur": 2,
+ "sources_en_erreur": 9,
  "news": {
-  "updated": "2026-12-30T02:18:08+00:00",
+  "updated": "2026-12-31T02:03:46+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,76 +12,99 @@
    },
    {
     "agent": "extracteur",
-    "out": 22
+    "out": 31
    },
    {
     "agent": "verificateur",
-    "confirmes": 4,
-    "source_unique": 14,
-    "rejetes": 2,
-    "doublons_fusionnes": 2
+    "confirmes": 2,
+    "source_unique": 22,
+    "rejetes": 6,
+    "doublons_fusionnes": 1
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 6,
+    "evenements": 7,
     "analyses": 3,
-    "breves": 3
+    "breves": 4
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Prix du pétrole, Fed et actions après attaques du Hormuz",
+      "evenement": "Interdictions et blocages de Yamal LNG",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « trois navires ont heurté des mines, entraînant explosions et incendies », or le fait [F20] ne mentionne que le fait que trois pétroliers ont frappé des mines, sans aucune référence à des explosions ou des incendies, ce qui constitue une réinterprétation ajoutant des conséquences non soutenues par les faits.",
-       "corrigé : C1 rejeté : expression non autorisée",
-       "La phrase « Cela représente environ {C1} fois le volume des importations nettes de brut des États‑Unis, qui était de 2,49 Mb/j la même semaine [D33] » contient une incohérence temporelle, car le volume du détroit est donné pour le 3e trimestre 2026 [D34] tandis que les importations américaines sont données pour la semaine au 18 décembre 2026, qui ne sont pas « la même semaine »."
+       "corrigé : Le texte affirme que l'interdiction de l'UE touche « environ 80 % des exportations de Yamal », alors que le fait [F30] indique qu'elle affecte « environ 80 % des exportations russes » (de gaz), ce qui est une réinterprétation erronée de la portée de la donnée.",
+       "corrigé : C1 rejeté : opérande non sourcé : 0.73",
+       "Le texte mentionne « Six des quatorze méthaniers Arc7 » alors que le fait [F28] indique simplement que « Les navires de transport de Yamal LNG se sont arrêtés », sans préciser le nombre exact de navires ni le total de la flotte Arc7."
       ]
      },
      {
-      "evenement": "Prix du Brent chute, drone détruit, frappes ciblées",
+      "evenement": "Changements de stocks et de prix du pétrole",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "Le passage « Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient [F15]. Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz, menaçant la sécurité du transport maritime de pétrole [F14]. » répète presque mot pour mot les informations déjà présentées dans les deux paragraphes précédents, ce qui alourdit inutilement la lecture."
+       "corrigé : Le passage « L'augmentation des stocks et les baisses de prix concernent la semaine précédente et le contrat de février, respectivement [F9][F10][F11] » est trompeur car les faits [F10] et [F11] ne précisent pas l'échéance des contrats (février) et l'association explicite des baisses de prix au contrat de février n'est pas soutenue par les sources fournies.",
+       "Le texte répète intégralement les trois faits [F9], [F10] et [F11] dans deux paragraphes consécutifs, ce qui constitue une redondance inutile."
       ]
      },
      {
-      "evenement": "Contrôle des Houthis sur la côte du Red Sea",
+      "evenement": "ExxonMobil développe Majnoon, CSSP phase 2",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le texte affirme que « Les stocks commerciaux de brut aux États‑Unis (423,3 Mb) pourraient compenser partiellement une réduction des exportations saoudiennes », ce qui est économiquement faux car les stocks américains ne compensent pas une réduction de l'offre mondiale (ils ne remplacent pas le pétrole saoudien sur le marché global, ils ne font que lisser la demande locale ou servir de tampon temporaire sans annuler la perte d'offre).",
-       "corrigé : C1 rejeté : expression non autorisée",
-       "Le passage « Les Houthis contrôlent la côte du Red Sea du Yémen, menaçant les exportations pétrolières saoudiennes [F8]. La Chine a négocié un accord de passage sécurisé pour les pétroliers saoudiens vers la Chine [F9]. Les États‑Unis ont conclu un accord de cessez‑le‑feu avec les Houthis, garantissant la non‑attaque des navires américains [F10]. La Chine a accepté de protéger les cargaisons pétrolières saoudiennes en échange de la poursuite des livraisons de pièces militaires aux Houthis [F11]. » est une répétition mot pour mot du bloc de faits précédent, ce qui est redondant."
+       "Le passage « Le risque de baisse du Brent est transmis via l'écart Brent‑WTI à terme [D5] » est trompeur car la donnée [D5] correspond à l'écart entre le premier et le sixième mois du Brent (structure de marché), et non à l'écart entre le Brent et le WTI (crack inter-référence)."
       ]
      }
     ]
    },
    {
     "agent": "publication",
-    "analyses_conservees": 2
+    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 23
+   "groq": 26
   },
   "llm_incidents": [],
   "rejected": [
    {
     "id": "F2",
-    "url": "https://www.theage.com.au/business/markets/asx-set-to-rise-stocks-drop-on-wall-street-big-tech-pulls-back-20261230-p61pb3.html",
-    "claim": "Le prix du Brent, standard international, a chuté de 0,9 % pour se situer à 89,37 USD le baril.",
-    "reason": "chiffres absents de la citation : [89.37]"
+    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+    "claim": "L’attaque du pipeline Est-Ouest saoudien a entraîné sa fermeture pendant plusieurs semaines en septembre 2026.",
+    "reason": "chiffres absents de la citation : [2026.0]"
+   },
+   {
+    "id": "F15",
+    "url": "https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/",
+    "claim": "Les flux de pétrole sortant du Golfe du Hormuz ont atteint 12,9 millions de barils par jour, soit environ 75 % des niveaux pré‑guerre.",
+    "reason": "chiffres absents de la citation : [75.0]"
+   },
+   {
+    "id": "F16",
+    "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+    "claim": "Le blocage américain a interrompu l'approvisionnement en pétrole brut de Cuba provenant du Venezuela, réduisant les importations de 34 % à 0 % en janvier 2026.",
+    "reason": "chiffres absents de la citation : [0.0, 2026.0]"
    },
    {
     "id": "F18",
-    "url": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
-    "claim": "Une augmentation des coûts de transport pourrait entraîner une hausse des tarifs de fret et des primes d'assurance pour les cargaisons LNG.",
-    "reason": "citation introuvable dans la source (score 83)"
+    "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+    "claim": "Le président Trump a imposé un ordre exécutif le 29 janvier 2026 menaçant des tarifs contre tout pays exportant du pétrole vers Cuba.",
+    "reason": "chiffres absents de la citation : [2026.0]"
+   },
+   {
+    "id": "F20",
+    "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+    "claim": "La production de Yamal LNG a diminué de 33 % par rapport à l’année précédente.",
+    "reason": "chiffres absents de la citation : [33.0]"
+   },
+   {
+    "id": "F29",
+    "url": "https://gcaptain.com/russian-lng-tankers-pile-up-off-norway-as-sanctions-threaten-moscows-arctic-gas-exports/",
+    "claim": "Le terminal d'exportation de Yamal à Sabetta a enregistré un nombre réduit de chargements entre le 21 et le 27 décembre 2026.",
+    "reason": "chiffres absents de la citation : [2026.0]"
    }
   ]
  }

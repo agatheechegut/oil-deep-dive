@@ -1,7 +1,1324 @@
 {
- "updated": "2026-12-30T02:18:08+00:00",
+ "updated": "2026-12-31T02:03:46+00:00",
  "mode": "live",
  "events": [
+  {
+   "event": {
+    "id": "E-643-yamal-lng",
+    "commodity": "oil",
+    "title": "Interdictions et blocages de Yamal LNG",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "643",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F21",
+     "F22",
+     "F23",
+     "F28",
+     "F30"
+    ],
+    "modules": [
+     "flux",
+     "geopolitique"
+    ],
+    "status": "confirme"
+   },
+   "facts": [
+    {
+     "id": "F21",
+     "claim": "L'Union européenne suspendra les importations de gaz LNG de Yamal à partir de vendredi.",
+     "quote": "Those imports have to stop on Friday, when the ban on Russian LNG is extended to long-term contracts",
+     "article_id": "Aecc2ec94ee",
+     "entities": [
+      "EU",
+      "Yamal LNG"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aecc2ec94ee",
+       "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Those imports have to stop on Friday, when the ban on Russian LNG is extended to long-term contracts",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": "contredit par gcaptain.com - à arbitrer"
+    },
+    {
+     "id": "F22",
+     "claim": "Yamal prévoit de vendre 85 % de sa production à la Chine, mais ne dispose pas de suffisamment de navires pour le faire.",
+     "quote": "Kpler expects Yamal to export 14.4 million tons next year, about 27% below what it could ship without the new restrictions, with China taking about 85% of it",
+     "article_id": "Aecc2ec94ee",
+     "entities": [
+      "Yamal LNG",
+      "China"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "14.4",
+      "1.44e+07",
+      "27",
+      "85"
+     ],
+     "evidence": [
+      {
+       "article_id": "Aecc2ec94ee",
+       "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Kpler expects Yamal to export 14.4 million tons next year, about 27% below what it could ship without the new restrictions, with China taking about 85% of it",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F23",
+     "claim": "Les assureurs britanniques interdiront la couverture des expéditions de Yamal, ce qui pourrait empêcher les navires de naviguer.",
+     "quote": "British insurers will be barred from covering Yamal's shipments from Friday",
+     "article_id": "Aecc2ec94ee",
+     "entities": [
+      "Yamal LNG"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "Aecc2ec94ee",
+       "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "British insurers will be barred from covering Yamal's shipments from Friday",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "A73fabd934c",
+       "url": "https://gcaptain.com/russian-lng-tankers-pile-up-off-norway-as-sanctions-threaten-moscows-arctic-gas-exports/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Britain’s expanded ban on maritime services for Russian LNG also takes effect January 1, leaving several shipowners scrambling to secure replacement insurance coverage",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    },
+    {
+     "id": "F28",
+     "claim": "Les navires de transport de Yamal LNG se sont arrêtés devant la Norvège en prévision des sanctions de l'UE et du Royaume-Uni.",
+     "quote": "Six of Yamal LNG’s 14 Arc7 icebreaking tankers were positioned off northern Norway and in the Barents Sea on December 29",
+     "article_id": "A73fabd934c",
+     "entities": [
+      "Yamal LNG",
+      "Arc7 icebreaking tankers",
+      "Norway"
+     ],
+     "site_id": null,
+     "country_iso": "578",
+     "modules": [
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [
+      "14",
+      "29"
+     ],
+     "evidence": [
+      {
+       "article_id": "A73fabd934c",
+       "url": "https://gcaptain.com/russian-lng-tankers-pile-up-off-norway-as-sanctions-threaten-moscows-arctic-gas-exports/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Six of Yamal LNG’s 14 Arc7 icebreaking tankers were positioned off northern Norway and in the Barents Sea on December 29",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F30",
+     "claim": "L'UE a imposé une interdiction d'importation totale de Yamal LNG à partir du 1er janvier 2027, affectant environ 80 % des exportations russes.",
+     "quote": "The EU’s import ban takes full effect January 1, cutting off a market that absorbed roughly 80% of Yamal’s exports during the first 11 months of 2026",
+     "article_id": "A73fabd934c",
+     "entities": [
+      "EU",
+      "Yamal LNG"
+     ],
+     "site_id": null,
+     "country_iso": "643",
+     "modules": [
+      "geopolitique"
+     ],
+     "impact": 3,
+     "numbers": [
+      "1",
+      "80",
+      "11",
+      "2026"
+     ],
+     "evidence": [
+      {
+       "article_id": "A73fabd934c",
+       "url": "https://gcaptain.com/russian-lng-tankers-pile-up-off-norway-as-sanctions-threaten-moscows-arctic-gas-exports/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The EU’s import ban takes full effect January 1, cutting off a market that absorbed roughly 80% of Yamal’s exports during the first 11 months of 2026",
+       "match_score": 100.0
+      },
+      {
+       "article_id": "Aecc2ec94ee",
+       "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "The EU took about 80% of Yamal's exports in the first 11 months of this year",
+       "match_score": 100.0
+      }
+     ],
+     "status": "confirme",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-643-yamal-lng",
+    "title": "Interdictions et blocages de Yamal LNG",
+    "bullets": [
+     "Les assureurs britanniques interdiront la couverture des expéditions de Yamal, ce qui pourrait empêcher les navires de naviguer. [F23]",
+     "Yamal prévoit de vendre 85 % de sa production à la Chine, mais ne dispose pas de suffisamment de navires pour le faire, et les navires de transport se sont arrêtés devant la Norvège en prévision des sanctions de l'UE et du Royaume-Uni. [F22] [F28]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-643-yamal-lng",
+    "flux_touche": "transport de Yamal LNG (navires Arc7)",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "Les assureurs britanniques ont annoncé qu’ils n’assureront plus les expéditions de Yamal LNG, ce qui pourrait empêcher les navires de naviguer [F23]. Six des quatorze méthaniers Arc7 de Yamal se sont arrêtés devant la Norvège en prévision de ces sanctions [F28]."
+     },
+     {
+      "key": "ampleur",
+      "title": "ampleur",
+      "text": "La part de la Chine dans ces exportations est estimée à 85 % [F22]."
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "L’interdiction de l’UE prend effet dès vendredi et le bannissement complet s’appliquera à partir du 1er janvier 2027, sans date de fin annoncée [F21][F30]."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les faits ne précisent pas d’alternative pour compenser le flux de Yamal LNG."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Aucun canal direct vers les prix du pétrole n’est affecté ; le spread Brent‑WTI (écart M1‑M6) reste l’indicateur à suivre pour détecter une éventuelle prime de risque sur le brut [D5]."
+     }
+    ],
+    "impact_direction": "neutre",
+    "horizon": "court",
+    "confidence": 0.9
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D5",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 7.5,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    }
+   ],
+   "control": {
+    "event_id": "E-643-yamal-lng",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le texte affirme que l'interdiction de l'UE touche « environ 80 % des exportations de Yamal », alors que le fait [F30] indique qu'elle affecte « environ 80 % des exportations russes » (de gaz), ce qui est une réinterprétation erronée de la portée de la donnée.",
+     "corrigé : C1 rejeté : opérande non sourcé : 0.73",
+     "Le texte mentionne « Six des quatorze méthaniers Arc7 » alors que le fait [F28] indique simplement que « Les navires de transport de Yamal LNG se sont arrêtés », sans préciser le nombre exact de navires ni le total de la flotte Arc7."
+    ],
+    "pruned": [
+     "L’Union européenne a étendu son interdiction d’importation de gaz LNG russe à toutes les livraisons à partir du 1er janvier 2027, touchant environ 80 % des exportations de Yamal [F30].",
+     "L'Union européenne suspendra les importations de gaz LNG de Yamal à partir de vendredi, et a imposé une interdiction d'importation totale à partir du 1er janvier 2027, affectant environ 80 % des exportations russes. [F21] [F30]",
+     "Yamal prévoit d’exporter 14,4 million de tonnes de LNG en 2027, soit 27 % en dessous de ce qu’il pourrait expédier sans les nouvelles restrictions, ce qui représente {C1} million de tonnes de capacité potentielle [F22]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-31T02:11:39.612104Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-west-texas-intermediate",
+    "commodity": "oil",
+    "title": "Changements de stocks et de prix du pétrole",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F9",
+     "F10",
+     "F11"
+    ],
+    "modules": [
+     "prix",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F9",
+     "claim": "Les stocks de pétrole brut aux États-Unis ont augmenté d'environ 5 millions de barils la semaine dernière.",
+     "quote": "US crude inventories rose almost 5 million barrels last week",
+     "article_id": "A1c03716d14",
+     "entities": [
+      "United States"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "stocks"
+     ],
+     "impact": 2,
+     "numbers": [
+      "5",
+      "5e+06"
+     ],
+     "evidence": [
+      {
+       "article_id": "A1c03716d14",
+       "url": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "US crude inventories rose almost 5 million barrels last week",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F10",
+     "claim": "Le prix du West Texas Intermediate (WTI) a chuté de 3,3 % pour se terminer à 76,36 $ le baril.",
+     "quote": "WTI for February delivery was down 3.3% to settle at $76.36 a barrel",
+     "article_id": "A1c03716d14",
+     "entities": [
+      "West Texas Intermediate"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "3.3",
+      "76.36"
+     ],
+     "evidence": [
+      {
+       "article_id": "A1c03716d14",
+       "url": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "WTI for February delivery was down 3.3% to settle at $76.36 a barrel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F11",
+     "claim": "Le prix du Brent a diminué de 2,6 % pour se terminer à 87,03 $ le baril.",
+     "quote": "Brent for February, due to expire later Wednesday, fell 2.6% to settle at $87.03 a barrel",
+     "article_id": "A1c03716d14",
+     "entities": [
+      "Brent"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "prix"
+     ],
+     "impact": 3,
+     "numbers": [
+      "2.6",
+      "87.03"
+     ],
+     "evidence": [
+      {
+       "article_id": "A1c03716d14",
+       "url": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Brent for February, due to expire later Wednesday, fell 2.6% to settle at $87.03 a barrel",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-840-west-texas-intermediate",
+    "title": "Changements de stocks et de prix du pétrole",
+    "bullets": [
+     "Les stocks de pétrole brut aux États-Unis ont augmenté d'environ 5 millions de barils la semaine dernière. [F9]",
+     "Le prix du West Texas Intermediate (WTI) a chuté de 3,3 % pour se terminer à 76,36 $ le baril. [F10]",
+     "Le prix du Brent a diminué de 2,6 % pour se terminer à 87,03 $ le baril. [F11]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-840-west-texas-intermediate",
+    "flux_touche": "WTI crude (US)",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "Quoi",
+      "text": "Les stocks de pétrole brut aux États-Unis ont augmenté d'environ 5 millions de barils la semaine dernière [F9]. Le prix du West Texas Intermediate (WTI) a chuté de 3,3 % pour se terminer à 76,36 $ le baril [F10]. Le prix du Brent a diminué de 2,6 % pour se terminer à 87,03 $ le baril [F11]."
+     },
+     {
+      "key": "ampleur",
+      "title": "Ampleur",
+      "text": "L'augmentation des stocks représente 5 millions de barils [F9]."
+     },
+     {
+      "key": "substitution",
+      "title": "Substitution",
+      "text": "Les faits ne précisent pas d'alternative au flux touché."
+     },
+     {
+      "key": "prix_risque",
+      "title": "Prix_Risque",
+      "text": "Le canal de transmission vers les prix est le spread Brent‑WTI, qui s'élargit à 9,24 $ / b pour le terme février 2027 [D1]; l'indicateur à surveiller est le prix du WTI premier mois (77,74 $ / b) [D2] ainsi que l'écart M1‑M6 de 3,74 $ / b [D3]."
+     }
+    ],
+    "impact_direction": "baissier",
+    "horizon": "court",
+    "confidence": 0.9
+   },
+   "analysis_withheld_reason": null,
+   "computed": [],
+   "data_snapshot": [
+    {
+     "id": "D1",
+     "label": "Écart Brent − WTI à terme, échéance février 2027",
+     "value": 9.24,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "BZG27.NYM − CLG27.NYM"
+    },
+    {
+     "id": "D2",
+     "label": "WTI (NYMEX) : premier mois (CLG27.NYM)",
+     "value": 77.74,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance",
+     "formula": null
+    },
+    {
+     "id": "D3",
+     "label": "WTI (NYMEX) : écart M1 − M6",
+     "value": 3.74,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    }
+   ],
+   "control": {
+    "event_id": "E-840-west-texas-intermediate",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "corrigé : Le passage « L'augmentation des stocks et les baisses de prix concernent la semaine précédente et le contrat de février, respectivement [F9][F10][F11] » est trompeur car les faits [F10] et [F11] ne précisent pas l'échéance des contrats (février) et l'association explicite des baisses de prix au contrat de février n'est pas soutenue par les sources fournies.",
+     "Le texte répète intégralement les trois faits [F9], [F10] et [F11] dans deux paragraphes consécutifs, ce qui constitue une redondance inutile."
+    ],
+    "pruned": [
+     "L'augmentation des stocks et les baisses de prix concernent la semaine précédente et le contrat de février, respectivement [F9][F10][F11]."
+    ],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-31T02:12:39.698258Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-368-exxonmobil",
+    "commodity": "oil",
+    "title": "ExxonMobil développe Majnoon, CSSP phase 2",
+    "date": "2026-12-31",
+    "site_id": null,
+    "country_iso": "368",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F5",
+     "F6",
+     "F7",
+     "F8"
+    ],
+    "modules": [
+     "flux",
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F5",
+     "claim": "Iraq a demandé à l'OPEP+ d'augmenter son quota à 5,9 million de barils par jour.",
+     "quote": "Iraq pushes OPEC+ to raise its quota to 5.9 million barrels per day",
+     "article_id": "A10e246d381",
+     "entities": [
+      "Iraq",
+      "OPEC+"
+     ],
+     "site_id": null,
+     "country_iso": "368",
+     "modules": [
+      "offre"
+     ],
+     "impact": 3,
+     "numbers": [
+      "5.9",
+      "5.9e+06"
+     ],
+     "evidence": [
+      {
+       "article_id": "A10e246d381",
+       "url": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Iraq pushes OPEC+ to raise its quota to 5.9 million barrels per day",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F6",
+     "claim": "ExxonMobil a signé un contrat pour développer le champ Majnoon avec une capacité de production de 970 000 barils par jour.",
+     "quote": "ExxonMobil’s contract for Majnoon targets production capacity of 970,000 bpd",
+     "article_id": "A10e246d381",
+     "entities": [
+      "ExxonMobil",
+      "Majnoon"
+     ],
+     "site_id": null,
+     "country_iso": "368",
+     "modules": [
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [
+      "970000",
+      "970"
+     ],
+     "evidence": [
+      {
+       "article_id": "A10e246d381",
+       "url": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "ExxonMobil’s contract for Majnoon targets production capacity of 970,000 bpd",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F7",
+     "claim": "Chevron a conclu un accord pour développer le champ West Qurna 2 avec une capacité de production de 800 000 barils par jour.",
+     "quote": "Chevron’s agreement aims for production capacity of 800,000 bpd from the West Qurna 2 development",
+     "article_id": "A10e246d381",
+     "entities": [
+      "Chevron",
+      "West Qurna 2"
+     ],
+     "site_id": null,
+     "country_iso": "368",
+     "modules": [
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [
+      "800000",
+      "800",
+      "2"
+     ],
+     "evidence": [
+      {
+       "article_id": "A10e246d381",
+       "url": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "Chevron’s agreement aims for production capacity of 800,000 bpd from the West Qurna 2 development",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F8",
+     "claim": "Le projet CSSP phase 2, inclus dans le contrat ExxonMobil, prévoit une capacité de 2,5 million de barils par jour.",
+     "quote": "also covers the second phase of the Common Seawater Supply Project (CSSP), with a capacity of 2.5 million bpd",
+     "article_id": "A10e246d381",
+     "entities": [
+      "CSSP",
+      "ExxonMobil"
+     ],
+     "site_id": null,
+     "country_iso": "368",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "2.5",
+      "2.5e+06"
+     ],
+     "evidence": [
+      {
+       "article_id": "A10e246d381",
+       "url": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
+       "domain": "oilprice.com",
+       "origin": "oilprice",
+       "quote": "also covers the second phase of the Common Seawater Supply Project (CSSP), with a capacity of 2.5 million bpd",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": false,
+   "summary": {
+    "event_id": "E-368-exxonmobil",
+    "title": "ExxonMobil développe Majnoon, CSSP phase 2",
+    "bullets": [
+     "Iraq a demandé à l'OPEP+ d'augmenter son quota à 5,9 million de barils par jour [F5]",
+     "ExxonMobil a signé un contrat pour développer le champ Majnoon avec une capacité de production de 970 000 barils par jour [F6]",
+     "Le projet CSSP phase 2, inclus dans le contrat ExxonMobil, prévoit une capacité de 2,5 million de barils par jour [F8]"
+    ]
+   },
+   "analysis": {
+    "event_id": "E-368-exxonmobil",
+    "flux_touche": "production de brut (Majnoon, West Qurna 2, CSSP phase 2)",
+    "sections": [
+     {
+      "key": "quoi",
+      "title": "quoi",
+      "text": "L'Irak a demandé à l'OPEP+ d'augmenter son quota à 5,9 million de barils par jour [F5]. ExxonMobil a signé un contrat pour développer le champ Majnoon avec une capacité de production de 970 000 barils par jour [F6]. Chevron a conclu un accord pour développer le champ West Qurna 2 avec une capacité de production de 800 000 barils par jour [F7]. Le projet CSSP phase 2, inclus dans le contrat ExxonMobil, prévoit une capacité de 2,5 million de barils par jour [F8]."
+     },
+     {
+      "key": "ampleur",
+      "title": "ampleur",
+      "text": "Le volume de Majnoon représente 0,16 du quota demandé par l'Irak [F5]. Le volume prévu par le CSSP phase 2 représente 0,42 du même quota [F5]."
+     },
+     {
+      "key": "duree",
+      "title": "duree",
+      "text": "Hypothèse : la mise en service des capacités annoncées s'étalera sur plusieurs années, selon les pratiques de développement de champs pétroliers."
+     },
+     {
+      "key": "substitution",
+      "title": "substitution",
+      "text": "Les faits ne précisent pas d'alternative."
+     },
+     {
+      "key": "prix_risque",
+      "title": "prix_risque",
+      "text": "Le risque de baisse du Brent est transmis via l'écart Brent‑WTI à terme [D5] et le prix du Brent premier mois [D4]."
+     }
+    ],
+    "impact_direction": "baissier",
+    "horizon": "moyen",
+    "confidence": 0.8
+   },
+   "analysis_withheld_reason": null,
+   "computed": [
+    {
+     "id": "C1",
+     "label": "Part du volume Majnoon par rapport au quota demandé par l'Irak",
+     "value": 0.16,
+     "unit": "ratio",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "970000/5900000"
+    },
+    {
+     "id": "C2",
+     "label": "Part du volume CSSP phase 2 par rapport au quota demandé par l'Irak",
+     "value": 0.42,
+     "unit": "ratio",
+     "source_url": "",
+     "source_label": "Calcul (code)",
+     "formula": "2500000/5900000"
+    }
+   ],
+   "data_snapshot": [
+    {
+     "id": "D4",
+     "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
+     "value": 86.98,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance",
+     "formula": null
+    },
+    {
+     "id": "D5",
+     "label": "Brent (NYMEX, financier) : écart M1 − M6",
+     "value": 7.5,
+     "unit": "$/b",
+     "source_url": "https://finance.yahoo.com/",
+     "source_label": "Yahoo Finance, calcul",
+     "formula": "M1 − M6"
+    }
+   ],
+   "control": {
+    "event_id": "E-368-exxonmobil",
+    "passed": true,
+    "issues": [],
+    "notes": [
+     "Le passage « Le risque de baisse du Brent est transmis via l'écart Brent‑WTI à terme [D5] » est trompeur car la donnée [D5] correspond à l'écart entre le premier et le sixième mois du Brent (structure de marché), et non à l'écart entre le Brent et le WTI (crack inter-référence)."
+    ],
+    "pruned": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true,
+    "checked_at": "2026-12-31T02:13:59.256610Z"
+   }
+  },
+  {
+   "event": {
+    "id": "E-132-cuba",
+    "commodity": "oil",
+    "title": "Le blocage a entraîné une pénurie de diesel, provoquant des rationnements de carburant…",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "132",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F17",
+     "F19"
+    ],
+    "modules": [
+     "demande",
+     "flux",
+     "offre",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F17",
+     "claim": "Le blocage a entraîné une pénurie de diesel, provoquant des rationnements de carburant et une baisse de la demande de transport et d'industrie à Cuba.",
+     "quote": "The supply shortfall has led to widespread fuel rationing and a sharp demand reduction across transportation and industrial activity in Cuba, Kpler analysts said in a Monday note.",
+     "article_id": "A516b5f09ab",
+     "entities": [
+      "Cuba"
+     ],
+     "site_id": null,
+     "country_iso": "132",
+     "modules": [
+      "stocks",
+      "flux"
+     ],
+     "impact": 3,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A516b5f09ab",
+       "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "The supply shortfall has led to widespread fuel rationing and a sharp demand reduction across transportation and industrial activity in Cuba, Kpler analysts said in a Monday note.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F19",
+     "claim": "Les exportations de pétrole vers Cuba ont été réduites à 88 % provenant de Venezuela en janvier 2026, avant d’être complètement interrompues par le blocage.",
+     "quote": "In January 2026, Cuba imported 88% of its crude from its South American ally.",
+     "article_id": "A516b5f09ab",
+     "entities": [
+      "Cuba",
+      "Venezuela"
+     ],
+     "site_id": null,
+     "country_iso": "132",
+     "modules": [
+      "offre",
+      "demande"
+     ],
+     "impact": 3,
+     "numbers": [
+      "2026",
+      "88"
+     ],
+     "evidence": [
+      {
+       "article_id": "A516b5f09ab",
+       "url": "https://www.cnbc.com/2026/12/30/trump-cuba-attack-venezuela-oil.html",
+       "domain": "cnbc.com",
+       "origin": "cnbc.com",
+       "quote": "In January 2026, Cuba imported 88% of its crude from its South American ally.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-132-cuba",
+    "title": "Le blocage a entraîné une pénurie de diesel, provoquant des rationnements de carburant…",
+    "bullets": [
+     "Le blocage a entraîné une pénurie de diesel, provoquant des rationnements de carburant et une baisse de la demande de transport et d'industrie à Cuba. [F17]",
+     "Les exportations de pétrole vers Cuba ont été réduites à 88 % provenant de Venezuela en janvier 2026, avant d’être complètement interrompues par le blocage. [F19]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-784-turkey",
+    "commodity": "oil",
+    "title": "Les pipelines évitant le détroit du Hormuz ont doublé les exportations de pétrole brut…",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "784",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F1",
+     "F3",
+     "F4"
+    ],
+    "modules": [
+     "flux",
+     "offre"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F1",
+     "claim": "Les pipelines évitant le détroit du Hormuz ont doublé les exportations de pétrole brut du Moyen-Orient, passant de 2,4 mld b/d en 2025 à 5,5 mld b/d de mars à novembre 2026.",
+     "quote": "Shipments from these ports more than doubled from about 2.4 million barrels per day (b/d) in 2025 to an average of about 5.5 million b/d from March through November 2026",
+     "article_id": "Adcb90fe97a",
+     "entities": [
+      "Saudi Arabia",
+      "United Arab Emirates",
+      "Iraq",
+      "Turkey"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [
+      "2.4",
+      "2.4e+06",
+      "2025",
+      "5.5",
+      "5.5e+06",
+      "2026"
+     ],
+     "evidence": [
+      {
+       "article_id": "Adcb90fe97a",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Shipments from these ports more than doubled from about 2.4 million barrels per day (b/d) in 2025 to an average of about 5.5 million b/d from March through November 2026",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F3",
+     "claim": "Le pipeline ADCOP des Émirats arabes unis a vu ses exportations augmenter de 1,0 mld b/d en 2025 à 1,7 mld b/d de mars à novembre 2026.",
+     "quote": "Exports from Fujairah that originated from the ADCOP rose from 1.0 million b/d in 2025 to an average of 1.7 million b/d from March through November of this year",
+     "article_id": "Adcb90fe97a",
+     "entities": [
+      "United Arab Emirates"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [
+      "1",
+      "1e+06",
+      "2025",
+      "1.7",
+      "1.7e+06"
+     ],
+     "evidence": [
+      {
+       "article_id": "Adcb90fe97a",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "Exports from Fujairah that originated from the ADCOP rose from 1.0 million b/d in 2025 to an average of 1.7 million b/d from March through November of this year",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F4",
+     "claim": "Les réouvertures du pipeline Kurdistan et du pipeline Irak‑Turquie ont fait passer les exportations d’Iraq vers Ceyhan de 50 000 b/d en 2025 à 210 000 b/d de mars à novembre 2026.",
+     "quote": "oil exports from Iraq out of the port of Ceyhan in Türkiye increased from 50,000 b/d in 2025 to an average of 210,000 b/d between March and November 2026",
+     "article_id": "Adcb90fe97a",
+     "entities": [
+      "Iraq",
+      "Turkey"
+     ],
+     "site_id": null,
+     "country_iso": "368",
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [
+      "50000",
+      "50",
+      "2025",
+      "210000",
+      "210",
+      "2026"
+     ],
+     "evidence": [
+      {
+       "article_id": "Adcb90fe97a",
+       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+       "domain": "eia.gov",
+       "origin": "eia.gov",
+       "quote": "oil exports from Iraq out of the port of Ceyhan in Türkiye increased from 50,000 b/d in 2025 to an average of 210,000 b/d between March and November 2026",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-784-turkey",
+    "title": "Les pipelines évitant le détroit du Hormuz ont doublé les exportations de pétrole brut…",
+    "bullets": [
+     "Les pipelines évitant le détroit du Hormuz ont doublé les exportations de pétrole brut du Moyen-Orient, passant de 2,4 mld b/d en 2025 à 5,5 mld b/d de mars à novembre 2026. [F1]",
+     "Le pipeline ADCOP des Émirats arabes unis a vu ses exportations augmenter de 1,0 mld b/d en 2025 à 1,7 mld b/d de mars à novembre 2026. [F3]",
+     "Les réouvertures du pipeline Kurdistan et du pipeline Irak‑Turquie ont fait passer les exportations d’Iraq vers Ceyhan de 50 000 b/d en 2025 à 210 000 b/d de mars à novembre 2026. [F4]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-784-oman",
+    "commodity": "oil",
+    "title": "Les transferts de cargaison par bateau à bateau ont été déplacés vers le sud, vers les…",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "784",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F12",
+     "F13",
+     "F14"
+    ],
+    "modules": [
+     "flux",
+     "offre",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F12",
+     "claim": "Les transferts de cargaison par bateau à bateau ont été déplacés vers le sud, vers les eaux au large de Muscat et de la mer d'Arabie jusqu'au Golfe de Kutch en Inde.",
+     "quote": "Over December, Iran stepped up hits on vessels at offshore hubs in the United Arab Emirates and Oman where oil shuttled on ships through the Strait of Hormuz is offloaded to other tankers that take it to global markets.",
+     "article_id": "A5133eb284c",
+     "entities": [
+      "United Arab Emirates",
+      "Oman",
+      "India"
+     ],
+     "site_id": null,
+     "country_iso": "784",
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5133eb284c",
+       "url": "https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Over December, Iran stepped up hits on vessels at offshore hubs in the United Arab Emirates and Oman where oil shuttled on ships through the Strait of Hormuz is offloaded to other tankers that take it",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F13",
+     "claim": "Les transferts par bateau à bateau ont permis de maintenir l'approvisionnement en pétrole du Golfe persique à près des niveaux pré-conflit.",
+     "quote": "The ship-to-ship transfers involving hundreds of freighters have been a vital part in keeping oil from the Persian Gulf flowing, helping return supply from the world’s biggest producing region to near pre-conflict levels.",
+     "article_id": "A5133eb284c",
+     "entities": [
+      "Persian Gulf"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "flux",
+      "offre"
+     ],
+     "impact": 2,
+     "numbers": [],
+     "evidence": [
+      {
+       "article_id": "A5133eb284c",
+       "url": "https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "The ship-to-ship transfers involving hundreds of freighters have been a vital part in keeping oil from the Persian Gulf flowing, helping return supply from the world’s biggest producing region to near",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F14",
+     "claim": "Les exportations de pétrole brut et de carburants combinés depuis le Moyen-Orient ont atteint 23,8 millions de barils par jour en décembre, le plus depuis le début de la guerre.",
+     "quote": "Data from analytics firm Kpler show 23.8 million barrels a day of crude oil and fuel exports combined have been exported from the Middle East this month, the most since the war began.",
+     "article_id": "A5133eb284c",
+     "entities": [
+      "Middle East"
+     ],
+     "site_id": null,
+     "country_iso": null,
+     "modules": [
+      "offre",
+      "stocks"
+     ],
+     "impact": 2,
+     "numbers": [
+      "23.8",
+      "2.38e+07"
+     ],
+     "evidence": [
+      {
+       "article_id": "A5133eb284c",
+       "url": "https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/",
+       "domain": "gcaptain.com",
+       "origin": "gcaptain.com",
+       "quote": "Data from analytics firm Kpler show 23.8 million barrels a day of crude oil and fuel exports combined have been exported from the Middle East this month, the most since the war began.",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-784-oman",
+    "title": "Les transferts de cargaison par bateau à bateau ont été déplacés vers le sud, vers les…",
+    "bullets": [
+     "Les transferts de cargaison par bateau à bateau ont été déplacés vers le sud, vers les eaux au large de Muscat et de la mer d'Arabie jusqu'au Golfe de Kutch en Inde. [F12]",
+     "Les transferts par bateau à bateau ont permis de maintenir l'approvisionnement en pétrole du Golfe persique à près des niveaux pré-conflit. [F13]",
+     "Les exportations de pétrole brut et de carburants combinés depuis le Moyen-Orient ont atteint 23,8 millions de barils par jour en décembre, le plus depuis le début de la guerre. [F14]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
+  {
+   "event": {
+    "id": "E-840-ngl-energy-partners",
+    "commodity": "oil",
+    "title": "NGL Energy Partners a vendu la quasi-totalité de ses actifs de logistique pétrolière,…",
+    "date": "2026-12-30",
+    "site_id": null,
+    "country_iso": "840",
+    "lat": null,
+    "lon": null,
+    "fact_ids": [
+     "F24",
+     "F25",
+     "F26",
+     "F27"
+    ],
+    "modules": [
+     "demande",
+     "flux",
+     "offre",
+     "politique",
+     "stocks"
+    ],
+    "status": "source_unique"
+   },
+   "facts": [
+    {
+     "id": "F24",
+     "claim": "NGL Energy Partners a vendu la quasi-totalité de ses actifs de logistique pétrolière, y compris 34,09 % du Grand Mesa Pipeline.",
+     "quote": "NGL Energy Partners LP said Tuesday it had divested substantially all its crude oil logistics assets in four transactions that generated around $500 million in combined proceeds, including its 34.09 percent stake in the Grand Mesa Pipeline.",
+     "article_id": "Ac4fc17f9b3",
+     "entities": [
+      "NGL Energy Partners",
+      "Grand Mesa Pipeline"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "offre",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "500",
+      "5e+08",
+      "34.09"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac4fc17f9b3",
+       "url": "https://www.rigzone.com/news/ngl_energy_partners_sells_crude_logistics_business-30-dec-2026-185435-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "NGL Energy Partners LP said Tuesday it had divested substantially all its crude oil logistics assets in four transactions that generated around $500 million in combined proceeds, including its 34.09 p",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F25",
+     "claim": "Le Grand Mesa Pipeline comprend un terminal de Cushing avec 3,63 millions de barils de capacité de stockage.",
+     "quote": "The Grand Mesa transaction included the Cushing terminal, which has about 3.63 million barrels of storage capacity and three 24-inch bi-directional pipelines each capable of moving 360,000 barrels per day.",
+     "article_id": "Ac4fc17f9b3",
+     "entities": [
+      "Grand Mesa Pipeline",
+      "Cushing terminal"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "stocks",
+      "flux"
+     ],
+     "impact": 2,
+     "numbers": [
+      "3.63",
+      "3.63e+06",
+      "24",
+      "360000",
+      "360"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac4fc17f9b3",
+       "url": "https://www.rigzone.com/news/ngl_energy_partners_sells_crude_logistics_business-30-dec-2026-185435-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "The Grand Mesa transaction included the Cushing terminal, which has about 3.63 million barrels of storage capacity and three 24-inch bi-directional pipelines each capable of moving 360,000 barrels per",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F26",
+     "claim": "Les revenus du segment solutions d’eau de NGL dépassent ceux du segment logistique pétrolière, bien que ce dernier génère plus de chiffre d’affaires.",
+     "quote": "In the six months ended September, water solutions logged $358.13 million in EBITDA adjusted for nonrecurring items and $508.78 million in revenue. Crude logistics recorded $20.5 million in adjusted EBITDA and $853.31 million in revenue.",
+     "article_id": "Ac4fc17f9b3",
+     "entities": [
+      "NGL Energy Partners"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "demande",
+      "offre"
+     ],
+     "impact": 1,
+     "numbers": [
+      "358.13",
+      "3.5813e+08",
+      "508.78",
+      "5.0878e+08",
+      "20.5",
+      "2.05e+07",
+      "853.31",
+      "8.5331e+08"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac4fc17f9b3",
+       "url": "https://www.rigzone.com/news/ngl_energy_partners_sells_crude_logistics_business-30-dec-2026-185435-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "In the six months ended September, water solutions logged $358.13 million in EBITDA adjusted for nonrecurring items and $508.78 million in revenue. Crude logistics recorded $20.5 million in adjusted E",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    },
+    {
+     "id": "F27",
+     "claim": "NGL prévoit d’utiliser les recettes du Grand Mesa Pipeline pour rembourser environ 60 % des unités préférentielles de classe D et réduire son endettement.",
+     "quote": "Proceeds from the Grand Mesa Pipeline transaction will be used to repurchase approximately 60 percent of the outstanding Class D preferred units and substantially reduce outstanding indebtedness under our ABL Facility",
+     "article_id": "Ac4fc17f9b3",
+     "entities": [
+      "NGL Energy Partners"
+     ],
+     "site_id": null,
+     "country_iso": "840",
+     "modules": [
+      "politique",
+      "offre"
+     ],
+     "impact": 1,
+     "numbers": [
+      "60"
+     ],
+     "evidence": [
+      {
+       "article_id": "Ac4fc17f9b3",
+       "url": "https://www.rigzone.com/news/ngl_energy_partners_sells_crude_logistics_business-30-dec-2026-185435-article/?rss=true",
+       "domain": "rigzone.com",
+       "origin": "rigzone.com",
+       "quote": "Proceeds from the Grand Mesa Pipeline transaction will be used to repurchase approximately 60 percent of the outstanding Class D preferred units and substantially reduce outstanding indebtedness under",
+       "match_score": 100.0
+      }
+     ],
+     "status": "source_unique",
+     "reject_reason": null
+    }
+   ],
+   "brief": true,
+   "summary": {
+    "event_id": "E-840-ngl-energy-partners",
+    "title": "NGL Energy Partners a vendu la quasi-totalité de ses actifs de logistique pétrolière,…",
+    "bullets": [
+     "NGL Energy Partners a vendu la quasi-totalité de ses actifs de logistique pétrolière, y compris 34,09 % du Grand Mesa Pipeline. [F24]",
+     "Le Grand Mesa Pipeline comprend un terminal de Cushing avec 3,63 millions de barils de capacité de stockage. [F25]",
+     "Les revenus du segment solutions d’eau de NGL dépassent ceux du segment logistique pétrolière, bien que ce dernier génère plus de chiffre d’affaires. [F26]",
+     "NGL prévoit d’utiliser les recettes du Grand Mesa Pipeline pour rembourser environ 60 % des unités préférentielles de classe D et réduire son endettement. [F27]"
+    ]
+   },
+   "analysis": null,
+   "computed": [],
+   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
+   "control": {
+    "passed": true,
+    "issues": [],
+    "ungrounded_numbers": [],
+    "unknown_refs": [],
+    "needs_human_review": true
+   }
+  },
   {
    "event": {
     "id": "E-840-hormuz",
@@ -366,252 +1683,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-30T02:24:52.683912Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-oman",
-    "commodity": "oil",
-    "title": "Prix du Brent chute, drone détruit, frappes ciblées",
-    "date": "2026-12-29",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F12",
-     "F14",
-     "F15"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique",
-     "prix"
-    ],
-    "status": "confirme"
    },
-   "facts": [
-    {
-     "id": "F12",
-     "claim": "Le prix du Brent a chuté à 89,37 $ le baril, en baisse de 0,9 % par rapport à la clôture précédente.",
-     "quote": "Brent for February settlement fell 0.9% to settle at $89.37 a barrel in New York",
-     "article_id": "Ae13c9b74f3",
-     "entities": [
-      "Brent"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "0.9",
-      "89.37"
-     ],
-     "evidence": [
-      {
-       "article_id": "Ae13c9b74f3",
-       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Brent for February settlement fell 0.9% to settle at $89.37 a barrel in New York",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Aa2459c0f8e",
-       "url": "https://www.theage.com.au/business/markets/asx-set-to-rise-stocks-drop-on-wall-street-big-tech-pulls-back-20261230-p61pb3.html",
-       "domain": "theage.com.au",
-       "origin": "theage.com.au",
-       "quote": "price of Brent crude, the international standard, fell 0.9 per cent to settle at $US89.37 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": "contredit par wptf.com - à arbitrer"
-    },
-    {
-     "id": "F14",
-     "claim": "Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz.",
-     "quote": "The US said it destroyed a sea drone trying to lay mines in Hormuz",
-     "article_id": "Ae13c9b74f3",
-     "entities": [
-      "US"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ae13c9b74f3",
-       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "The US said it destroyed a sea drone trying to lay mines in Hormuz",
-       "match_score": 100.0
-      },
-      {
-       "article_id": "Ac1a840c46f",
-       "url": "https://www.cnbc.com/2026/12/29/us-trump-iran-war-oil.html",
-       "domain": "cnbc.com",
-       "origin": "cnbc.com",
-       "quote": "its forces destroyed an Iranian sea drone Monday that it suspected was attempting to lay mines in the strait",
-       "match_score": 100.0
-      }
-     ],
-     "status": "confirme",
-     "reject_reason": null
-    },
-    {
-     "id": "F15",
-     "claim": "Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient.",
-     "quote": "Recent attacks include strikes at crucial ship-to-ship transfer hubs off Oman and the United Arab Emirates",
-     "article_id": "Ae13c9b74f3",
-     "entities": [
-      "Oman",
-      "Émirats arabes unis"
-     ],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Ae13c9b74f3",
-       "url": "https://www.rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article/?rss=true",
-       "domain": "rigzone.com",
-       "origin": "rigzone.com",
-       "quote": "Recent attacks include strikes at crucial ship-to-ship transfer hubs off Oman and the United Arab Emirates",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-xx-oman",
-    "title": "Prix du Brent chute, drone détruit, frappes ciblées",
-    "bullets": [
-     "Le prix du Brent a chuté à 89,37 $ le baril, en baisse de 0,9 % par rapport à la clôture précédente. [F12]",
-     "Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz. [F14]",
-     "Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient, selon rigzone.com. [F15]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-xx-oman",
-    "flux_touche": "transit maritime du pétrole via le détroit d'Ormuz et hubs de transfert off Oman",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "Quoi",
-      "text": "Des frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient [F15]. Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz, menaçant la sécurité du transport maritime de pétrole [F14]."
-     },
-     {
-      "key": "ampleur",
-      "title": "Ampleur",
-      "text": "Le détroit d’Ormuz fait transiter environ 9,1 Mb/j de pétrole [D34]; ce volume représente 3,65 fois les importations nettes de brut des États‑Unis (2,49 Mb/j) [D33]."
-     },
-     {
-      "key": "duree",
-      "title": "Durée",
-      "text": "Hypothèse : la perturbation du transit pourrait durer plusieurs jours, selon la capacité à sécuriser le détroit et les hubs de transfert."
-     },
-     {
-      "key": "substitution",
-      "title": "Substitution",
-      "text": "Les faits ne précisent pas d’alternative au flux touché."
-     },
-     {
-      "key": "prix_risque",
-      "title": "Prix_Risque",
-      "text": "Le risque sur le transport maritime peut se traduire par une hausse du Brent, exposant le spread Brent‑WTI [D3] et la backwardation Brent M1‑M6 [D9] ; il convient de surveiller le prix spot Brent [D1] et l’écart Brent‑WTI [D3]."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "court",
-    "confidence": 0.8
-   },
-   "analysis_withheld_reason": null,
-   "computed": [
-    {
-     "id": "C1",
-     "label": "ratio transit Hormuz / importations nettes US",
-     "value": 3.65,
-     "unit": "ratio",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "9.1 / 2.49"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 22 décembre 2026",
-     "value": 93.05,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 22 décembre 2026",
-     "value": 6.41,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D9",
-     "label": "Brent (NYMEX, financier) : écart M1 − M6",
-     "value": 7.2,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    },
-    {
-     "id": "D33",
-     "label": "Importations nettes de brut des États-Unis, semaine au 18 décembre 2026",
-     "value": 2.49,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCRNTUS2)",
-     "formula": null
-    },
-    {
-     "id": "D34",
-     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
-     "value": 9.1,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "source_label": "EIA, Global Energy Security",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-xx-oman",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "Le passage « Les frappes récentes ont ciblé les hubs de transfert de navires à Oman et aux Émirats arabes unis, essentiels aux flux de pétrole du Moyen‑Orient [F15]. Les États‑Unis ont détruit un drone maritime qui tentait de poser des mines dans le détroit d’Hormuz, menaçant la sécurité du transport maritime de pétrole [F14]. » répète presque mot pour mot les informations déjà présentées dans les deux paragraphes précédents, ce qui alourdit inutilement la lecture."
-    ],
-    "pruned": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-30T02:25:52.307698Z"
-   }
+   "carried_over": "2026-12-30T02:18:08+00:00"
   },
   {
    "event": {
@@ -855,243 +1928,8 @@
     "unknown_refs": [],
     "needs_human_review": true,
     "checked_at": "2026-12-30T02:26:52.844138Z"
-   }
-  },
-  {
-   "event": {
-    "id": "E-531-cuba",
-    "commodity": "oil",
-    "title": "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après…",
-    "date": "2026-12-29",
-    "site_id": null,
-    "country_iso": "531",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F16",
-     "F17"
-    ],
-    "modules": [
-     "flux",
-     "prix"
-    ],
-    "status": "source_unique"
    },
-   "facts": [
-    {
-     "id": "F16",
-     "claim": "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après des frappes américaines à Cuba.",
-     "quote": "Two LNG tankers have changed course away from the Florida Straits and towards the Yucatan Channel",
-     "article_id": "Abdae622953",
-     "entities": [
-      "Cuba",
-      "United States"
-     ],
-     "site_id": null,
-     "country_iso": "531",
-     "modules": [
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "Abdae622953",
-       "url": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Two LNG tankers have changed course away from the Florida Straits and towards the Yucatan Channel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F17",
-     "claim": "La déviation ajoute environ 500 milles nautiques et 1,5 jour de navigation supplémentaire, augmentant les coûts de transport.",
-     "quote": "Rerouting Europe-bound LNG carriers could add approximately 500 nautical miles and 1.5 additional sailing days",
-     "article_id": "Abdae622953",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "flux",
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "500",
-      "1.5"
-     ],
-     "evidence": [
-      {
-       "article_id": "Abdae622953",
-       "url": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Rerouting Europe-bound LNG carriers could add approximately 500 nautical miles and 1.5 additional sailing days",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-531-cuba",
-    "title": "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après…",
-    "bullets": [
-     "Deux pétroliers LNG ont dévié de la Manche de Floride vers le canal du Yucatán après des frappes américaines à Cuba. [F16]",
-     "La déviation ajoute environ 500 milles nautiques et 1,5 jour de navigation supplémentaire, augmentant les coûts de transport. [F17]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-le-prix-du-brent-a",
-    "commodity": "oil",
-    "title": "Le prix du Brent a chuté de 1 % à 87,15 $ le baril.",
-    "date": "2026-12-30",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F1"
-    ],
-    "modules": [
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F1",
-     "claim": "Le prix du Brent a chuté de 1 % à 87,15 $ le baril.",
-     "quote": "the price of Brent crude, the international standard, fell 1% to $87.15 a barrel",
-     "article_id": "A36f6f113e4",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "1",
-      "87.15"
-     ],
-     "evidence": [
-      {
-       "article_id": "A36f6f113e4",
-       "url": "https://www.wptf.com/2026/12/29/the-closing-bellstocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/",
-       "domain": "wptf.com",
-       "origin": "wptf.com",
-       "quote": "the price of Brent crude, the international standard, fell 1% to $87.15 a barrel",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-xx-le-prix-du-brent-a",
-    "title": "Le prix du Brent a chuté de 1 % à 87,15 $ le baril.",
-    "bullets": [
-     "Le prix du Brent a chuté de 1 % à 87,15 $ le baril. [F1]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
-  },
-  {
-   "event": {
-    "id": "E-xx-les-prix-du-petrole-brut",
-    "commodity": "oil",
-    "title": "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart…",
-    "date": "2026-12-30",
-    "site_id": null,
-    "country_iso": null,
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F3"
-    ],
-    "modules": [
-     "prix"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F3",
-     "claim": "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart de ces gains.",
-     "quote": "crude oil prices edged approximately $1 per barrel higher before surrendering most of those gains",
-     "article_id": "Aef5c6377f1",
-     "entities": [],
-     "site_id": null,
-     "country_iso": null,
-     "modules": [
-      "prix"
-     ],
-     "impact": 3,
-     "numbers": [
-      "1"
-     ],
-     "evidence": [
-      {
-       "article_id": "Aef5c6377f1",
-       "url": "https://www.foreignpolicyjournal.com/2026/12/29/cuba-strikes-and-china-chip-curbs-rattle-wall-street-in-final-trading-days-of-2026-djia-and-nvidia-in-focus/",
-       "domain": "foreignpolicyjournal.com",
-       "origin": "foreignpolicyjournal.com",
-       "quote": "crude oil prices edged approximately $1 per barrel higher before surrendering most of those gains",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": true,
-   "summary": {
-    "event_id": "E-xx-les-prix-du-petrole-brut",
-    "title": "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart…",
-    "bullets": [
-     "Les prix du pétrole brut ont augmenté d'environ 1 $ le baril avant de céder la plupart de ces gains. [F3]"
-    ]
-   },
-   "analysis": null,
-   "computed": [],
-   "analysis_withheld_reason": "Brève : faits vérifiés seulement (priorité plus faible ce jour-là).",
-   "control": {
-    "passed": true,
-    "issues": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true
-   }
+   "carried_over": "2026-12-30T02:18:08+00:00"
   },
   {
    "event": {
@@ -1338,442 +2176,74 @@
     "checked_at": "2026-12-29T04:10:08.548925Z"
    },
    "carried_over": "2026-12-29T04:01:06+00:00"
-  },
-  {
-   "event": {
-    "id": "E-840-les-forces-americaines-ont-detruit",
-    "commodity": "oil",
-    "title": "Destruction d'un drone iranien dans le détroit du Hormuz",
-    "date": "2026-12-28",
-    "site_id": null,
-    "country_iso": "840",
-    "lat": null,
-    "lon": null,
-    "fact_ids": [
-     "F13",
-     "F14",
-     "F15",
-     "F16"
-    ],
-    "modules": [
-     "flux",
-     "geopolitique"
-    ],
-    "status": "source_unique"
-   },
-   "facts": [
-    {
-     "id": "F13",
-     "claim": "Les forces américaines ont détruit un drone iranien supposé poser des mines dans le détroit du Hormuz.",
-     "quote": "U.S. forces destroyed another suspected Iranian mine-laying drone in the Strait of Hormuz on Monday",
-     "article_id": "A8db3b98d91",
-     "entities": [
-      "United States",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "geopolitique",
-      "flux"
-     ],
-     "impact": 3,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A8db3b98d91",
-       "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "U.S. forces destroyed another suspected Iranian mine-laying drone in the Strait of Hormuz on Monday",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F14",
-     "claim": "Le secrétaire du Trésor américain a nié les allégations iraniennes de frappes de mines contre des pétroliers.",
-     "quote": "Treasury Secretary Scott Bessent dismissed Iranian claims of naval mine strikes against commercial tankers",
-     "article_id": "A8db3b98d91",
-     "entities": [
-      "United States",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "geopolitique"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A8db3b98d91",
-       "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "Treasury Secretary Scott Bessent dismissed Iranian claims of naval mine strikes against commercial tankers",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    },
-    {
-     "id": "F15",
-     "claim": "Le détroit du Hormuz reste déclaré ouvert aux échanges commerciaux internationaux malgré les tensions.",
-     "quote": "The Strait of Hormuz is open for all except the IRGC",
-     "article_id": "A8db3b98d91",
-     "entities": [
-      "United States",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "840",
-     "modules": [
-      "flux"
-     ],
-     "impact": 1,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A8db3b98d91",
-       "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "The Strait of Hormuz is open for all except the IRGC",
-       "match_score": 100.0
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": "contredit par rigzone.com - à arbitrer"
-    },
-    {
-     "id": "F16",
-     "claim": "Le Centre maritime britannique a émis trois avertissements de frappes de projectiles sur des pétroliers sortants du détroit du Hormuz.",
-     "quote": "UKMTO issued three new warnings involving tankers struck by unidentified projectiles while transiting outbound through the Strait of Hormuz",
-     "article_id": "A8db3b98d91",
-     "entities": [
-      "United Kingdom",
-      "Iran"
-     ],
-     "site_id": null,
-     "country_iso": "826",
-     "modules": [
-      "flux"
-     ],
-     "impact": 2,
-     "numbers": [],
-     "evidence": [
-      {
-       "article_id": "A8db3b98d91",
-       "url": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
-       "domain": "gcaptain.com",
-       "origin": "gcaptain.com",
-       "quote": "UKMTO issued three new warnings involving tankers struck by unidentified projectiles while transiting outbound through the Strait of Hormuz",
-       "match_score": 99.28057553956835
-      }
-     ],
-     "status": "source_unique",
-     "reject_reason": null
-    }
-   ],
-   "brief": false,
-   "summary": {
-    "event_id": "E-840-les-forces-americaines-ont-detruit",
-    "title": "Destruction d'un drone iranien dans le détroit du Hormuz",
-    "bullets": [
-     "Les forces américaines ont détruit un drone iranien supposé poser des mines dans le détroit du Hormuz. [F13]",
-     "Le secrétaire du Trésor américain a nié les allégations iraniennes de frappes de mines contre des pétroliers. [F14]",
-     "Le détroit du Hormuz reste déclaré ouvert aux échanges commerciaux internationaux malgré les tensions. [F15]",
-     "Le Centre maritime britannique a émis trois avertissements de frappes de projectiles sur des pétroliers sortants du détroit du Hormuz. [F16]"
-    ]
-   },
-   "analysis": {
-    "event_id": "E-840-les-forces-americaines-ont-detruit",
-    "flux_touche": "transport de pétrole par le détroit du Hormuz",
-    "sections": [
-     {
-      "key": "quoi",
-      "title": "quoi",
-      "text": "Les forces américaines ont détruit un drone iranien supposé poser des mines dans le détroit du Hormuz [F13]. Le secrétaire du Trésor américain a nié les allégations iraniennes de frappes de mines contre des pétroliers [F14]. Le détroit du Hormuz reste déclaré ouvert aux échanges commerciaux internationaux malgré les tensions [F15]. Le Centre maritime britannique a émis trois avertissements de frappes de projectiles sur des pétroliers sortants du détroit du Hormuz [F16]."
-     },
-     {
-      "key": "ampleur",
-      "title": "ampleur",
-      "text": "Le volume de pétrole transitant par le détroit d'Ormuz est de 9,1 Mb/j [D34]. 3,65 représente le rapport entre ce volume et les importations nettes de brut des États-Unis, soit 2,49 Mb/j [D33]."
-     },
-     {
-      "key": "duree",
-      "title": "duree",
-      "text": "Les faits ne précisent pas la durée de l’incident."
-     },
-     {
-      "key": "substitution",
-      "title": "substitution",
-      "text": "Les faits ne précisent pas d’alternative au flux de transport affecté."
-     },
-     {
-      "key": "prix_risque",
-      "title": "prix_risque",
-      "text": "Le risque de perturbation du transport dans le détroit du Hormuz peut se refléter sur le prix du Brent, notamment via le spread Brent‑WTI qui s’élève à 6,41 $/b [D3] et la backwardation Brent M1‑M6 de 9,56 $/b [D9]. L’indicateur à surveiller est le prix spot du Brent [D1] ainsi que l’écart Brent‑WTI [D3]."
-     }
-    ],
-    "impact_direction": "haussier",
-    "horizon": "court",
-    "confidence": 0.8
-   },
-   "analysis_withheld_reason": null,
-   "computed": [
-    {
-     "id": "C1",
-     "label": "ratio Hormuz / importations US",
-     "value": 3.65,
-     "unit": "ratio",
-     "source_url": "",
-     "source_label": "Calcul (code)",
-     "formula": "9.1/2.49"
-    }
-   ],
-   "data_snapshot": [
-    {
-     "id": "D1",
-     "label": "Brent spot au 22 décembre 2026",
-     "value": 93.05,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (RBRTE)",
-     "formula": null
-    },
-    {
-     "id": "D3",
-     "label": "Écart Brent − WTI spot au 22 décembre 2026",
-     "value": 6.41,
-     "unit": "$/b",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA, calcul",
-     "formula": "RBRTE − RWTC"
-    },
-    {
-     "id": "D9",
-     "label": "Brent (NYMEX, financier) : écart M1 − M6",
-     "value": 9.56,
-     "unit": "$/b",
-     "source_url": "https://finance.yahoo.com/",
-     "source_label": "Yahoo Finance, calcul",
-     "formula": "M1 − M6"
-    },
-    {
-     "id": "D33",
-     "label": "Importations nettes de brut des États-Unis, semaine au 18 décembre 2026",
-     "value": 2.49,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/opendata/",
-     "source_label": "EIA (WCRNTUS2)",
-     "formula": null
-    },
-    {
-     "id": "D34",
-     "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
-     "value": 9.1,
-     "unit": "Mb/j",
-     "source_url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "source_label": "EIA, Global Energy Security",
-     "formula": null
-    }
-   ],
-   "control": {
-    "event_id": "E-840-les-forces-americaines-ont-detruit",
-    "passed": true,
-    "issues": [],
-    "notes": [
-     "Le passage « 3,65 représente le rapport entre ce volume et les importations nettes de brut des États-Unis, soit 2,49 Mb/j [D33] » est une information dérivée non présente dans les faits ou données fournis, ce qui constitue une précision utile mais non vérifiée par les sources citées."
-    ],
-    "pruned": [],
-    "ungrounded_numbers": [],
-    "unknown_refs": [],
-    "needs_human_review": true,
-    "checked_at": "2026-12-29T04:11:08.205569Z"
-   },
-   "carried_over": "2026-12-29T04:01:06+00:00"
   }
  ],
  "datapoints": [
   {
    "id": "D1",
-   "label": "Brent spot au 22 décembre 2026",
-   "value": 93.05,
-   "unit": "$/b",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (RBRTE)",
-   "formula": null
-  },
-  {
-   "id": "D2",
-   "label": "WTI spot au 22 décembre 2026",
-   "value": 86.64,
-   "unit": "$/b",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (RWTC)",
-   "formula": null
-  },
-  {
-   "id": "D3",
-   "label": "Écart Brent − WTI spot au 22 décembre 2026",
-   "value": 6.41,
-   "unit": "$/b",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA, calcul",
-   "formula": "RBRTE − RWTC"
-  },
-  {
-   "id": "D4",
    "label": "Écart Brent − WTI à terme, échéance février 2027",
-   "value": 10.29,
+   "value": 9.24,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
    "formula": "BZG27.NYM − CLG27.NYM"
   },
   {
-   "id": "D5",
-   "label": "Brent spot moins Brent premier mois à terme, au 22 décembre 2026",
-   "value": -0.85,
+   "id": "D2",
+   "label": "WTI (NYMEX) : premier mois (CLG27.NYM)",
+   "value": 77.74,
    "unit": "$/b",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA et Yahoo Finance, calcul",
-   "formula": "RBRTE − BZ=F"
+   "source_url": "https://finance.yahoo.com/",
+   "source_label": "Yahoo Finance",
+   "formula": null
+  },
+  {
+   "id": "D3",
+   "label": "WTI (NYMEX) : écart M1 − M6",
+   "value": 3.74,
+   "unit": "$/b",
+   "source_url": "https://finance.yahoo.com/",
+   "source_label": "Yahoo Finance, calcul",
+   "formula": "M1 − M6"
+  },
+  {
+   "id": "D4",
+   "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
+   "value": 86.98,
+   "unit": "$/b",
+   "source_url": "https://finance.yahoo.com/",
+   "source_label": "Yahoo Finance",
+   "formula": null
+  },
+  {
+   "id": "D5",
+   "label": "Brent (NYMEX, financier) : écart M1 − M6",
+   "value": 7.5,
+   "unit": "$/b",
+   "source_url": "https://finance.yahoo.com/",
+   "source_label": "Yahoo Finance, calcul",
+   "formula": "M1 − M6"
   },
   {
    "id": "D6",
-   "label": "WTI (NYMEX) : premier mois (CLG27.NYM)",
-   "value": 78.24,
-   "unit": "$/b",
-   "source_url": "https://finance.yahoo.com/",
-   "source_label": "Yahoo Finance",
-   "formula": null
-  },
-  {
-   "id": "D7",
-   "label": "WTI (NYMEX) : écart M1 − M6",
-   "value": 3.78,
-   "unit": "$/b",
-   "source_url": "https://finance.yahoo.com/",
-   "source_label": "Yahoo Finance, calcul",
-   "formula": "M1 − M6"
-  },
-  {
-   "id": "D8",
-   "label": "Brent (NYMEX, financier) : premier mois (BZG27.NYM)",
-   "value": 88.53,
-   "unit": "$/b",
-   "source_url": "https://finance.yahoo.com/",
-   "source_label": "Yahoo Finance",
-   "formula": null
-  },
-  {
-   "id": "D9",
-   "label": "Brent (NYMEX, financier) : écart M1 − M6",
-   "value": 7.2,
-   "unit": "$/b",
-   "source_url": "https://finance.yahoo.com/",
-   "source_label": "Yahoo Finance, calcul",
-   "formula": "M1 − M6"
-  },
-  {
-   "id": "D10",
-   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 29 décembre 2026",
-   "value": 32.44,
+   "label": "Crack 3-2-1 (NYMEX, premiers mois) au 30 décembre 2026",
+   "value": 33.37,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
    "formula": "(2 × 42 × RBOB + 42 × ULSD − 3 × WTI) / 3"
   },
   {
-   "id": "D11",
-   "label": "Stocks commerciaux de brut, États-Unis (hors SPR), semaine au 18 décembre 2026",
-   "value": 423.3,
-   "unit": "Mb",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (WCESTUS1)",
-   "formula": null
-  },
-  {
-   "id": "D12",
-   "label": "Stocks commerciaux de brut, États-Unis (hors SPR) : écart à la moyenne 5 ans",
-   "value": -0.1,
-   "unit": "Mb",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA, calcul",
-   "formula": "stock − moyenne des 5 années précédentes, même semaine"
-  },
-  {
-   "id": "D13",
-   "label": "Stocks de brut à Cushing, semaine au 18 décembre 2026",
-   "value": 25.5,
-   "unit": "Mb",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (W_EPC0_SAX_YCUOK_MBBL)",
-   "formula": null
-  },
-  {
-   "id": "D14",
-   "label": "Stocks de brut à Cushing : écart à la moyenne 5 ans",
-   "value": -2.1,
-   "unit": "Mb",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA, calcul",
-   "formula": "stock − moyenne des 5 années précédentes, même semaine"
-  },
-  {
-   "id": "D15",
-   "label": "Réserve stratégique américaine (SPR), semaine au 18 décembre 2026",
-   "value": 259.4,
-   "unit": "Mb",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (WCSSTUS1)",
-   "formula": null
-  },
-  {
-   "id": "D16",
-   "label": "Réserve stratégique américaine (SPR) : écart à la moyenne 5 ans",
-   "value": -166.5,
-   "unit": "Mb",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA, calcul",
-   "formula": "stock − moyenne des 5 années précédentes, même semaine"
-  },
-  {
-   "id": "D17",
-   "label": "Taux d'utilisation des raffineries américaines, semaine au 18 décembre 2026",
-   "value": 98.2,
-   "unit": "%",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (WPULEUS3)",
-   "formula": null
-  },
-  {
-   "id": "D18",
-   "label": "Production de brut des États-Unis, semaine au 18 décembre 2026",
-   "value": 14.19,
-   "unit": "Mb/j",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (WCRFPUS2)",
-   "formula": null
-  },
-  {
-   "id": "D19",
-   "label": "Prix moyen du Gazole en France (30 décembre 2026)",
-   "value": 1.952,
+   "id": "D7",
+   "label": "Prix moyen du Gazole en France (31 décembre 2026)",
+   "value": 1.951,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
    "formula": null
   },
   {
-   "id": "D20",
+   "id": "D8",
    "label": "Part des taxes dans le prix du Gazole",
    "value": 47.8,
    "unit": "%",
@@ -1782,34 +2252,34 @@
    "formula": null
   },
   {
-   "id": "D21",
-   "label": "Prix moyen du SP95-E10 en France (30 décembre 2026)",
-   "value": 1.905,
+   "id": "D9",
+   "label": "Prix moyen du SP95-E10 en France (31 décembre 2026)",
+   "value": 1.906,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
    "formula": null
   },
   {
-   "id": "D22",
+   "id": "D10",
    "label": "Part des taxes dans le prix du SP95-E10",
-   "value": 51.9,
+   "value": 51.8,
    "unit": "%",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "calcul (accise et TVA)",
    "formula": null
   },
   {
-   "id": "D23",
-   "label": "Prix moyen du SP95 en France (30 décembre 2026)",
-   "value": 1.968,
+   "id": "D11",
+   "label": "Prix moyen du SP95 en France (31 décembre 2026)",
+   "value": 1.969,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
    "source_label": "data.gouv.fr",
    "formula": null
   },
   {
-   "id": "D24",
+   "id": "D12",
    "label": "Part des taxes dans le prix du SP95",
    "value": 51.7,
    "unit": "%",
@@ -1818,8 +2288,8 @@
    "formula": null
   },
   {
-   "id": "D25",
-   "label": "Prix moyen du SP98 en France (30 décembre 2026)",
+   "id": "D13",
+   "label": "Prix moyen du SP98 en France (31 décembre 2026)",
    "value": 2.007,
    "unit": "€/L",
    "source_url": "https://www.data.gouv.fr/datasets/prix-des-carburants-en-france-flux-instantane-v2-amelioree/informations",
@@ -1827,7 +2297,7 @@
    "formula": null
   },
   {
-   "id": "D26",
+   "id": "D14",
    "label": "Part des taxes dans le prix du SP98",
    "value": 51.1,
    "unit": "%",
@@ -1836,43 +2306,25 @@
    "formula": null
   },
   {
-   "id": "D27",
-   "label": "Solde mondial production moins consommation, 4e trimestre 2026 (prévision EIA)",
-   "value": 1.2,
-   "unit": "Mb/j",
-   "source_url": "https://www.eia.gov/outlooks/steo/",
-   "source_label": "EIA STEO, calcul",
-   "formula": "PAPR_WORLD − PATC_WORLD"
-  },
-  {
-   "id": "D28",
-   "label": "Capacité de production disponible de l'OPEP, novembre 2026",
-   "value": 0.02,
-   "unit": "Mb/j",
-   "source_url": "https://www.eia.gov/outlooks/steo/",
-   "source_label": "EIA STEO (COPS_OPEC)",
-   "formula": null
-  },
-  {
-   "id": "D29",
-   "label": "Position nette des money managers, WTI (NYMEX), semaine au 21 décembre 2026",
-   "value": 9680.0,
+   "id": "D15",
+   "label": "Position nette des money managers, WTI (NYMEX), semaine au 28 décembre 2026",
+   "value": -853.0,
    "unit": "contrats",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_label": "Commitments of Traders, calcul",
    "formula": "positions longues − positions courtes"
   },
   {
-   "id": "D30",
+   "id": "D16",
    "label": "Rang de cette position nette sur 3 ans (WTI (NYMEX))",
-   "value": 9.5,
+   "value": 7.0,
    "unit": "%",
    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
    "source_label": "Commitments of Traders, calcul",
    "formula": "part des semaines où la position nette était inférieure ou égale"
   },
   {
-   "id": "D31",
+   "id": "D17",
    "label": "Position nette des money managers, Brent (ICE), semaine au 3 novembre 2026",
    "value": 171603.0,
    "unit": "contrats",
@@ -1881,7 +2333,7 @@
    "formula": "positions longues − positions courtes"
   },
   {
-   "id": "D32",
+   "id": "D18",
    "label": "Rang de cette position nette sur 3 ans (Brent (ICE))",
    "value": 40.1,
    "unit": "%",
@@ -1890,16 +2342,7 @@
    "formula": "part des semaines où la position nette était inférieure ou égale"
   },
   {
-   "id": "D33",
-   "label": "Importations nettes de brut des États-Unis, semaine au 18 décembre 2026",
-   "value": 2.49,
-   "unit": "Mb/j",
-   "source_url": "https://www.eia.gov/opendata/",
-   "source_label": "EIA (WCRNTUS2)",
-   "formula": null
-  },
-  {
-   "id": "D34",
+   "id": "D19",
    "label": "Pétrole transitant par le détroit d'Ormuz, 3e trimestre 2026",
    "value": 9.1,
    "unit": "Mb/j",
@@ -1908,36 +2351,36 @@
    "formula": null
   },
   {
-   "id": "D35",
-   "label": "Variation du Brent premier mois (BZ=F) le 29 décembre 2026",
-   "value": -3.83,
+   "id": "D20",
+   "label": "Variation du Brent premier mois (BZ=F) le 30 décembre 2026",
+   "value": -3.5,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
    "formula": null
   },
   {
-   "id": "D36",
+   "id": "D21",
    "label": "Part de cette variation expliquée par les marchés larges (dollar, actions, cuivre, or)",
-   "value": 0.72,
+   "value": 0.84,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, régression sur 250 séances",
    "formula": "somme des bêtas × variations des marchés du jour"
   },
   {
-   "id": "D37",
+   "id": "D22",
    "label": "Part de cette variation propre au pétrole",
-   "value": -4.55,
+   "value": -4.34,
    "unit": "$/b",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance, calcul",
    "formula": "variation du Brent − part des marchés larges"
   },
   {
-   "id": "D38",
-   "label": "Volatilité implicite du pétrole (OVX) au 29 décembre 2026",
-   "value": 38.5,
+   "id": "D23",
+   "label": "Volatilité implicite du pétrole (OVX) au 30 décembre 2026",
+   "value": 39.9,
    "unit": "%",
    "source_url": "https://finance.yahoo.com/",
    "source_label": "Yahoo Finance (^OVX)",
