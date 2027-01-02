@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T02:14:43+00:00",
+ "updated": "2027-01-02T02:16:41+00:00",
  "mode": "live",
  "sources_en_erreur": 2,
  "news": {
-  "updated": "2027-01-01T02:14:43+00:00",
+  "updated": "2027-01-02T02:16:42+00:00",
   "offline": false,
   "trace": [
    {
@@ -12,123 +12,95 @@
    },
    {
     "agent": "extracteur",
-    "out": 31
+    "out": 27
    },
    {
     "agent": "verificateur",
-    "confirmes": 2,
-    "source_unique": 18,
-    "rejetes": 10,
-    "doublons_fusionnes": 1
+    "confirmes": 5,
+    "source_unique": 17,
+    "rejetes": 5,
+    "doublons_fusionnes": 0
    },
    {
     "agent": "resumeur+analyste",
-    "evenements": 7,
+    "evenements": 5,
     "analyses": 3,
-    "breves": 4
+    "breves": 2
    },
    {
     "agent": "controleur",
     "analyses_validees": 3,
     "detail": [
      {
-      "evenement": "Attaques et perturbations dans le détroit d’Hormuz",
+      "evenement": "Frappes américaines et israéliennes contre l’Iran et blocage du détroit du Hormuz",
       "valide": true,
-      "erreurs": [],
+      "erreurs": [
+       "C1 rejeté : expression non autorisée"
+      ],
       "remarques": [
-       "corrigé : Le passage « faisant de décembre le mois le plus meurtrier depuis le début du conflit » est trompeur car le fait [F19] indique que décembre est le pire mois pour les « attaques maritimes », sans mentionner de victimes humaines ni de caractère « meurtrier ».",
-       "La phrase « 4,21 indique que ce flux représente environ 4,21 fois les importations nettes de brut des États‑Unis » est formulée de manière confuse, car 4,21 est le résultat du calcul et non un indicateur autonome qui « indique » quelque chose."
+       "Le passage « Ce flux représente {C1} fois le solde mondial production‑moins‑consommation prévu pour le 1er trimestre 2027 (2,81 Mb/j) [D27] » contient une variable non résolue « {C1} » qui devrait être remplacée par la valeur numérique calculée (environ 3,2)."
       ]
      },
      {
-      "evenement": "Transferts de cargaison impactent le marché pétrolier",
+      "evenement": "Transfert LNG Yamal LNG près de la côte marocaine",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « Le volume maintenu de 23,8 Mb/j représente l’ensemble des exportations de brut et de produits raffinés du Moyen-Orient en décembre, soit l’équivalent de la totalité des flux exportés depuis la région à cette période [F28] » est trompeur car le fait [F28] précise que ce volume concerne spécifiquement les exportations du Golfe, et non l'ensemble du Moyen-Orient, ce qui élargit indûment la portée géographique de la donnée.",
-       "Le passage « Les relocalisations des transferts ont été observées en décembre 2023, indiquant une durée limitée à ce mois‑ci selon les faits rapportés [F30][F31] » contient une erreur de date (2023 au lieu de 2026, cohérente avec les données [D1] et [D3]) et une interprétation temporelle (« durée limitée ») qui n'est pas explicitement soutenue par les faits, qui ne mentionnent que la situation en décembre sans exclure une persistance ultérieure."
+       "corrigé : L'affirmation « Le risque sur le transport du LNG russe peut se refléter sur le spread Brent‑WTI » est une erreur de raisonnement de marché, car le spread Brent-WTI est principalement déterminé par les déséquilibres régionaux entre l'Europe et l'Amérique du Nord, et non par les flux de transport de LNG russe vers l'Asie.",
+       "La phrase « Hypothèse : le transfert a duré quelques heures, comme le suggèrent les opérations ship‑to‑ship typiques » introduit une information temporelle non présente dans les faits [F24] à [F27], bien que le conditionnel « peut » et le terme « hypothèse » atténuent le risque de tromperie."
       ]
      },
      {
-      "evenement": "Stocks commerciaux de pétrole aux États‑Unis",
+      "evenement": "Stocks commerciaux de pétrole brut aux États-Unis",
       "valide": true,
       "erreurs": [],
       "remarques": [
-       "corrigé : Le passage « L’augmentation de 4,96 Mb représente 0,33 de la quantité importée nette aux États‑Unis sur la même semaine (2,16 Mb/j) [D33] » est mathématiquement faux, car 4,96 divisé par 2,16 est environ 2,3, et non 0,33.",
-       "Le passage « Le changement a été observé sur la période d’une semaine, celle de la fin de décembre 2025‑2026 [F24] » est ambigu car le fait [F24] ne précise que la fin de la semaine du 25 décembre sans indiquer l'année, tandis que les données de marché [D1] situent le contexte en décembre 2026."
+       "corrigé : Le texte affirme que « Les raffineries américaines ont traité 17,3 millions de barils par jour, soit 97,3 % de leur capacité, en baisse de 225 000 b/j par rapport à la semaine précédente [F22] », or le fait [F22] ne mentionne aucune variation hebdomadaire, rendant cette affirmation non soutenue par les données fournies.",
+       "corrigé : C2 rejeté : opérande non sourcé : 0.42",
+       "Le passage « La réduction des importations de 0,42 Mb/j correspond à {C2} de la production américaine de 14,16 Mb/j [D18] » contient une variable non résolue « {C2} » qui rend la phrase illisible pour le lecteur final."
       ]
      }
     ]
    },
    {
     "agent": "publication",
-    "analyses_conservees": 2
+    "analyses_conservees": 3
    }
   ],
   "llm_calls": {
-   "groq": 25
+   "groq": 23
   },
   "llm_incidents": [],
   "rejected": [
    {
     "id": "F2",
+    "url": "https://www.therecord.com/news/world/middle-east/here-s-where-things-stand-as-us-iran-tensions-rise-again/article_41e6b39f-f4e2-5264-a29a-98da0b7cc4d7.html",
+    "claim": "Le nouveau Congrès américain, contrôlé par les démocrates, prévoit de légiférer pour mettre fin à la guerre.",
+    "reason": "citation introuvable dans la source (score 94)"
+   },
+   {
+    "id": "F13",
     "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
     "claim": "Une attaque sur le pipeline Est-Ouest saoudien a provoqué son arrêt pendant plusieurs semaines en septembre 2026.",
     "reason": "chiffres absents de la citation : [2026.0]"
    },
    {
-    "id": "F3",
-    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
-    "claim": "Iraq a repris son segment du pipeline Kirkuk-Ceyhan en novembre 2026, augmentant les exportations vers la Turquie de 50 000 à 210 000 barils/jour.",
-    "reason": "citation introuvable dans la source (score 71)"
-   },
-   {
-    "id": "F6",
+    "id": "F16",
     "url": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
-    "claim": "Un membre armé du Petroleum Facilities Guard a fermé un pipeline à Sharara, entraînant une perte estimée à 95 millions de dollars en cinq jours.",
+    "claim": "Le pipeline de Sharara a été fermé par des membres armés du Petroleum Facilities Guard, entraînant une perte estimée à 95 millions de dollars en cinq jours.",
     "reason": "chiffres absents de la citation : [95.0]"
    },
    {
-    "id": "F7",
+    "id": "F17",
     "url": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
-    "claim": "Des tireurs non identifiés ont interrompu le flux de brut des champs Hamada vers la raffinerie de Zawiya, causant une perte de 634 392 barils sur 44 jours.",
+    "claim": "Un coup de feu a interrompu le flux de brut des champs Hamada vers la raffinerie de Zawiya, causant une perte de 634 392 barils sur 44 jours.",
     "reason": "chiffres absents de la citation : [634392.0, 44.0]"
    },
    {
-    "id": "F8",
-    "url": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
-    "claim": "La National Oil Corporation a signé des accords de partage de production couvrant quatre des cinq blocs attribués en février 2025.",
-    "reason": "chiffres absents de la citation : [2025.0]"
-   },
-   {
-    "id": "F11",
-    "url": "https://www.rigzone.com/news/opec_holds_host_of_energy_dialogues_in_december-31-dec-2026-185444-article/?rss=true",
-    "claim": "OPEC a présenté son Outlook mondial du pétrole 2026, prévoyant une demande primaire d’énergie de 124 millions de barils par jour d’ici 2050.",
-    "reason": "chiffres absents de la citation : [2026.0, 2050.0]"
-   },
-   {
-    "id": "F15",
-    "url": "https://gcaptain.com/arctic-lng-tanker-heads-to-africa-for-unprecedented-cargo-transfer-hours-before-eu-ban/",
-    "claim": "Le blocage de l'UE sur les importations russes de GNL à partir du 1er janvier 2027 empêche les contrats existants de livraison vers l'Europe.",
-    "reason": "chiffres absents de la citation : [2027.0]"
-   },
-   {
-    "id": "F16",
-    "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-    "claim": "Les prix du pétrole ont bondi de 7 % sur le Brent et de 5,9 % sur le WTI après que le New York Times a rapporté que le président Trump envisageait de nouvelles frappes majeures contre l’Iran.",
-    "reason": "chiffres absents de la citation : [7.0, 5.9]"
-   },
-   {
-    "id": "F20",
-    "url": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
-    "claim": "Les traders ont vu les prix du Brent et du WTI augmenter de plus de 5 % suite à l’annonce de la possibilité d’une action militaire américaine contre l’Iran.",
-    "reason": "citation introuvable dans la source (score 93)"
-   },
-   {
-    "id": "F23",
-    "url": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
-    "claim": "Les stocks commerciaux de pétrole brut aux États‑Unis ont augmenté de 5 millions de barils la semaine du 25 décembre, contre une baisse attendue de 2,1 millions de barils.",
-    "reason": "chiffres absents de la citation : [2.1]"
+    "id": "F21",
+    "url": "https://www.rigzone.com/news/usa_crude_oil_stocks_rise_5mm_barrels_week_on_week-01-jan-2027-185442-article/?rss=true",
+    "claim": "Les stocks de pétrole brut dans le SPR ont diminué de 3,7 millions de barils d’une semaine à l’autre.",
+    "reason": "chiffres absents de la citation : [3.7]"
    }
   ]
  }
